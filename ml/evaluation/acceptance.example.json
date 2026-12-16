@@ -25,7 +25,7 @@
   ],
   "release_allowed": false,
   "mvp_definition": "docs/mvp-acceptance.md",
-  "mvp_definition_confirmed_at": "2026-11-18",
+  "mvp_definition_confirmed_at": "2026-11-23",
   "required_directions": [
     "sign_to_text",
     "text_to_sign"
@@ -34,7 +34,13 @@
     "mobile_browser",
     "desktop_browser"
   ],
-  "test_context": "live_in_person_conversation",
+  "test_context": "live_remote_two_participant_neosignis_call",
   "p95_text_submit_to_sign_start_ms_max": null,
-  "supported_device_browser_versions": []
+  "supported_device_browser_versions": [],
+  "scope_correction": "Founder clarified remote call rather than shared-device/in-person use.",
+  "required_separate_participant_sessions": 2,
+  "remote_recipient_delivery_required": true,
+  "separate_internet_connections_required": true,
+  "room_isolation_required": true,
+  "turn_relay_test_required": true
 }

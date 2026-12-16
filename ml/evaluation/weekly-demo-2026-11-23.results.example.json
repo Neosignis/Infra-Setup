@@ -1,0 +1,164 @@
+{
+  "schema_version": "neosignis.weekly-demo-results.v1",
+  "scope_id": "weekly-demo-2026-11-23-v1",
+  "scope_path": "ml/evaluation/weekly-demo-2026-11-23.scope.json",
+  "scope_sha256": "22238869370842259f77b1a4cc9ce296593288ae85d44db343603c57637d5548",
+  "status": "not_run",
+  "demo_ready": false,
+  "model_sha256": null,
+  "evaluation_manifest_sha256": null,
+  "playback_asset_manifest_sha256": null,
+  "review_evidence": null,
+  "devices": [
+    {
+      "id": "mac-chrome",
+      "os_version": null,
+      "browser_version": null,
+      "network": null,
+      "quality_metrics": null,
+      "latency_metrics": null,
+      "trials_evidence_path": null,
+      "cases": [
+        {
+          "id": "D01",
+          "status": "not_run",
+          "evidence": null
+        },
+        {
+          "id": "D02",
+          "status": "not_run",
+          "evidence": null
+        },
+        {
+          "id": "D03",
+          "status": "not_run",
+          "evidence": null
+        },
+        {
+          "id": "D04",
+          "status": "not_run",
+          "evidence": null
+        },
+        {
+          "id": "D05",
+          "status": "not_run",
+          "evidence": null
+        },
+        {
+          "id": "D06",
+          "status": "not_run",
+          "evidence": null
+        },
+        {
+          "id": "D07",
+          "status": "not_run",
+          "evidence": null
+        },
+        {
+          "id": "D08",
+          "status": "not_run",
+          "evidence": null
+        },
+        {
+          "id": "D09",
+          "status": "not_run",
+          "evidence": null
+        },
+        {
+          "id": "D10",
+          "status": "not_run",
+          "evidence": null
+        },
+        {
+          "id": "D11",
+          "status": "not_run",
+          "evidence": null
+        },
+        {
+          "id": "D12",
+          "status": "not_run",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "id": "iphone-chrome",
+      "os_version": null,
+      "browser_version": null,
+      "network": null,
+      "quality_metrics": null,
+      "latency_metrics": null,
+      "trials_evidence_path": null,
+      "cases": [
+        {
+          "id": "D01",
+          "status": "not_run",
+          "evidence": null
+        },
+        {
+          "id": "D02",
+          "status": "not_run",
+          "evidence": null
+        },
+        {
+          "id": "D03",
+          "status": "not_run",
+          "evidence": null
+        },
+        {
+          "id": "D04",
+          "status": "not_run",
+          "evidence": null
+        },
+        {
+          "id": "D05",
+          "status": "not_run",
+          "evidence": null
+        },
+        {
+          "id": "D06",
+          "status": "not_run",
+          "evidence": null
+        },
+        {
+          "id": "D07",
+          "status": "not_run",
+          "evidence": null
+        },
+        {
+          "id": "D08",
+          "status": "not_run",
+          "evidence": null
+        },
+        {
+          "id": "D09",
+          "status": "not_run",
+          "evidence": null
+        },
+        {
+          "id": "D10",
+          "status": "not_run",
+          "evidence": null
+        },
+        {
+          "id": "D11",
+          "status": "not_run",
+          "evidence": null
+        },
+        {
+          "id": "D12",
+          "status": "not_run",
+          "evidence": null
+        }
+      ]
+    }
+  ],
+  "exclusions": [],
+  "failures": [],
+  "notes": [
+    "Template only. No camera, language-quality, playback or latency result has been claimed.",
+    "Record dated test evidence in a private run folder; never overwrite this template with private recordings."
+  ],
+  "demo_at": null,
+  "audience": null
+}

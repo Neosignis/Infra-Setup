@@ -7,3 +7,4 @@ if [ ! -x .venv-ml/bin/python ]; then
 fi
 .venv-ml/bin/python -m pip install --cache-dir data/local/pip-cache -r requirements-ml-macos.txt
 PYTHONPATH=src .venv-ml/bin/python -m unittest discover -s tests -p 'test_training_*.py' -v
+PYTHONPATH=src .venv-ml/bin/python -m unittest discover -s tests -p 'test_popsign_*.py' -v

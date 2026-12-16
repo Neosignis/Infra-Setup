@@ -1,5 +1,117 @@
 # Implementation and validation status
 
+## 30 November: first exchange packet and expanded training comparison
+
+The [first ASL exchange packet](mvp-first-exchange.md) proposes six complete
+utterances about arranging a meeting. It includes a Deaf ASL reviewer worksheet,
+a Mac/iPhone rehearsal checklist and the language evidence to collect. Review
+and the physical cross-network rehearsal are pending. The call-only build,
+15 backend call tests and both local Chrome call checks passed. The Chrome
+checks covered synthetic media, messaging, leave/rejoin and the existing
+isolated-sign reference playback.
+
+All three [preregistered follow-up experiments](../ml/popsign-participant-regularization-plan-2026-11-27.json)
+completed on 345 training and 60 development validation clips. The validation
+IDs remained identical, and the new 16-frame cache matched all 180 earlier
+training and validation records byte for byte. Each saved checkpoint
+reproduced its validation predictions on reload.
+
+| Experiment | Training accuracy | Validation correct | Validation macro F1 |
+|---|---:|---:|---:|
+| Expanded-data control, 16 frames | 6.7% | 4/60 | 0.0083 |
+| Regularized, 16 frames | 6.7% | 4/60 | 0.0085 |
+| Regularized, 32 frames | 73.9% | 6/60 | 0.1055 |
+
+The 32-frame checkpoint ranked first in this comparison by development macro
+F1. It correctly recognized one fewer clip than the earlier 7/60 candidate
+and remains unsuitable for caller use. The frozen test videos were unused.
+Five focused regularization tests passed. The call still uses its existing
+experimental preview.
+
+## 27 November: three 15-word training experiments completed
+
+Used 120 training and 60 development validation clips, with publisher participant
+IDs and recording groups separated. All restored originals matched their hashes;
+both caches repeated full decoding/timing checks. The final-test reservations
+remain metadata only and no test videos were used. ASL meaning/framing review is
+pending.
+
+The selected motion-difference CNN/GRU fitted 120/120 training examples but scored
+**7/60 (11.7%)**, macro F1 **0.1021**, on validation. RGB64 scored 4/60; RGB128
+scored 2/60. The same-task majority baseline is 4/60. This small development-set
+improvement does not establish useful recognition: **the candidate is unsuitable
+for a trustworthy user demo and was not promoted**. All three saved checkpoints
+reproduced their validation predictions on reload. The previous call checkpoint,
+interface, source manifest and frozen test locks are unchanged.
+
+CPU/MPS probes found an adaptive-pooling incompatibility on MPS, so all three
+30-epoch runs used this Mac's CPU with two threads. Selected warm model latency
+was median 17.6 ms, p95 19.4 ms; source decoding/preprocessing took about 1.68 s
+on one short clip, excluding capture/network. This is not real-time conversation
+evidence. No paid cloud compute or expanded dataset acquisition occurred.
+**39 focused PopSign tests and 10 migration tests passed.**
+
+The required 180 source videos were selectively restored; private S3 originals
+remain intact. Next: fluent ASL review and a bounded expansion across training
+participants/conditions, preserving validation/test boundaries, followed by
+negative-input and real-camera evaluation. See the [full comparison and artifacts](data/popsign-vocabulary-experiments-2026-11-27.md).
+
+## 26 November: dataset cloud migration complete
+
+5.996 GiB of unique source assets are verified in private S3 storage. 1,176 local binary copies were removed after checksum verification. Small metadata, frozen locks and active demo assets remain local. The user-deleted How2Sign ZIP is an authorized exclusion; the ASL Citizen drive was not connected. Dataset-dependent video/training commands now require selective restore. See the [migration report](data/cloud-storage-migration-2026-11-26.md).
+
+## 26 November: vocabulary expanded to 15 words
+
+A separate PopSign starter corpus contains 120 training and 60 validation
+originals across 15 labels. All 180 clips passed technical checks; human
+meaning/framing review is pending. Test filenames are frozen as metadata only,
+with no test video download or inspection. The previous three-word data,
+checkpoint and test lock are unchanged. A multiword loader and separate
+checkpoint training entry point were ready at this acquisition milestone;
+training completed on 27 November, while platform integration remains gated.
+No cloud resources
+were created. See the [vocabulary report](data/popsign-vocabulary-15-2026-11-25.md).
+
+## 25 November: training repetitions expanded
+
+The [new PopSign batch](data/popsign-training-growth-2026-11-25.md) adds 372 training recordings, raising training from 93 to 465; the 24 validation records and 24 frozen test reservations are unchanged. All 489 fitting videos passed full technical QA, with no test videos opened. New meaning/framing review remains pending. No model was retrained; the existing 25% validation result and unverified call behaviour remain unchanged.
+
+## 24 November: expanded baseline and call foundation
+
+The expanded PopSign baseline fitted 93/93 training clips but scored **6/24 on
+validation**, below the 8/24 majority baseline. It was not promoted; all 24 reserved
+test clips remain unused. Review was treated as complete/correct under the
+[user confirmation](../ml/data/popsign-review-confirmation-2026-11-24.json).
+See the [training result](data/popsign-expanded-baseline-2026-11-24.md).
+
+The [call foundation](remote-call-demo.md) now implements expiring two-seat rooms,
+protected signaling, WebRTC audio/video, peer text messages and leave/rejoin.
+A temporary HTTPS tunnel exposes a separate call-only server on this Mac;
+training, interpreter and development API routes are excluded. Two independent
+Chrome contexts passed media/text and seat/rejoin checks with synthetic inputs.
+A subsequent opt-in language mode now connects short hello/yes/no model checks
+and attributed PopSign reference playback at both peers. Suggestions require
+explicit sharing and remain unverified (6/24 validation); the failed checkpoint
+has not been promoted. Actual Mac/iPhone cross-network rehearsal, TURN coverage,
+reliable recognition and sentence translation remain unfinished. This is not complete
+ASL conversation acceptance. Historical sections below describe their dated state.
+
+## Scope correction — remote call, 23 November 2026
+
+The founder clarified that two people in different locations must join a native
+Neosignis browser call with real-time sign-to-text and text-to-sign reaching the
+other participant. The prior shared-device/in-person interpretation is superseded.
+The [MVP baseline](mvp-acceptance.md) and [remote demo scope v2](../ml/evaluation/weekly-demo-2026-11-23.remote-v2.scope.json)
+are corrected; v1 scope bytes and hashes are retained as historical evidence.
+
+At the time of this 23 November scope correction, no room, signaling, remote media,
+TURN path or remote ASL event delivery had been implemented or deployed. The
+PopSign-only scratch model remains disabled after 2/9 validation; approved ASL
+playback and reviewed conversation data are missing. Three isolated signs do not
+complete the conversation goal. Local and automated-camera checks are not remote
+call or language acceptance evidence. Call transport can now progress in parallel
+with data/model work; external Zoom/Meet plugins remain later.
+
 ## Latest: exact training source videos and review packet, 19 November 2026
 
 Downloaded [all eight matching RGB clips and prepared the review packet](data/source-video-review.md). All 750 source frames match the stored pose counts/indices. Side-by-side source/pose videos preserve decoded frame timestamps. Forty sampled comparisons against our current extractor triggered no large spatial-disagreement flag; this is an uncalibrated consistency diagnostic, not language or pose ground truth.

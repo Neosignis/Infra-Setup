@@ -1,63 +1,87 @@
-# Local Interpreter experiment
+# Local recognition experiment
 
-Open `http://127.0.0.1:5173/#interpreter`. This screen accepts a complete recorded ASL message without asking for its meaning. **Contributor Studio**, at `/#studio`, is for collecting labelled evaluation clips. Studio labels are never sent to the Interpreter model.
+**Remote-call requirement, corrected 23 November:** the product must connect two participants in different locations and deliver both ASL directions to the other participant. This local recognition workbench has no room joining, signaling or remote media yet; it is a development component of that call experience.
 
-## Try it
+23 November 2026. The active service uses a small **PopSign-only isolated-sign
+experiment** for `hello`, `yes` and `no`. How2Sign/UniSign is retired from the
+active inference configuration. Historical research files and reports remain on
+disk; no old weights are loaded or used as a fallback.
 
-With the existing web/API/worker launcher already running, start the separate model service from the repository root:
+The [corrected remote-call demo scope and test script](delivery-plan.md#corrected-remote-call-demo-scope--2329-november-2026) are recorded separately; freezing that plan does not mark this model ready.
 
-```sh
-python3 scripts/run_interpreter.py
-```
+The first scratch run learned 35/36 fitting videos but classified only 2/9
+validation videos correctly, below the majority baseline of 3/9. **Recognition
+is disabled by the validation gate.** The app reports “Training complete;
+recognition needs improvement.” No sentence translation or signed playback is
+available. See the [selection and results](../ml/popsign-recognition-selection.json).
 
-For a fresh session with the dependencies and model assets installed:
+## Start the local app
 
 ```sh
 .venv/bin/python scripts/run_local_demo.py --with-interpreter --open
 ```
 
-Use one approach; do not start a second service on an occupied port. Dependencies and assets are described in [Mac ML setup](data/ml-dependencies-and-setup.md). `requirements-interpreter.txt` combines the application and ML dependency sets for a clean environment. No AWS deployment is required.
+The web app is at `http://127.0.0.1:5173/#interpreter`; Contributor Studio is at
+`/#studio`. The model service listens on loopback port 8002 behind `/research`.
+Only compatible PopSign services can be reused. Stop any older service in its
+original terminal before restarting; the browser also rejects retired model
+identities. No AWS account or internet connection is needed for this local run
+once dependencies and data are installed.
 
-1. Enable the camera. Keep face, upper body and hands visible.
-2. Select **Record a message**, sign, then **Finish message**.
-3. Review the video and select **Interpret message**. Preview alone does not submit anything.
-4. Expect either **Unverified suggestion** or **Please clarify**. Processing can take a minute or longer on this Mac.
-5. Try Contributor Studio and return. The camera stops when changing screens; Studio retains its labels and clips in the tab.
+Studio still collects labelled recordings for review; those labels are not sent
+to the recognition model. Camera preview and recording remain available. Model
+submission is disabled while the validation gate fails. Typed replies remain
+text only.
 
-The recording bound is 30 seconds / 16 MiB. Recordings reaching the deadline are rejected to avoid treating a cut-off message as complete. This experiment processes whole messages, not a live stream. It decodes WebM or video-only MP4 and keeps native frame timestamps. Mobile layout was tested in desktop Chrome with a narrow viewport; actual phone hardware remains untested. A phone cannot reach this Mac using the phone's own `127.0.0.1`; hosted HTTPS/mobile access is a later step.
+## Repeat the training process
 
-## What is connected
+Use a **new output directory** so the previous run remains auditable:
 
-```text
-Browser recording → local job service → person + body/hand/face poses
-                   → visibility/movement checks → Uni-Sign → output policy
-                   → unverified suggestion OR clarification
+```sh
+PYTHONPATH=src:.venv/lib/python3.12/site-packages .venv-ml/bin/python scripts/data/train_popsign_pilot.py --output data/local/models/popsign-pilot-new --epochs 30
 ```
 
-The movement heuristic proposes an activity interval; it does not prove that movement is ASL or identify linguistic sentence boundaries. Translation still uses the complete message. No calibrated semantic confidence exists. The service therefore never labels a result verified and never supplies a percentage confidence score.
+Training defaults to the downloaded 36 training and 9 validation originals under
+`data/local/popsign-training-pilot-2026-11-21/`. Inputs must match their recorded
+hashes, PopSign identity and publisher partitions; exact cross-partition duplicates
+are rejected. Validation examples do not enter optimization or checkpoint
+selection. The final checkpoint and its source-manifest hash are recorded with
+predictions, loss, confusion matrices and a restore check.
 
-The draft everyday output scope includes greetings, thanks, yes/no, help, understanding, repetition, slower signing and wellbeing. It is enforced by a small English output allowlist, **not a validated ASL vocabulary detector**. Out-of-scope predictions are withheld. The model may still produce a wrong in-scope suggestion; the scope gate does not establish accuracy.
+The model is a small CNN followed by a GRU, initialized with random weights.
+It uses 16 uniformly sampled RGB frames spanning each whole clip, resized with
+aspect ratio preserved to a 64×64 canvas. These low-resolution inputs lose hand
+detail and can learn recording backgrounds. It uses **no MediaPipe, RTMPose,
+UniSign, How2Sign or third-party pretrained weights**. This is a training-process
+baseline, not a selected production architecture.
 
-Typed replies are currently displayed as text. **Text-to-sign, reviewed signing clips, realistic avatars and real-time interpretation are unfinished.** The first offline translation differed from its reference; [baseline evidence](data/local-baseline-results-2026-11-18.md) is retained. No training has run.
+## Scope and evaluation
 
-## Local boundaries
+- Three isolated signs do not establish sentence translation. ASL grammar,
+  coarticulation, facial expression and discourse need continuous paired data.
+- Nine validation clips and unresolved signer overlap do not establish
+  generalization. Expand licensed isolated-sign recordings across verified
+  signer groups and include unsupported input before making quality claims.
+- A validation score above the majority baseline is only an elementary admission
+  gate, not evidence of production quality or calibrated confidence.
+- Camera output, when a later model is eligible, remains an unverified candidate
+  or abstention; no percentage semantic confidence is exposed. Pixel motion is
+  an engineering heuristic, not signer/framing detection or ASL identification.
+- Video requests remain bounded to 30 seconds and 16 MiB and are processed in
+  memory. They are not saved or used for training by the service. One job runs
+  at a time; cancellation hides its result while admission remains occupied
+  until processing finishes. No internet-facing deployment was started.
 
-- Video is processed in memory on this computer and is not saved by the service. Python/OS memory reclamation is not secure erasure. No clip is used for training.
-- The service listens on loopback port 8002, behind the Vite development proxy `/research`. It is a local experiment, not an internet-facing deployment.
-- One inference operation runs at a time. Cancelling clears its result; the operation retains admission until its thread exits. Short-lived text/job metadata remains in memory, with at most twelve jobs and ten-minute access expiry.
-- The original `/v1` API, 553-point landmark contract, ten-second limits and provider approval state are unchanged. The experiment uses an independent video endpoint and 133-point pose schema.
-- No AWS resources or new GitHub run were started for this work.
+## Next work
 
-## Review checkpoints
+Train and evaluate isolated signs first while **collecting and reviewing full
+sentence recordings in parallel**. Do not wait for a large isolated vocabulary
+before starting sentence data collection. Sentence translation requires its own
+continuous-video/English supervision and independent evaluation; concatenating
+word predictions is not ASL translation. Reviewed text-to-sign playback is a
+separate data and implementation track.
 
-| Check | Current evidence / next gate |
-|---|---|
-| No answer supplied with input | Raw-video transport, unit and browser tests |
-| Video + pose processing | Actual held-out clip and real WebM decode checks |
-| Uncertainty handling | Framing/movement/scope abstention and unverified-output tests |
-| ASL → English correctness | Not passed; requires reviewed held-out messages and error analysis |
-| Real-time speed | Not passed; profile complete pipeline and replace buffered design |
-| Text → ASL | Pending complete reviewed utterance assets and playback |
-| Release | Both translation directions, actual phone tests and Deaf ASL evaluation remain required |
-
-Next model work: assemble permitted **training** data, keep validation/test data separate by signer and source, verify pose/text alignment, then fine-tune and compare on a frozen evaluation set. The current How2Sign validation download must not become training data. Unit tests establish software behaviour; they cannot establish ASL comprehension.
+PopSign is published under CC BY 4.0; attribution and licence snapshots accompany
+the private subset. This does not change licences of the retired model or confer
+public signer playback/likeness rights. The [earlier How2Sign baseline](data/local-baseline-results-2026-11-18.md)
+is retained as historical research evidence, not the current product model.

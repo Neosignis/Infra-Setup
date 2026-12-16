@@ -117,6 +117,9 @@ class ServiceTests(unittest.TestCase):
         self.assertTrue(data['available'])
         self.assertFalse(data['quality_validated'])
         self.assertFalse(data['confidence_calibrated'])
+        self.assertEqual(data['model_family'], 'popsign_rgb_pilot_v1')
+        self.assertEqual(data['supported_labels'], ['hello', 'yes', 'no'])
+        self.assertFalse(data['sentence_translation_supported'])
 
     def test_origin_header_and_host_guard(self):
         self.assertEqual(self.client.get('/status').status_code, 403)

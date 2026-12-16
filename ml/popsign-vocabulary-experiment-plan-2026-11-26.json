@@ -1,0 +1,33 @@
+{
+  "schema_version": "neosignis.popsign-vocabulary-experiment-plan.v1",
+  "date": "2026-11-26",
+  "authorization": "User supplied the complete local training/evaluation request.",
+  "dataset": "data/local/popsign-vocabulary-15-2026-11-25",
+  "output": "data/local/models/popsign-vocabulary-experiments-2026-11-26",
+  "partition_policy": "120 fitting, 60 development validation, 2192 test filenames reserved as metadata only. No final-test video acquisition or evaluation.",
+  "training_device": "cpu",
+  "device_reason": "Local CPU/MPS probe passed CPU at 64/128 pixels; both MPS probes failed on the existing AdaptiveAvgPool2d(3,3). Keep the architecture and device constant rather than change the baseline to fit the GPU.",
+  "threads": 2,
+  "seed": 20261123,
+  "epochs": 30,
+  "batch_size": 6,
+  "optimizer": {"name": "AdamW", "learning_rate": 0.003, "weight_decay": 0.001},
+  "initialization": "random_no_pretrained_weights",
+  "frames": 16,
+  "architecture": "existing_small_2d_cnn_then_gru",
+  "experiments": [
+    {"id": "baseline-rgb64", "side": 64, "representation": "rgb", "purpose": "Existing architecture/entry point on the same fifteen-label split."},
+    {"id": "rgb128", "side": 128, "representation": "rgb", "purpose": "Change spatial resolution alone to retain more hand detail."},
+    {"id": "motion128", "side": 128, "representation": "temporal_difference", "purpose": "Change representation alone versus rgb128, reducing static background/appearance cues. First frame zero; subsequent consecutive sampled-frame differences divided by two."}
+  ],
+  "selection": "Final-epoch development macro F1, then accuracy, then lower inference latency. Validation selects among configurations; it is not independent test evidence.",
+  "epoch_selection": "Fixed final epoch, no validation-driven early stopping or best-epoch search.",
+  "augmentation": "None in this bounded comparison; avoids unchecked ASL label-changing transformations.",
+  "smoke_test": "Small real training-only gradient and checkpoint roundtrip before the three complete runs.",
+  "inference_measurement": "Warm single-clip CPU tensor inference and separately measured source decoding plus preprocessing, with median and p95, on a training clip only.",
+  "dataset_linguistic_review": "pending",
+  "promotion": "experimental_only_no_call_backend_change",
+  "paid_cloud_compute": false,
+  "expanded_downloads_beyond_existing_fifteen_word_corpus": false,
+  "disk_reserve_GiB": 8
+}

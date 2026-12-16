@@ -70,6 +70,7 @@ jobs:
       - run: python -m pip install torch==2.9.0 --index-url https://download.pytorch.org/whl/cpu
       - run: python -m pip install transformers==4.40.0 sentencepiece==0.2.0 opencv-python==4.10.0.84
       - run: PYTHONPATH=src python -m unittest discover -s tests -p 'test_training_*.py' -v
+      - run: PYTHONPATH=src python -m unittest discover -s tests -p 'test_popsign_*.py' -v
   workbench:
     runs-on: ubuntu-latest
     steps:

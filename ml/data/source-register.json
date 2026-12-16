@@ -12,7 +12,7 @@
         "ase"
       ],
       "published_license": "CC BY 4.0",
-      "product_training_status": "candidate_requires_attribution_and_scope_review",
+      "product_training_status": "publisher_cc_by_4_commercial_permission_verified_attribution_required_data_quality_pending",
       "intended_assessment": "Isolated recognition/pretraining only; verify vocabulary and capture compatibility.",
       "checked_at": "2026-11-15",
       "rights_review_status": "pending",
@@ -21,9 +21,9 @@
       "downloaded": true,
       "artifact_sha256": "2e13e83cf380a83fd2a44ed516325dc315623df3c10cd5d9da428d60cb7ee0ae",
       "access_url": "https://signdata.cc.gatech.edu/view/guides/downloading_popsign/index.html",
-      "access_status": "selected_archive_downloaded_structure_checked_not_training_approved",
+      "access_status": "expanded_original_subset_downloaded_technical_checks_passed_human_review_pending",
       "access_instructions": "Use official per-sign TAR archives for a dataset/category/split/sign. Inspect file sizes before downloading; preserve train/val/test. Preview videos are resized and speed-adjusted, not training originals. Non-game does not automatically mean no-signing or invalid ASL.",
-      "access_checked_at": "2026-11-17",
+      "access_checked_at": "2026-11-23",
       "download_guide_url": "https://signdata.cc.gatech.edu/view/guides/downloading_popsign/index.html",
       "download_url_template": "https://signdata.cc.gatech.edu/data/{dataset}/{category}/{split}/{sign}.tar",
       "documented_example_url": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/after.tar",
@@ -63,7 +63,125 @@
         "archive_bytes": 925061120
       },
       "downloaded_at": "2026-11-18",
-      "acquisition_evidence_path": "docs/data/popsign-sample-acquisition-2026-11-18.json"
+      "acquisition_evidence_path": "docs/data/popsign-sample-acquisition-2026-11-18.json",
+      "training_subset_acquisition": {
+        "downloaded_at": "2026-11-21",
+        "category": "game",
+        "labels": [
+          "hello",
+          "yes",
+          "no"
+        ],
+        "training_clips": 36,
+        "validation_clips": 9,
+        "original_video_bytes": 254307284,
+        "manifest_sha256": "5fd33621211515f538dd5c8b2862cb5787017858b2c685093eeeb770b20358f9",
+        "report": "docs/data/popsign-training-subset-2026-11-21.json",
+        "local_directory": "data/local/popsign-training-pilot-2026-11-21",
+        "sampling": "first eligible archive members; not representative",
+        "signer_disjointness_verified": false,
+        "linguistic_review_completed": false,
+        "model_trained": false
+      },
+      "small_scratch_training": {
+        "completed_at": "2026-11-23",
+        "selection_record": "ml/popsign-recognition-selection.json",
+        "training_examples": 36,
+        "validation_examples": 9,
+        "validation_correct": 2,
+        "model_enabled": false,
+        "validation_improved_over_baseline": false
+      },
+      "expanded_subset_acquisition": {
+        "downloaded_at": "2026-11-23",
+        "report": "docs/data/popsign-expanded-2026-11-23.json",
+        "local_directory": "data/local/popsign-expanded-2026-11-23",
+        "manifest_sha256": "f57085de1a4354e26b484a70496e7c1625a35522c37ccc89a9422df581ae78bb",
+        "labels": [
+          "hello",
+          "yes",
+          "no"
+        ],
+        "training_clips": 93,
+        "validation_clips": 24,
+        "test_clips": 24,
+        "publisher_participant_ids": {
+          "train": 31,
+          "val": 8,
+          "test": 8
+        },
+        "test_lock_sha256": "730871780c92b0d320a3d0fe359d4283faecd33534fd320156f1e67df8f0708b",
+        "publisher_id_split_overlap": false,
+        "signer_identity_independently_verified": false,
+        "linguistic_review_completed": false,
+        "framing_review_completed": false,
+        "model_trained": false
+      },
+      "expanded_subset_training": {
+        "completed_at": "2026-11-24",
+        "result_record": "ml/popsign-expanded-baseline-2026-11-24.json",
+        "training_examples": 93,
+        "validation_examples": 24,
+        "validation_correct": 6,
+        "reserved_test_examples_used": 0,
+        "model_enabled": false,
+        "review_basis": "user_confirmation_for_experiment"
+      },
+      "training_repetition_growth": {
+        "downloaded_at": "2026-11-25",
+        "report": "docs/data/popsign-training-growth-2026-11-25.json",
+        "local_directory": "data/local/popsign-expanded-2026-11-25",
+        "manifest_sha256": "9420a4de558c8e5a0fe90c62d888a15c3cbf218ff82c26975c2023342cae8c9b",
+        "new_training_clips": 372,
+        "training_clips": 465,
+        "validation_clips": 24,
+        "test_reservations": 24,
+        "test_lock_sha256": "730871780c92b0d320a3d0fe359d4283faecd33534fd320156f1e67df8f0708b",
+        "validation_and_test_records_unchanged": true,
+        "reserved_test_videos_opened": 0,
+        "technical_quality_checked": true,
+        "new_linguistic_review_completed": false,
+        "new_framing_review_completed": false,
+        "model_trained": false
+      },
+      "vocabulary_expansion": {
+        "date": "2026-11-25",
+        "labels": [
+          "hello",
+          "yes",
+          "no",
+          "bye",
+          "please",
+          "thankyou",
+          "water",
+          "drink",
+          "food",
+          "wait",
+          "where",
+          "who",
+          "why",
+          "finish",
+          "happy"
+        ],
+        "counts": {
+          "train": 120,
+          "val": 60
+        },
+        "summary_path": "docs/data/popsign-vocabulary-15-2026-11-25.json",
+        "manifest_sha256": "03862fd0a95cf40c286fb3ffee8e7b3600a872ec3b5ff126d66ed41c1ca4bc5c",
+        "model_trained": false,
+        "human_review_completed": false,
+        "test_video_files_acquired": 0
+      },
+      "cloud_storage": {
+        "date": "2026-11-26",
+        "bucket": "neosignis-datasets-324793866495-us-east-1",
+        "manifest_key": "snapshots/cloud-migration-2026-11-26/4d7ce0eb1635aeb37155cec525a1fa1c44389bab9aec393c128ca351231b54d2/manifest.json",
+        "completion_key": "snapshots/cloud-migration-2026-11-26/4d7ce0eb1635aeb37155cec525a1fa1c44389bab9aec393c128ca351231b54d2/completion-with-exclusions.json",
+        "local_bulk_data": "offloaded_selective_restore_required",
+        "local_metadata_retained": true,
+        "training_or_quality_approval_changed": false
+      }
     },
     {
       "id": "asl-citizen",
@@ -170,7 +288,9 @@
         "raw_training_video_downloaded": false,
         "training_run": false,
         "report": "docs/data/training-preparation-2026-11-18.json"
-      }
+      },
+      "active_for_product_training": false,
+      "retired_from_active_model_path_at": "2026-11-23"
     },
     {
       "id": "clerc-epee",

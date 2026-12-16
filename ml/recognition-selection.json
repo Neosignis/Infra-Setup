@@ -64,5 +64,10 @@
   "pose_score_semantics": "raw finite SimCC response; not a probability",
   "local_small_adapter_training_completed": true,
   "small_adapter_experiment_report": "docs/data/small-adapter-training-2026-11-18.json",
-  "small_adapter_validation_improved": false
+  "small_adapter_validation_improved": false,
+  "active": false,
+  "status": "retired_from_active_model_path",
+  "retired_at": "2026-11-23",
+  "replacement_selection": "ml/popsign-recognition-selection.json",
+  "retirement_reason": "Commercial MVP must not depend on the published noncommercial How2Sign/UniSign releases. Historical records are retained, not loaded by the active service."
 }

@@ -3,15 +3,17 @@ import { Icon, CameraIllustration } from './ContributorStudio';
 import { cameraError } from './domain';
 import { RecordingSession } from './recorder';
 import { cancelMessage, getMessage, researchStatus, submitMessage, type Outcome, type ResearchStatus } from './interpreter-client';
+import BrandMark from './BrandMark';
+import { ThemeToggle } from './Theme';
 
 const reasons: Record<string, string> = {
   framing: 'I could not see enough of your face, upper body and signing hands. Adjust the camera and try again.',
   no_clear_activity: 'I could not identify clear signing movement. Try again with the complete message.',
   too_short: 'Please record a complete message, including its beginning and end.',
   unfinished_message: 'The recording reached its limit. Please try a shorter complete message.',
-  outside_pilot_scope: 'I could not interpret this within the everyday pilot scope. Please repeat a short everyday message.',
+  outside_pilot_scope: 'I could not recognize a supported sign. This pilot covers hello, yes and no.',
 };
-const phases: Record<string, string> = { loading_pose: 'Preparing the signing detector…', detecting: 'Checking signing activity and framing…', loading_model: 'Preparing the interpreter. The first message takes longer…', translating: 'Interpreting your message…' };
+const phases: Record<string, string> = { loading_pose: 'Preparing video processing…', detecting: 'Checking the recording…', loading_model: 'Preparing the sign recognizer…', translating: 'Checking the supported signs…' };
 
 export default function Interpreter({ active, onStudio }: { active: boolean; onStudio: () => void }) {
   const [camera, setCamera] = useState<'off' | 'requesting' | 'on'>('off');
@@ -25,7 +27,7 @@ export default function Interpreter({ active, onStudio }: { active: boolean; onS
   const submission = useRef(0);
 
   async function refresh() {
-    try { const next = await researchStatus(); if (mounted.current) { setStatus(next); setConnection(next.available ? 'Experimental model connected' : 'Local model setup is incomplete'); } }
+    try { const next = await researchStatus(); if (mounted.current) { setStatus(next); setConnection(next.available ? 'Experimental model connected' : next.unavailable_reason === 'pilot_validation_failed' ? 'Training complete; recognition needs improvement' : 'Local model setup is incomplete'); } }
     catch { if (mounted.current) { setStatus(null); setConnection('Local interpreter is offline'); } }
   }
   function stopCamera() {
@@ -91,16 +93,16 @@ export default function Interpreter({ active, onStudio }: { active: boolean; onS
   return <div className="app-shell interpreter-shell">
     <a className="skip-link" href="#main">Skip to interpreter</a>
     <aside className="sidebar" aria-label="Interpreter navigation">
-      <a className="brand" href="#interpreter"><span className="brand-mark"><Icon name="camera" size={26} /></span><span>neosignis<span className="brand-subtitle">INTERPRETER</span></span></a>
+      <a className="brand" href="#interpreter"><span className="brand-mark"><BrandMark /></span><span>Neosignis<span className="brand-subtitle">INTERPRETER</span></span></a>
       <div className="workspace-label">YOUR CONVERSATION</div>
-      <nav><button className="nav-item active" aria-current="page"><Icon name="camera" /> Interpreter</button><button className="nav-item" onClick={onStudio}><Icon name="clips" /> Contributor Studio</button></nav>
+      <nav><button className="nav-item active" aria-current="page"><Icon name="camera" /> Interpreter</button><a className="nav-item" href="#call"><Icon name="camera" /> Video call</a><button className="nav-item" onClick={onStudio}><Icon name="clips" /> Contributor Studio</button></nav>
       <div className="sidebar-note"><span className="eyebrow">ONE ENGINE. HUMAN CONNECTION.</span><p>Your hands.<br />Your message.</p><div className="small-rule" /><span>ASL → English · Local experiment</span></div>
       <div className="local-label"><span className="status-dot" /> Processed on this computer</div>
     </aside>
-    <div className="main-shell"><header className="topbar"><span>Neosignis <span className="topbar-slash">/</span> Interpreter</span><span className="build-badge">EXPERIMENTAL <span>MESSAGE BY MESSAGE</span></span></header>
+    <div className="main-shell"><header className="topbar"><span>Workspace <span className="topbar-slash">/</span> <strong>Interpreter</strong></span><div className="topbar-actions"><span className="build-badge">EXPERIMENTAL <span>MESSAGE BY MESSAGE</span></span><ThemeToggle /></div></header>
       <main id="main">
-        <div className="page-heading"><div><div className="eyebrow">MAKE ROOM FOR YOUR MESSAGE</div><h1>Sign. Be understood.</h1><p>Record a complete ASL message and try an English interpretation.</p></div><span className="language-pill"><span>ASL</span> American Sign Language</span></div>
-        <div className="scope-banner"><Icon name="info" /><p><strong>Early model experiment.</strong> Translations are unverified and processing is slower than a live conversation. Please check any suggestion before relying on it.</p></div>
+        <div className="page-heading"><div><div className="eyebrow">MAKE ROOM FOR YOUR MESSAGE</div><h1>Sign. <span className="text-accent">Be understood.</span></h1><p>Isolated-sign pilot: hello, yes and no. Sentence translation is not available.</p></div><span className="language-pill"><span>ASL</span> American Sign Language</span></div>
+        <div className="scope-banner"><Icon name="info" /><p><strong>Three-sign training pilot.</strong> This experiment covers hello, yes and no only. Recognition stays disabled when validation does not beat the baseline; it does not translate sentences.</p></div>
         {error && <div className="feedback error" role="alert"><Icon name="info" />{error}</div>}
         <div className="workbench-grid interpreter-grid">
           <section aria-label="Sign a message"><div className="panel camera-panel">
@@ -127,7 +129,7 @@ export default function Interpreter({ active, onStudio }: { active: boolean; onS
             <div className="panel reply-panel"><span className="eyebrow">YOUR RESPONSE</span><h2>Keep the conversation going.</h2><label className="field-label" htmlFor="typed-reply">Type a reply</label><textarea id="typed-reply" value={reply} maxLength={500} onChange={event => setReply(event.target.value)} placeholder="Write a response for your conversation partner…" /><button className="button" disabled={!reply.trim()} onClick={() => setShownReply(reply.trim())}>Show my reply</button>{shownReply && <p className="reply-text" aria-live="polite">{shownReply}</p>}<p className="field-help">Replies are shown as text. Signed playback is not available yet.</p></div>
           </aside>
         </div>
-        <details className="pilot-scope"><summary>Everyday pilot scope</summary><p>Greeting, thanks, yes/no, asking for help, understanding, repetition, slower signing and wellbeing. These are a draft evaluation scope, not validated language coverage.</p><p>Activity detection uses a movement heuristic. Movement alone does not prove that a message is ASL.</p></details>
+        <details className="pilot-scope"><summary>Current recognition scope</summary><p>The PopSign pilot is trained on hello, yes and no. It does not understand complete ASL messages, and signer-independent accuracy has not been established.</p><p>This baseline uses video frames directly. Pixel movement alone does not establish that a person is signing ASL.</p></details>
         <footer><span>NEOSIGNIS · HUMAN CONNECTION</span><span>Recordings are processed on this computer and are not saved by the interpreter.</span></footer>
       </main>
     </div>

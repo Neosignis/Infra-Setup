@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const id = '12345678-1234-1234-1234-123456789abc';
-const status = { available: true, busy: false, mode: 'experimental_buffered_video', quality_validated: false, confidence_calibrated: false };
+const status = { available: true, busy: false, mode: 'experimental_buffered_video', model_family: 'popsign_rgb_pilot_v1', quality_validated: false, confidence_calibrated: false };
 
 // These fixtures test browser behaviour, not model accuracy. Real inference is
 // checked independently against the local service and held-out recordings.

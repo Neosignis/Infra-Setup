@@ -10,7 +10,7 @@ HAND_EDGES = [(0, finger) for finger in (1, 5, 9, 13, 17)] + [
     (finger + offset, finger + offset + 1) for finger in (1, 5, 9, 13, 17) for offset in range(3)]
 
 
-def inspect_video(path, *, max_frames=7200):
+def inspect_video(path, *, max_frames=7200, max_width=1920, max_height=1080):
     import av
     path = Path(path)
     if not 0 < path.stat().st_size <= 8 * 1024**2:
@@ -24,7 +24,7 @@ def inspect_video(path, *, max_frames=7200):
         rate = stream.average_rate
         source_time_base = str(stream.time_base)
         for count, frame in enumerate(container.decode(video=0), 1):
-            if count > max_frames or not (0 < frame.width <= 1920 and 0 < frame.height <= 1080):
+            if count > max_frames or not (0 < frame.width <= max_width and 0 < frame.height <= max_height):
                 raise ValueError('Source video exceeds review decode bounds')
             if dimensions is not None and dimensions != (frame.width, frame.height):
                 raise ValueError('Changing frame dimensions')
@@ -133,7 +133,9 @@ def make_review_video(source_path, sample, output_path, *, extractor=None):
             derived.time_base = clock
             for packet in stream.encode(derived): target.mux(packet)
         for packet in stream.encode(): target.mux(packet)
-    derived = inspect_video(output_path)
+    # The diagnostic deliberately doubles width and adds a banner. Keep the
+    # original source limits, and bound the derivative to its expected canvas.
+    derived = inspect_video(output_path, max_width=w * 2, max_height=encoded_height)
     if derived['frames'] != info['frames'] or not np.allclose(derived['timestamps_ms'], info['timestamps_ms'], atol=.1, rtol=0):
         raise ValueError('Derived review video did not preserve source frame count/timing')
     thumb = output_path.with_suffix('.jpg')

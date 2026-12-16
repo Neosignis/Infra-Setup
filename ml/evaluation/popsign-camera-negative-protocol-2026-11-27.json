@@ -1,0 +1,25 @@
+{
+  "schema_version": "neosignis.popsign-camera-negative-protocol.v1",
+  "date": "2026-11-27",
+  "status": "prepared_no_new_camera_or_negative_recordings_available",
+  "purpose": "Assess real browser-camera behavior, unsupported inputs and segmentation separately from closed-vocabulary PopSign accuracy.",
+  "devices": ["Mac Chrome", "iPhone Chrome"],
+  "capture": {"max_clip_seconds": 5, "audio": false, "retain_original_timestamps": true, "no_mirroring_of_saved_source": true, "permissions": "Explicit contributor recording permission; training use separately documented."},
+  "nonlanguage_negatives": [
+    {"label": "idle", "examples_per_device": 5, "instructions": "Remain in frame without signing; vary ordinary posture and lighting."},
+    {"label": "ordinary_motion", "examples_per_device": 5, "instructions": "Ordinary nonsigning actions such as reaching for an object or adjusting glasses; do not intentionally reproduce target signs."}
+  ],
+  "linguistic_examples": {
+    "supported_signs": "One reviewed complete example of each target word per device per evaluation signer, expanding later across people and conditions.",
+    "unsupported_signs": "At least ten fluent-reviewer-confirmed ASL signs outside the current 15-label vocabulary per evaluation signer. Do not label a learner's uncertain attempts as linguistic ground truth.",
+    "signers": "New evaluation participants excluded from all fitting; a fluent ASL reviewer must establish target meanings."
+  },
+  "review_fields": ["meaning_described_by_reviewer", "publisher_or_requested_label_matches", "complete_sign_visible", "face_body_hand_detail_sufficient", "signing_start_end_visible", "recording_quality", "reviewer_code", "reviewer_ASL_experience", "decision", "notes"],
+  "technical_record_fields": ["clip_id", "file_sha256", "device", "browser", "resolution", "frame_rate", "duration", "participant_code", "session_code", "capture_condition", "reference_review_status", "partition"],
+  "partition_policy": "Keep development negatives/camera checks separate from a later frozen final test. One person, session or duplicate recording cannot appear in fitting and final evaluation. Unknown overlap remains explicitly unresolved.",
+  "metrics": ["per-word precision/recall", "macro_F1", "false_accept_rate_on_idle", "false_accept_rate_on_ordinary_motion", "false_accept_rate_on_unsupported_ASL", "supported_sign_coverage_at_threshold", "rejection_rate", "source_decode_latency", "model_latency", "capture_to_display_latency_median_p95", "memory_on_actual_devices"],
+  "threshold_policy": "Choose any rejection threshold on development negatives only, freeze it, then evaluate once on distinct held-out negatives/signers. A maximum softmax value is not calibrated confidence.",
+  "prohibited_claims_until_measured": ["calibrated confidence", "reliable rejection", "live-camera recognition accuracy", "real-time sentence translation"],
+  "current_missing_inputs": ["fluent ASL reviewer", "fluent evaluation signers", "real Mac/iPhone capture recordings", "ordinary-motion and unsupported-sign negative recordings"],
+  "public_model_promotion": false
+}

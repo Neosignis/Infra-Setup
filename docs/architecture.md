@@ -1,5 +1,29 @@
 # Neosignis system architecture
 
+**Founder correction, 23 November 2026:** the initial product is a first-party
+Neosignis browser call between two participants in different locations. Each has
+a separate session in one protected room; remote video, typed text, attributed
+ASL-to-English output and remotely delivered English-to-ASL output are core
+requirements. Google Meet/Zoom are experience references; their external plugins
+remain later work. The engine remains transport-independent. **24 November update:**
+the [call prototype](remote-call-demo.md) now provides expiring rooms, protected
+signaling, WebRTC media and typed peer messages. An opt-in adapter now checks
+bounded, video-only hello/yes/no clips on the host Mac and delivers sender-shared
+unverified suggestions; exact typed references play at both peers. Only three
+attributed training references are served through room authentication. Model
+validation remains 25%; relay coverage, reliable recognition and sentences are
+missing. The complete target is not met.
+
+Target call boundary: Chrome/Mac participant ↔ protected signaling + WebRTC
+media (tested ICE/TURN path) ↔ Chrome/iPhone participant. Recognition and reviewed
+sign playback attach to room/participant/turn-scoped events. Each endpoint shows
+remote media, transcript and accessible signing playback. Use a reachable HTTPS
+endpoint, short-lived room access, visual connection states, reconnect epochs and
+no default call recording. Provider/hosting/relay selection and costs remain open;
+no deployment is implied. [Corrected acceptance](mvp-acceptance.md) and
+[remote demo scope](../ml/evaluation/weekly-demo-2026-11-23.remote-v2.scope.json)
+govern the new call work.
+
 Current reviewed baseline and implementation status: [System Architecture and Delivery Plan v2.0](neosignis-system-architecture-and-delivery-plan.md), dated 16 November 2026. Diagrams below describe the target; they are not deployment evidence.
 
 The first deliverable is one platform-independent interpretation engine demonstrated through our own camera workbench. The engine recognizes ASL into text, then supports a bounded response-to-sign loop. AWS hosts reproducible environments; platform adapters are added only after the engine is measured.

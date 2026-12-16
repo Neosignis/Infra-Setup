@@ -13,7 +13,7 @@ class FakeRecorder {
   start() { this.state = 'recording'; }
   stop() { this.state = 'inactive'; this.onstop?.(); }
 }
-const ready = { available: true, busy: false, mode: 'experimental_buffered_video', quality_validated: false, confidence_calibrated: false };
+const ready = { available: true, busy: false, mode: 'experimental_buffered_video', model_family: 'popsign_rgb_pilot_v1', quality_validated: false, confidence_calibrated: false };
 const id = '12345678-1234-1234-1234-123456789abc';
 const stopped = vi.fn();
 beforeEach(() => {
@@ -40,6 +40,14 @@ async function recordMessage() {
 }
 
 describe('Interpreter experience', () => {
+  it('explains that a completed training run failed validation and disables submission', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ...ready, available: false, unavailable_reason: 'pilot_validation_failed' }) }));
+    render(<Interpreter active onStudio={vi.fn()} />);
+    expect(await screen.findByText('Training complete; recognition needs improvement')).toBeInTheDocument();
+    expect(screen.getByText(/Sentence translation is not available/)).toBeInTheDocument();
+    await recordMessage();
+    expect(screen.getByRole('button', { name: 'Interpret message' })).toBeDisabled();
+  });
   it('is the main screen and never asks for a meaning label', async () => {
     render(<App />);
     expect(screen.getByRole('heading', { name: 'Sign. Be understood.' })).toBeInTheDocument();

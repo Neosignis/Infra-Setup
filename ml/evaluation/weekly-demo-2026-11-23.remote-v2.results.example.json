@@ -1,0 +1,138 @@
+{
+  "schema_version": "neosignis.weekly-demo-results.v2",
+  "scope_id": "weekly-demo-2026-11-23-remote-v2",
+  "scope_path": "ml/evaluation/weekly-demo-2026-11-23.remote-v2.scope.json",
+  "scope_sha256": "88ce4d0dd804b1e299c7883187f7dbe17b21ba73fc89aeb5d2e2490cf0b2c9ce",
+  "status": "not_run",
+  "demo_ready": false,
+  "conversation_demo_ready": false,
+  "demo_at": null,
+  "audience": null,
+  "model_sha256": null,
+  "evaluation_manifest_sha256": null,
+  "playback_asset_manifest_sha256": null,
+  "review_evidence": null,
+  "call_deployment": {
+    "https_url": null,
+    "room_provider": null,
+    "relay_provider": null,
+    "signaling_version": null,
+    "evidence": null
+  },
+  "endpoint_pair": [
+    {
+      "device_id": "mac-chrome",
+      "participant_role": null,
+      "location_or_network_label": null,
+      "os_version": null,
+      "browser_version": null,
+      "network": null
+    },
+    {
+      "device_id": "iphone-chrome",
+      "participant_role": null,
+      "location_or_network_label": null,
+      "os_version": null,
+      "browser_version": null,
+      "network": null
+    }
+  ],
+  "runs": [
+    {
+      "role_assignment": "mac_signer_iphone_typer",
+      "status": "not_run",
+      "media_path": null,
+      "quality_metrics": null,
+      "remote_recipient_latency_metrics": null,
+      "clock_method_and_uncertainty": null,
+      "trials_evidence_path": null
+    },
+    {
+      "role_assignment": "iphone_signer_mac_typer",
+      "status": "not_run",
+      "media_path": null,
+      "quality_metrics": null,
+      "remote_recipient_latency_metrics": null,
+      "clock_method_and_uncertainty": null,
+      "trials_evidence_path": null
+    }
+  ],
+  "cases": [
+    {
+      "id": "R01",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "R02",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "R03",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "R04",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "R05",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "R06",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "R07",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "R08",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "R09",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "R10",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "R11",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "R12",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "R13",
+      "status": "not_run",
+      "evidence": null
+    },
+    {
+      "id": "R14",
+      "status": "not_run",
+      "evidence": null
+    }
+  ],
+  "exclusions": [],
+  "failures": [],
+  "notes": [
+    "Planning template only: no room, call, language, playback or latency pass is claimed.",
+    "Record independent actual-phone and cross-location evidence. Desktop emulation and local-only inference are not remote call evidence."
+  ]
+}

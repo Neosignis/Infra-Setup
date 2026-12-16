@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import numpy as np
 
@@ -45,16 +45,16 @@ class PoseDiagnosticTests(unittest.TestCase):
 
 @unittest.skipUnless(importlib.util.find_spec('av') and importlib.util.find_spec('cv2'), 'Optional media review tests')
 class ReviewMediaTests(unittest.TestCase):
-    def source(self, root):
+    def source(self, root, *, width=160, height=120):
         import av
         from fractions import Fraction
         path = Path(root) / 'source.mp4'
         with av.open(path, 'w') as container:
             stream = container.add_stream('libx264', rate=25)
-            stream.width, stream.height, stream.pix_fmt = 160, 120, 'yuv420p'
+            stream.width, stream.height, stream.pix_fmt = width, height, 'yuv420p'
             stream.codec_context.time_base = Fraction(1, 1000)
             for stamp in (0, 40, 100, 160):
-                frame = av.VideoFrame.from_ndarray(np.full((120, 160, 3), 80, dtype=np.uint8), format='bgr24')
+                frame = av.VideoFrame.from_ndarray(np.full((height, width, 3), 80, dtype=np.uint8), format='bgr24')
                 frame.pts, frame.time_base = stamp, Fraction(1, 1000)
                 for packet in stream.encode(frame): container.mux(packet)
             for packet in stream.encode(): container.mux(packet)
@@ -84,6 +84,16 @@ class ReviewMediaTests(unittest.TestCase):
             self.assertIn('stored_indices_do_not_cover_source_exactly', result['engineering_review_flags'])
             self.assertEqual(inspect_video(Path(tmp) / 'review.mp4')['frames'], 4)
 
+    def test_large_source_can_produce_wider_taller_review_without_relaxing_source_bounds(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = self.source(tmp, width=1000, height=1080)
+            output = Path(tmp) / 'review.mp4'
+            result = make_review_video(source, pose(), output)
+            self.assertTrue(result['derived_frame_count_and_pts_checked'])
+            with self.assertRaisesRegex(ValueError, 'bounds'): inspect_video(output)
+            derived = inspect_video(output, max_width=2000, max_height=1128)
+            self.assertEqual((derived['width'], derived['height'], derived['frames']), (2000, 1128, 4))
+
     def test_decode_budget_and_source_overwrite_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = self.source(tmp)
@@ -112,6 +122,89 @@ class ReviewPacketTests(unittest.TestCase):
             self.assertIn('<summary>Show supplied English reference</summary>', page)
             self.assertNotIn('fetch(', page)
             self.assertIn('automatic_training_promotion:false', page)
+            self.assertIn('1 prepared training examples.', page)
+            self.assertNotIn('Eight exact examples', page)
+
+    def test_expanded_selection_preserves_recorded_fitting_ids_and_order(self):
+        cli = self.cli()
+        dataset = Mock(records=[{'id': 'b', 'publisher_split': 'train'}, {'id': 'a', 'publisher_split': 'train'}])
+        run = {'training_ids': ['a']}
+        self.assertEqual(cli.select_review_ids(dataset, run, 'experiment'), ['a'])
+        self.assertEqual(cli.select_review_ids(dataset, run, 'all-prepared'), ['b', 'a'])
+        self.assertEqual(run, {'training_ids': ['a']})
+
+    def test_expanded_selection_rejects_validation_data_and_duplicate_ids(self):
+        cli = self.cli()
+        for records in ([{'id': 'a', 'publisher_split': 'val'}],
+                        [{'id': 'a', 'publisher_split': 'train'}] * 2):
+            with self.subTest(records=records), self.assertRaises(ValueError):
+                cli.select_review_ids(Mock(records=records), {'training_ids': ['a']}, 'all-prepared')
+
+    def test_source_reuse_checks_bytes_and_revision_before_any_network_access(self):
+        cli = self.cli()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); prior = root / 'prior'; prior.mkdir()
+            receipt = {'repo': cli.REPO, 'revision': '0' * 40, 'clips': []}
+            (prior / 'acquisition.json').write_text(json.dumps(receipt))
+            with patch.object(cli.urllib.request, 'urlopen', side_effect=AssertionError('No network')):
+                with self.assertRaisesRegex(ValueError, 'different publisher revision'):
+                    cli.download_sources({'training_ids': ['a']}, root, reuse_roots=[prior])
+
+    def source_fixture(self, cli, root, *, wrong_crc=False):
+        import zlib
+        prior = root / 'prior'; (prior / 'source-clips').mkdir(parents=True)
+        payload = b'preserved source bytes'
+        (prior / 'source-clips/a.mp4').write_bytes(payload)
+        record = {'id': 'a', 'member': 'crop_train/a.mp4', 'path': 'source-clips/a.mp4',
+                  'bytes': len(payload), 'sha256': hashlib.sha256(payload).hexdigest(),
+                  'zip_crc32': zlib.crc32(payload) + int(wrong_crc)}
+        (prior / 'acquisition.json').write_text(json.dumps({'repo': cli.REPO, 'revision': cli.REVISION, 'clips': [record]}))
+        return prior, payload
+
+    def mocked_archive(self, cli, payload):
+        from zipfile import ZipFile
+        buffer = io.BytesIO()
+        with ZipFile(buffer, 'w') as archive:
+            archive.writestr('crop_train/a.mp4', payload)
+            archive.writestr('crop_train/b.mp4', b'new publisher source bytes')
+        class Reader(io.BytesIO):
+            def __init__(self, parts, **kwargs):
+                super().__init__(buffer.getvalue())
+                self.transferred = 1234
+                self.budget = kwargs['budget_bytes']
+        metadata = {'sha': cli.REVISION, 'siblings': [
+            {'rfilename': f'how2sign_rgb_format.zip.a{letter}', 'size': 1000} for letter in 'abcde']}
+        return Reader, json.dumps(metadata).encode()
+
+    def test_expansion_reuses_checked_source_and_downloads_only_missing_clip(self):
+        cli = self.cli()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); prior, payload = self.source_fixture(cli, root)
+            output = root / 'expanded'; output.mkdir()
+            reader, metadata = self.mocked_archive(cli, payload)
+            with patch.object(cli.urllib.request, 'urlopen', return_value=io.BytesIO(metadata)), \
+                    patch.object(cli, 'MultipartRangeReader', reader):
+                receipt = cli.download_sources({'training_ids': ['a', 'b']}, output, reuse_roots=[prior],
+                                               transfer_limit_bytes=64 * 1024**2)
+            self.assertEqual(receipt['reused_clips'], 1)
+            self.assertEqual(receipt['downloaded_clips'], 1)
+            self.assertEqual(receipt['transfer_limit_bytes'], 64 * 1024**2)
+            self.assertEqual((output / 'source-clips/a.mp4').read_bytes(), payload)
+            self.assertEqual((prior / 'source-clips/a.mp4').read_bytes(), payload)
+            with patch.object(cli.urllib.request, 'urlopen', side_effect=AssertionError('Completed packet must reuse locally')):
+                self.assertEqual(cli.download_sources({'training_ids': ['a', 'b']}, output), receipt)
+
+    def test_cached_source_must_match_pinned_archive_crc(self):
+        cli = self.cli()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); prior, payload = self.source_fixture(cli, root, wrong_crc=True)
+            output = root / 'expanded'; output.mkdir()
+            reader, metadata = self.mocked_archive(cli, payload)
+            with patch.object(cli.urllib.request, 'urlopen', return_value=io.BytesIO(metadata)), \
+                    patch.object(cli, 'MultipartRangeReader', reader):
+                with self.assertRaisesRegex(ValueError, 'pinned archive member'):
+                    cli.download_sources({'training_ids': ['a']}, output, reuse_roots=[prior])
+            self.assertFalse((output / 'source-clips/a.mp4').exists())
 
     def test_changed_existing_source_is_rejected_before_network_access(self):
         cli = self.cli()

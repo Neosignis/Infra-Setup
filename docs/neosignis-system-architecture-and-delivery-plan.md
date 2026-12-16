@@ -1,6 +1,6 @@
 # Neosignis System Architecture and Delivery Plan
 
-**Scope update, 18 November 2026:** the founder confirmed mobile + desktop browsers, in-person use, real-time ASL sign-to-text and text-to-sign as the successful MVP. The [MVP acceptance baseline](mvp-acceptance.md) governs release acceptance. Earlier camera, isolated-sign and one-direction milestones are intermediate steps.
+**Scope correction, 23 November 2026:** the founder requires two remotely located participants in separate browser sessions to join a native Neosignis call, with live video and both ASL translation directions reaching the other participant. The previous in-person/shared-device interpretation is superseded. Native call transport is core scope and can progress alongside model work; external Zoom/Meet adapters remain later. The [MVP acceptance baseline](mvp-acceptance.md) and [remote demo scope v2](../ml/evaluation/weekly-demo-2026-11-23.remote-v2.scope.json) govern this correction.
 
 **Version 2.0 — reviewed baseline | 16 November 2026 | Accountable owner: Technical Lead**
 
@@ -45,7 +45,7 @@ Latest verified feature-branch CI: [run 43724239789](https://github.com/Neosigni
 
 ## 3. Architecture principles
 
-1. Build and measure real sign understanding before spending effort on meeting adapters or presenting the camera utility as the product.
+1. Build native two-person remote-call transport alongside real sign understanding. External meeting adapters remain later; neither a camera utility nor a working call alone establishes the ASL product.
 2. Keep a modular API with independent model-worker release/runtime boundaries. Split recognition, planning and rendering into additional deployments only when measured scaling, isolation or dependency needs justify it.
 3. Version capture features, HTTP contracts, linguistic plans and delivered media separately. A single gloss timeline is not sufficient for every layer.
 4. A missing model returns unavailable. An installed model may abstain. Unsupported output must not become a guessed sentence or unrelated signing clip.

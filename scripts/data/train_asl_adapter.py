@@ -11,6 +11,7 @@ import time
 from neosignis.training.adapter import (build_adapter, encode_source, evaluate_loss, fit_step, freeze_base,
                                        generate_text, prepare_labels, select_training)
 from neosignis.training.how2sign import sha256_file
+from neosignis.training.evaluation import assert_fitting_excludes_evaluation
 from neosignis.training.pose import torch_unisign_collate
 from neosignis.training.prepared import PreparedPoseDataset
 from neosignis.training.unisign_runtime import CHECKPOINT_SHA, load_unisign
@@ -33,6 +34,9 @@ def main():
     parser.add_argument('--seed', type=int, default=20261118)
     parser.add_argument('--learning-rate', type=float, default=0.0003)
     parser.add_argument('--max-seconds', type=int, default=720)
+    parser.add_argument('--evaluation-lock', type=Path,
+                        default=Path('ml/evaluation/how2sign-holdout-v1.lock.json'),
+                        help='Required frozen-evaluation reservation; checked before loading weights')
     args = parser.parse_args()
     if (not 1 <= args.examples <= 32 or not 1 <= args.steps <= 64 or not 1 <= args.rank <= 32
             or not math.isfinite(args.learning_rate) or not 0 < args.learning_rate <= .01
@@ -40,15 +44,19 @@ def main():
         parser.error('Experiment exceeds bounded local configuration')
     if args.output.resolve().is_relative_to(args.data_root.resolve()) or args.output.resolve().is_relative_to(args.model_root.resolve()):
         parser.error('Experiment output must be separate from source data and model assets')
-    args.output.mkdir(parents=True, exist_ok=False, mode=0o700)
     started = time.monotonic()
     os.environ.setdefault('HF_HOME', str((args.model_root / 'hf-cache').resolve()))
-    import torch
-    torch.set_num_threads(2); torch.manual_seed(args.seed); torch.use_deterministic_algorithms(True)
     train = PreparedPoseDataset(args.data_root / 'train', split='train', usage='training')
     val = PreparedPoseDataset(args.data_root / 'val', split='val', usage='evaluation')
     if {r['source_video_group'] for r in train.records} & {r['source_video_group'] for r in val.records}:
         raise ValueError('Training and validation source videos overlap')
+    evaluation_reservation = assert_fitting_excludes_evaluation(
+        train.records, args.evaluation_lock, Path(__file__).resolve().parents[2])
+    assert_fitting_excludes_evaluation(val.records, args.evaluation_lock, Path(__file__).resolve().parents[2])
+    evaluation_reservation['development_records_checked'] = len(val.records)
+    args.output.mkdir(parents=True, exist_ok=False, mode=0o700)
+    import torch
+    torch.set_num_threads(2); torch.manual_seed(args.seed); torch.use_deterministic_algorithms(True)
     print(json.dumps({'stage': 'loading_frozen_baseline', 'device': 'cpu'}), flush=True)
     model = load_unisign(args.model_root, device='cpu'); freeze_base(model)
     adapter = build_adapter(model.mt5_model.config.d_model, args.rank)
@@ -64,6 +72,7 @@ def main():
               'training_ids': [train[i].id for i in selected], 'validation_ids': [val[i].id for i in range(len(val))],
               'excluded_training_examples': excluded, 'signer_disjointness_verified': False,
               'alignment_review_complete': False, 'production_promotion': False}
+    config['frozen_evaluation_reservation'] = evaluation_reservation
     write_json(args.output / 'config.json', config)
     cached = {'train': [], 'val': []}
     for split, dataset, indices in [('train', train, selected), ('val', val, range(len(val)))]:

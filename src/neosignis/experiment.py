@@ -51,8 +51,8 @@ def create_app(backend=None, *, web_port=5173):
     @asynccontextmanager
     async def lifespan(app):
         if backend is None:
-            from .training.browser_backend import BrowserBackend
-            app.state.backend = BrowserBackend(os.getenv('NEOSIGNIS_MODEL_ROOT', str(Path(__file__).resolve().parents[2] / 'data/local/models/unisign')))
+            from .training.popsign_model import PopSignBackend
+            app.state.backend = PopSignBackend(os.getenv('NEOSIGNIS_POPSIGN_MODEL_ROOT', str(Path(__file__).resolve().parents[2] / 'data/local/models/popsign-pilot')))
         else:
             app.state.backend = backend
         app.state.busy = False
@@ -83,6 +83,10 @@ def create_app(backend=None, *, web_port=5173):
     def status():
         return {'available': app.state.backend.available(), 'busy': app.state.busy,
                 'mode': 'experimental_buffered_video', 'quality_validated': False,
+                'model_family': 'popsign_rgb_pilot_v1', 'supported_labels': ['hello', 'yes', 'no'],
+                'task': 'isolated_sign_classification', 'sentence_translation_supported': False,
+                'unavailable_reason': (app.state.backend.availability_reason()
+                                       if hasattr(app.state.backend, 'availability_reason') else None),
                 'confidence_calibrated': False, 'max_duration_ms': 30000, 'max_bytes': MAX_BYTES}
 
     @app.post('/jobs')

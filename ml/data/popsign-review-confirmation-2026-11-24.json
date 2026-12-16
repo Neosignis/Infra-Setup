@@ -1,0 +1,11 @@
+{
+  "schema_version": "neosignis.dataset-review-confirmation.v1",
+  "recorded_at": "2026-11-24",
+  "dataset_manifest_sha256": "f57085de1a4354e26b484a70496e7c1625a35522c37ccc89a9422df581ae78bb",
+  "status": "user_confirmed_correct_for_experiment",
+  "basis": "User instructed: assume clip review has been completed and is correct.",
+  "scope": "93 training and 24 validation clips, including the two framing candidates",
+  "independent_reviewer_evidence_supplied": false,
+  "test_records_reviewed_or_used_for_model_selection": false,
+  "changes_to_original_videos_or_labels": false
+}

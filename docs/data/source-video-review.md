@@ -1,5 +1,7 @@
 # Matching source videos and ASL review packet
 
+**20 November update:** the [expanded 32-example packet](expanded-source-video-review.md) now covers every prepared training example. The original eight-example packet below remains preserved.
+
 19 November 2026. Downloaded the **eight exact training RGB clips** from the pinned Uni-Sign publisher mirror and built side-by-side source/pose review videos. Original labels, numeric training poses and model weights were not changed.
 
 ## Open the review

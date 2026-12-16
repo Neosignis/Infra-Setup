@@ -1,0 +1,23 @@
+{
+  "schema_version": "neosignis.popsign-vocabulary-plan.v1",
+  "date": "2026-11-25",
+  "authorization": "User requested more words beyond yes, no and hello.",
+  "dataset": "popsign_v1_0",
+  "category": "game",
+  "labels": ["hello", "yes", "no", "bye", "please", "thankyou", "water", "drink", "food", "wait", "where", "who", "why", "finish", "happy"],
+  "output_directory": "data/local/popsign-vocabulary-15-2026-11-25",
+  "target_train_per_label": 8,
+  "target_validation_per_label": 4,
+  "different_publisher_participant_per_example_within_label_and_split": true,
+  "selection": "Bounded archive-order development sample; does not establish representative performance.",
+  "test": "Freeze all publisher test filenames and identities for these labels as metadata only. No test video bodies acquired or opened. Preserve prior three-sign test lock unchanged.",
+  "max_new_video_bytes": 1073741824,
+  "max_reserved_range_transfer_bytes": 1610612736,
+  "minimum_free_bytes": 8589934592,
+  "max_clip_bytes": 16777216,
+  "prior_three_sign_dataset_modified": false,
+  "prior_model_modified": false,
+  "cloud_resources_to_create": 0,
+  "human_review": "Pending for new clips; earlier confirmation does not extend to this manifest.",
+  "training": "Acquisition and loader preparation only; no new model trained or enabled by this step."
+}

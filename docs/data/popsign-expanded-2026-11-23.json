@@ -1,0 +1,104 @@
+{
+  "schema_version": "neosignis.popsign-expansion-summary.v1",
+  "prepared_at": "2026-11-23",
+  "status": "technical_checks_passed_review_pending",
+  "dataset": "popsign_v1_0",
+  "category": "game",
+  "labels": [
+    "hello",
+    "yes",
+    "no"
+  ],
+  "published_license": "CC BY 4.0",
+  "publisher_data_card": "https://signdata.cc.gatech.edu/view/datasets/popsign_v1_0/",
+  "local_directory": "data/local/popsign-expanded-2026-11-23",
+  "manifest_sha256": "f57085de1a4354e26b484a70496e7c1625a35522c37ccc89a9422df581ae78bb",
+  "quality_report_sha256": "7d3950ddbbc716ea8a05745b3dfb8f1ec5eb23163cc93c5eecc998f95eef6a6d",
+  "test_lock_sha256": "730871780c92b0d320a3d0fe359d4283faecd33534fd320156f1e67df8f0708b",
+  "versioned_test_lock": "ml/evaluation/popsign-three-sign-2026-11-23.test-lock.json",
+  "source_original_video_bytes": 777913392,
+  "http_transfer_bytes": 557183723,
+  "http_transfer_cap_bytes": 1073741824,
+  "local_video_cap_bytes": 1073741824,
+  "reused_originals": 38,
+  "splits": {
+    "train": {
+      "clips": 93,
+      "publisher_participant_ids": 31,
+      "labels": {
+        "hello": 31,
+        "yes": 31,
+        "no": 31
+      }
+    },
+    "val": {
+      "clips": 24,
+      "publisher_participant_ids": 8,
+      "labels": {
+        "hello": 8,
+        "yes": 8,
+        "no": 8
+      }
+    },
+    "test": {
+      "clips": 24,
+      "publisher_participant_ids": 8,
+      "labels": {
+        "hello": 8,
+        "yes": 8,
+        "no": 8
+      }
+    }
+  },
+  "checks": {
+    "all_original_videos_fully_decoded": true,
+    "total_original_frames": 13244,
+    "label_filename_metadata_consistency": true,
+    "exact_byte_duplicates": 0,
+    "decoded_thumbnail_duplicate_groups": 0,
+    "near_duplicate_candidates": 0,
+    "near_duplicate_detection_is_exhaustive": false,
+    "publisher_id_split_overlap": false,
+    "recording_group_split_overlap": false,
+    "monotonic_bounded_timing": true,
+    "technical_warning_flags": 0,
+    "signer_identity_independently_verified": false,
+    "whole_archive_hashes_verified": false,
+    "linguistic_review_completed": false,
+    "framing_review_completed": false
+  },
+  "framing_spot_check": {
+    "clips_spot_checked": 12,
+    "unresolved_candidates": 2,
+    "flag_file": "data/local/popsign-expanded-2026-11-23/framing-review-flags.json"
+  },
+  "duration_s": {
+    "min": 1.0666666666666667,
+    "max": 3.5035000000000003
+  },
+  "dimensions": {
+    "1944x2592": 123,
+    "1080x1920": 18
+  },
+  "test_model_evaluation_performed": false,
+  "test_visual_packet_created": false,
+  "training_loader_records": 117,
+  "training_loader_partitions": [
+    "train",
+    "val"
+  ],
+  "model_trained_on_expansion": false,
+  "active_checkpoint_changed": false,
+  "sentence_translation_supported": false,
+  "review_packet": "data/local/popsign-expanded-2026-11-23/review-train-val/review.html",
+  "contact_sheets": 10,
+  "local_free_bytes_after_preparation": 12165120000,
+  "uploaded_to_aws": false,
+  "automated_tests_passed": 33,
+  "test_groups": {
+    "popsign_data_model_subset": 17,
+    "real_video_quality": 1,
+    "experiment_regression": 15
+  },
+  "current_trained_checkpoint_selection": "ml/popsign-recognition-selection.json"
+}

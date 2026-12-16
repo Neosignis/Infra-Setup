@@ -7,7 +7,7 @@ import JSZip from 'jszip';
 test.beforeEach(async ({ page }) => {
   // Studio tests are independent of the optional research model process.
   await page.route('**/research/status', route => route.fulfill({ json: {
-    available: false, busy: false, mode: 'experimental_buffered_video', quality_validated: false, confidence_calibrated: false,
+    available: false, busy: false, mode: 'experimental_buffered_video', model_family: 'popsign_rgb_pilot_v1', quality_validated: false, confidence_calibrated: false,
   } }));
 });
 

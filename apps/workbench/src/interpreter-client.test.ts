@@ -3,6 +3,10 @@ import { getMessage, researchStatus, submitMessage } from './interpreter-client'
 const id = '12345678-1234-1234-1234-123456789abc';
 afterEach(() => vi.unstubAllGlobals());
 describe('experimental interpreter transport', () => {
+  it('rejects the retired model service even when it is available', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ available: true, busy: false, mode: 'experimental_buffered_video', model_family: 'unisign_how2sign', quality_validated: false, confidence_calibrated: false }) }));
+    await expect(researchStatus()).rejects.toThrow('Unrecognized');
+  });
   it('sends raw video without a selected meaning or signer label', async () => {
     const request = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ id }) });
     vi.stubGlobal('fetch', request);
@@ -23,7 +27,7 @@ describe('experimental interpreter transport', () => {
     }
   });
   it('does not confuse an available experiment with validated quality', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ available: true, busy: false, mode: 'experimental_buffered_video', quality_validated: false, confidence_calibrated: false }) }));
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ available: true, busy: false, mode: 'experimental_buffered_video', model_family: 'popsign_rgb_pilot_v1', quality_validated: false, confidence_calibrated: false }) }));
     expect((await researchStatus()).quality_validated).toBe(false);
   });
   it('gives a useful admission error', async () => {

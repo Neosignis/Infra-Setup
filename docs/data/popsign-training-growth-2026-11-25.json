@@ -1,0 +1,81 @@
+{
+  "schema_version": "neosignis.popsign-training-growth-summary.v1",
+  "prepared_at": "2026-11-25",
+  "status": "technical_checks_passed_review_pending",
+  "dataset": "popsign_v1_0",
+  "category": "game",
+  "published_license": "CC BY 4.0",
+  "local_directory": "data/local/popsign-expanded-2026-11-25",
+  "manifest_sha256": "9420a4de558c8e5a0fe90c62d888a15c3cbf218ff82c26975c2023342cae8c9b",
+  "parent_manifest_sha256": "f57085de1a4354e26b484a70496e7c1625a35522c37ccc89a9422df581ae78bb",
+  "test_lock_sha256": "730871780c92b0d320a3d0fe359d4283faecd33534fd320156f1e67df8f0708b",
+  "quality_report_sha256": "1a338b9ce104d4d2f9ce04245659bb5d6c8e0cfce570e33a6950b55a8cfc4d48",
+  "splits": {
+    "train": {
+      "clips": 465,
+      "publisher_participant_ids": 31,
+      "per_label": {
+        "hello": 155,
+        "yes": 155,
+        "no": 155
+      }
+    },
+    "val": {
+      "clips": 24,
+      "publisher_participant_ids": 8,
+      "per_label": {
+        "hello": 8,
+        "yes": 8,
+        "no": 8
+      }
+    },
+    "test": {
+      "clips": 24,
+      "publisher_participant_ids": 8,
+      "per_label": {
+        "hello": 8,
+        "yes": 8,
+        "no": 8
+      }
+    }
+  },
+  "train_per_participant_per_label": 5,
+  "new_training_clips": 372,
+  "new_video_bytes": 2137991930,
+  "reused_fitting_clips": 117,
+  "available_fitting_video_files": 489,
+  "reserved_test_video_files_opened": 0,
+  "test_originals_remain_in_parent_directory": true,
+  "validation_and_test_records_unchanged": true,
+  "fitting_frames_decoded": 50410,
+  "technical_failures": [],
+  "exact_byte_duplicates": 0,
+  "repeated_decoded_thumbnail_hashes": 0,
+  "near_duplicate_candidates": 0,
+  "cross_split_near_duplicate_candidates": 0,
+  "technical_flags": {},
+  "oversized_archive_members_not_downloaded": {
+    "hello": 3,
+    "yes": 3,
+    "no": 7
+  },
+  "transfer": {
+    "reserved": 2164413376,
+    "received": 2151727357,
+    "requests": 2051
+  },
+  "minimum_free_space_bytes": 8589934592,
+  "free_space_after_checks_bytes": 11673600000,
+  "full_archives_downloaded": false,
+  "full_remote_archive_hashes_verified": false,
+  "new_clip_semantic_and_framing_review_completed": false,
+  "previous_review_confirmation_extended": false,
+  "model_retrained": false,
+  "running_checkpoint_changed": false,
+  "checkpoint_sha256_unchanged": "28af2b318167e83a3440dcc8724b4758e59973d1e21751136f8eeca7cdb52210",
+  "tests_passed": {
+    "popsign": 24,
+    "experiment_regressions": 15
+  },
+  "review_page": "data/local/popsign-expanded-2026-11-25/review-train-val/review.html"
+}

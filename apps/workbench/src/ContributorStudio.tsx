@@ -3,11 +3,14 @@ import { cameraError, canAddClip, formatDuration, MAX_CLIPS, MAX_DURATION_MS, ME
 import { checkEngine, type EngineState } from './engine';
 import { downloadBlob, exportSession, hashBlob } from './export-session';
 import { RecordingSession } from './recorder';
+import BrandMark from './BrandMark';
+import { ThemeToggle } from './Theme';
 
 export function Icon({ name, size = 20 }: { name: string; size?: number }) {
   const paths: Record<string, ReactNode> = {
     camera: <><path d="M14 5h-4L8 8H4v11h16V8h-4z" /><circle cx="12" cy="13" r="3" /></>,
     clips: <><rect x="4" y="4" width="16" height="16" rx="3" /><path d="m10 8 6 4-6 4z" /></>,
+    interpreter: <><path d="M4 4h16v13H9l-5 4z" /><path d="M8 9h8m-8 4h5" /></>,
     arrow: <path d="M5 12h14m-5-5 5 5-5 5" />,
     download: <><path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5" /></>,
     shield: <><path d="m12 3 8 3v6c0 4-8 9-8 9s-8-5-8-9V6z" /><path d="m8 12 3 3 5-6" /></>,
@@ -21,17 +24,17 @@ export function Icon({ name, size = 20 }: { name: string; size?: number }) {
 
 export function CameraIllustration() {
   return <svg className="camera-illustration" viewBox="0 0 480 310" fill="none" aria-hidden="true">
-    <path d="M108 82V48h40m184 0h40v34M108 228v34h40m184 0h40v-34" stroke="#8ba99a" strokeWidth="2" strokeLinecap="round" />
-    <ellipse cx="240" cy="288" rx="126" ry="12" fill="#2c4c40" />
-    <path d="M161 276v-62c0-38 34-61 79-61s79 23 79 61v62" fill="#3c6555" stroke="#90b29e" strokeWidth="1.5" />
-    <path d="M214 148v24c12 11 40 11 52 0v-24" fill="#24483a" stroke="#90b29e" strokeWidth="1.5" />
-    <rect x="201" y="61" width="78" height="100" rx="38" fill="#24483a" stroke="#b0cebc" strokeWidth="1.5" />
-    <path d="M202 99c-4-36 10-53 40-53 28 0 43 19 38 54l-12-27c-22 16-39 10-51 5l-15 21Z" fill="#759b84" />
-    <path d="M221 111h1m35 0h1m-27 24c5 4 13 4 18 0" stroke="#b0cebc" strokeWidth="2.5" strokeLinecap="round" />
-    <path d="m174 244-27-36-8-44c-1-6 6-9 9-3l10 22-4-42c0-8 8-8 9-1l6 34 1-43c0-7 8-7 8 0l3 43 7-34c1-6 8-4 7 2l-6 47 9-13c4-5 10 0 7 6l-12 25-6 31" fill="#24483a" stroke="#b0cebc" strokeWidth="1.5" strokeLinejoin="round" />
-    <path d="m306 244 27-36 8-44c1-6-6-9-9-3l-10 22 4-42c0-8-8-8-9-1l-6 34-1-43c0-7-8-7-8 0l-3 43-7-34c-1-6-8-4-7 2l6 47-9-13c-4-5-10 0-7 6l12 25 6 31" fill="#24483a" stroke="#b0cebc" strokeWidth="1.5" strokeLinejoin="round" />
-    <path d="M139 287c8-25 13-43 25-54l28 7 17 47m62 0 17-47 28-7c12 11 17 29 25 54" fill="#608c73" stroke="#90b29e" strokeWidth="1.5" />
-    <circle cx="240" cy="109" r="62" stroke="#729780" strokeDasharray="3 7" opacity=".55" />
+    <path d="M108 82V48h40m184 0h40v34M108 228v34h40m184 0h40v-34" stroke="#526b9b" strokeWidth="2" strokeLinecap="round" />
+    <ellipse cx="240" cy="288" rx="126" ry="12" fill="#162442" />
+    <path d="M161 276v-62c0-38 34-61 79-61s79 23 79 61v62" fill="#263b65" stroke="#809dcc" strokeWidth="1.5" />
+    <path d="M214 148v24c12 11 40 11 52 0v-24" fill="#152440" stroke="#809dcc" strokeWidth="1.5" />
+    <rect x="201" y="61" width="78" height="100" rx="38" fill="#152440" stroke="#b2ccf5" strokeWidth="1.5" />
+    <path d="M202 99c-4-36 10-53 40-53 28 0 43 19 38 54l-12-27c-22 16-39 10-51 5l-15 21Z" fill="#48679a" />
+    <path d="M221 111h1m35 0h1m-27 24c5 4 13 4 18 0" stroke="#b2ccf5" strokeWidth="2.5" strokeLinecap="round" />
+    <path d="m174 244-27-36-8-44c-1-6 6-9 9-3l10 22-4-42c0-8 8-8 9-1l6 34 1-43c0-7 8-7 8 0l3 43 7-34c1-6 8-4 7 2l-6 47 9-13c4-5 10 0 7 6l-12 25-6 31" fill="#152440" stroke="#b2ccf5" strokeWidth="1.5" strokeLinejoin="round" />
+    <path d="m306 244 27-36 8-44c1-6-6-9-9-3l-10 22 4-42c0-8-8-8-9-1l-6 34-1-43c0-7-8-7-8 0l-3 43-7-34c-1-6-8-4-7 2l6 47-9-13c-4-5-10 0-7 6l12 25 6 31" fill="#152440" stroke="#b2ccf5" strokeWidth="1.5" strokeLinejoin="round" />
+    <path d="M139 287c8-25 13-43 25-54l28 7 17 47m62 0 17-47 28-7c12 11 17 29 25 54" fill="#355384" stroke="#809dcc" strokeWidth="1.5" />
+    <circle cx="240" cy="109" r="62" stroke="#7199e9" strokeDasharray="3 7" opacity=".55" />
   </svg>;
 }
 
@@ -211,13 +214,13 @@ export default function ContributorStudio({ active = true, onInterpreter = () =>
     <a className="skip-link" href="#studio-main">Skip to contributor studio</a>
     <aside className="sidebar" aria-label="Workbench navigation">
       <a href="#studio-main" className="brand" onClick={() => setView('capture')} aria-label="Neosignis contributor studio">
-        <span className="brand-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M8 23V9l16 14V9M8 17l7-8m2 14 7-8" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
-        <span>neosignis<span className="brand-subtitle">CONTRIBUTOR STUDIO</span></span>
+        <span className="brand-mark"><BrandMark /></span>
+        <span>Neosignis<span className="brand-subtitle">CONTRIBUTOR STUDIO</span></span>
       </a>
       <div className="workspace-label">LOCAL WORKSPACE <span>01</span></div>
       <nav>
-        <button className="nav-item" onClick={onInterpreter}><Icon name="arrow" /> Interpreter</button>
-        <button className={`nav-item ${view === 'capture' ? 'active' : ''}`} aria-current={view === 'capture' ? 'page' : undefined} onClick={() => setView('capture')}><Icon name="camera" /> Camera capture <span className="nav-arrow">↗</span></button>
+        <button className="nav-item" onClick={onInterpreter}><Icon name="interpreter" /> Interpreter</button>
+        <button className={`nav-item ${view === 'capture' ? 'active' : ''}`} aria-current={view === 'capture' ? 'page' : undefined} onClick={() => setView('capture')}><Icon name="camera" /> Camera capture</button>
         <button className={`nav-item ${view === 'clips' ? 'active' : ''}`} aria-current={view === 'clips' ? 'page' : undefined} onClick={() => setView('clips')}><Icon name="clips" /> Session clips <span className="nav-count">{clips.length}</span></button>
       </nav>
       <div className="sidebar-note"><span className="eyebrow">ONE ENGINE. HUMAN CONNECTION.</span><p>Start with real signing.<br />Build with clear evidence.</p><div className="small-rule" /><span>ASL first · Everyday meanings</span></div>
@@ -225,7 +228,7 @@ export default function ContributorStudio({ active = true, onInterpreter = () =>
     </aside>
 
     <div className="main-shell">
-      <header className="topbar"><span>Neosignis Interpreter <span className="topbar-slash">/</span> <strong>Foundation</strong></span><span className="build-badge">BUILD 01 <span>LOCAL PREVIEW</span></span></header>
+      <header className="topbar"><span>Workspace <span className="topbar-slash">/</span> <strong>Contributor Studio</strong></span><div className="topbar-actions"><span className="build-badge">STUDIO <span>LOCAL CAPTURE</span></span><ThemeToggle /></div></header>
       <main id="studio-main">
         <div className="page-heading"><div><div className="eyebrow">THE FIRST EXCHANGE STARTS HERE</div><h1>{view === 'capture' ? 'Capture a signing sample.' : 'Review your session.'}</h1><p>{view === 'capture' ? 'One meaning at a time. Your camera, your space, your control.' : 'Play back each recording before you keep it. Everything stays local.'}</p></div><span className="language-pill"><span>ASL</span> American Sign Language</span></div>
 
@@ -270,7 +273,7 @@ export default function ContributorStudio({ active = true, onInterpreter = () =>
               </div>
             </> : <div className="panel review-panel">
               <div className="panel-topline"><span className="panel-title"><Icon name="clips" size={18} /> Clip review</span><span className="muted-tag">{clips.length} / {MAX_CLIPS} local clips</span></div>
-              {selected ? <><div className="saved-clip-banner" role="status"><Icon name="check" size={18} /> Recording saved in this tab. Play it below, or <button className="text-button" onClick={() => setView('capture')}>Record another clip</button>.</div><div className="playback-stage"><video controls playsInline preload="metadata" src={selected.url} aria-label="Recorded signing clip" /></div><div className="clip-detail"><div><span className="eyebrow">{selected.details.meaningId.toUpperCase()} · REVIEW PENDING</span><h2>{meaningLabel(selected.details.meaningId)}</h2><p>Signer {selected.details.signerId} · {formatDuration(selected.durationMs)} · {(selected.blob.size / 1024).toFixed(0)} KB</p></div><button className="text-button danger" disabled={busy || exporting} onClick={() => removeClip(selected.id)}>Discard clip</button></div><div className="clip-list">{clips.map((clip, index) => <button key={clip.id} className={`clip-row ${selected.id === clip.id ? 'selected' : ''}`} onClick={() => setSelectedId(clip.id)}><span className="clip-index">{String(index + 1).padStart(2, '0')}</span><span><strong>{meaningLabel(clip.details.meaningId)}</strong><small>{clip.details.signerId} · {clip.details.meaningId.toUpperCase()}</small></span><span>{formatDuration(clip.durationMs)}</span><Icon name="clips" size={18} /></button>)}</div></> : <div className="review-empty"><Icon name="clips" size={42} /><h2>Your first clip starts an exchange.</h2><p>Record a signing sample, then return here<br />to review it before downloading.</p><button className="button primary" onClick={() => setView('capture')}>Go to camera <Icon name="arrow" size={17} /></button></div>}
+              {selected ? <><div className="saved-clip-banner" role="status"><Icon name="check" size={18} /> Recording saved in this tab. Play it below, or <button className="text-button" onClick={() => setView('capture')}>Record another clip</button>.</div><div className="playback-stage"><video controls playsInline preload="metadata" src={selected.url} aria-label="Recorded signing clip" /></div><div className="clip-detail"><div><span className="eyebrow">{selected.details.meaningId.toUpperCase()} · REVIEW PENDING</span><h2>{meaningLabel(selected.details.meaningId)}</h2><p>Signer {selected.details.signerId} · {formatDuration(selected.durationMs)} · {(selected.blob.size / 1024).toFixed(0)} KB</p></div><button className="text-button danger" disabled={busy || exporting} onClick={() => removeClip(selected.id)}>Discard clip</button></div><div className="clip-list">{clips.map((clip, index) => <button key={clip.id} className={`clip-row ${selected.id === clip.id ? 'selected' : ''}`} onClick={() => setSelectedId(clip.id)}><span className="clip-index">{String(index + 1).padStart(2, '0')}</span><span><strong>{meaningLabel(clip.details.meaningId)}</strong><small>{clip.details.signerId} · {clip.details.meaningId.toUpperCase()}</small></span><span>{formatDuration(clip.durationMs)}</span><Icon name="clips" size={18} /></button>)}</div></> : <div className="review-empty"><Icon name="clips" size={42} /><h2>Your first clip starts an exchange.</h2><p>Record a signing sample, then return here<br />to review it before downloading.</p><button className="button primary" onClick={() => setView('capture')}>Go to camera</button></div>}
             </div>}
 
             <div className="privacy-note"><Icon name="shield" size={19} /><p><strong>Local by default.</strong> Video stays in this tab until you download it. Closing or refreshing the page clears the session. Recording permission is separate from training, publishing or likeness rights.</p></div>
@@ -282,7 +285,7 @@ export default function ContributorStudio({ active = true, onInterpreter = () =>
           </aside>
         </div>
         {notice && <div className="notice" aria-hidden="true"><Icon name="check" size={15} />{notice}</div>}
-        <footer><span>NEOSIGNIS <span className="footer-dot">·</span> BUILT FOR COMMUNICATION ACCESS</span><span>Capture → Review → Evaluate → Interpret</span></footer>
+        <footer><span>NEOSIGNIS <span className="footer-dot">·</span> BUILT FOR COMMUNICATION ACCESS</span><span>Capture · Review · Evaluate · Interpret</span></footer>
       </main>
     </div>
   </div>;

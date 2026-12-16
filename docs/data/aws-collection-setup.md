@@ -1,5 +1,19 @@
 # AWS dataset collection setup
 
+## 26 November: private dataset archive deployed
+
+The user authorized moving all datasets to cloud storage and clearing verified local copies. Bucket `neosignis-datasets-324793866495-us-east-1` is deployed in `us-east-1` with SSE-S3, versioning, ACLs disabled, Block Public Access and an HTTPS-only policy. The earlier two-bucket/KMS Terraform was not applied. No paid compute or KMS keys were created. Current verified storage estimate is $0.14/month before credits, taxes and requests. Historical zero-bucket statements below describe 25 November. See [migration and restore](cloud-storage-migration-2026-11-26.md).
+
+## Verified access and budget constraint — 25 November 2026
+
+AWS CLI **2.40.4** is installed. Browser sign-in succeeded using `neosignis-login` in `us-east-1`; STS verified account **324793866495**, ARN `arn:aws:iam::324793866495:root`. The separate `neosignis` process-credential alias is not configured. Use the authenticated login profile for CLI verification; no passwords, access keys or credential exports were requested in chat. A scoped IAM identity is preferable for routine data operations.
+
+Read-only S3 listing succeeded and returned **zero buckets**. The Terraform below remains prepared configuration, not deployed storage. No bucket was created, object uploaded or local dataset deleted.
+
+The live Free Tier API reports **PAID / ACTIVE**, with **USD 99.99992 remaining credits** at this check. No account-plan upgrade was performed in this task. The user's preference is to preserve limited credits, prioritise free allowances and keep training on the Mac. Do not assume the account has the Free plan's billing protection; obtain approval for a concrete proposal before provisioning billable resources or a paid training run. Do not deploy the full stack merely to store a small sample. Recheck balances and service-specific allowances before an upload; the absence of S3 rows in Free Tier usage is not proof of a free storage allowance.
+
+Local evidence, outside Git: `data/local/aws-access-check-2026-11-25.json` and `data/local/aws-free-plan-check-2026-11-25.json`. AWS references: [local browser sign-in](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html), [account plans](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html). The following 17 November instructions are historical and must be read alongside this verified update.
+
 17 November 2026: user-supplied account `324793866495`, region `us-east-1`, Free plan and $100 credit. Billing and live resources are unverified. The startup-credit application is pending.
 
 ## Connect Antigravity's terminal

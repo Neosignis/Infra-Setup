@@ -1,0 +1,59 @@
+{
+  "schema_version": "neosignis.popsign-baseline-result.v1",
+  "completed_at": "2026-11-24",
+  "status": "trained_failed_validation_not_promoted",
+  "model_family": "popsign_rgb_pilot_v1",
+  "labels": [
+    "hello",
+    "yes",
+    "no"
+  ],
+  "local_model_directory": "data/local/models/popsign-expanded-baseline-2026-11-24",
+  "training_dataset": "popsign_v1_0",
+  "dataset_manifest_sha256": "f57085de1a4354e26b484a70496e7c1625a35522c37ccc89a9422df581ae78bb",
+  "checkpoint_sha256": "28af2b318167e83a3440dcc8724b4758e59973d1e21751136f8eeca7cdb52210",
+  "training_examples": 93,
+  "validation_examples": 24,
+  "training_correct": 93,
+  "validation_correct": 6,
+  "validation_accuracy": 0.25,
+  "majority_baseline_correct": 8,
+  "majority_baseline_validation_accuracy": 0.3333333432674408,
+  "confusion_matrix_actual_rows_predicted_columns": [
+    [
+      1,
+      5,
+      2
+    ],
+    [
+      4,
+      3,
+      1
+    ],
+    [
+      1,
+      5,
+      2
+    ]
+  ],
+  "trainable_parameters": 38603,
+  "epochs": 30,
+  "seed": 20261123,
+  "training_elapsed_s": 302.79,
+  "device": "cpu",
+  "pretrained_dependencies": [],
+  "checkpoint_roundtrip_passed": true,
+  "pilot_validation_gate_passed": false,
+  "test_examples_used": 0,
+  "test_lock_sha256": "730871780c92b0d320a3d0fe359d4283faecd33534fd320156f1e67df8f0708b",
+  "review_confirmation": "ml/data/popsign-review-confirmation-2026-11-24.json",
+  "review_basis": "user_instruction_to_assume_review_complete_and_correct",
+  "independent_reviewer_evidence_supplied": false,
+  "active_model_changed": false,
+  "recognition_enabled": false,
+  "call_recognition_connected": false,
+  "sentence_translation_supported": false,
+  "production_promotion": false,
+  "report": "docs/data/popsign-expanded-baseline-2026-11-24.md",
+  "interpretation": "Fits all training examples but validation remains below the majority baseline. Poor generalization; not a usable recognizer."
+}

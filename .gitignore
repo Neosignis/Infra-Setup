@@ -26,6 +26,8 @@ crash.log
 *.blend
 *.sqlite*
 node_modules/
+node_modules
+apps/workbench/dist-call/
 dist/
 build/
 *.egg-info/

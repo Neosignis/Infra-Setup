@@ -1,0 +1,131 @@
+{
+  "evaluation_id": "how2sign-holdout-v1",
+  "independent_final_test": false,
+  "manifest_path": "data/local/evaluation/how2sign-holdout-v1/manifest.json",
+  "manifest_sha256": "cb837de9032e40f2ea437a5058ff0e4e89c97109fc09f9908439c276226b81bc",
+  "reserved_records": [
+    {
+      "id": "abzRFn8xngA_1-3-rgb_front",
+      "signer_id": null,
+      "source_video_group": "abzRFn8xngA",
+      "video_sha256": "6477e48085acdf114541bb2fd22b4f8dd0a8cac31021e87980234e5626234a8f"
+    },
+    {
+      "id": "-f1_kdl050s_26-1-rgb_front",
+      "signer_id": null,
+      "source_video_group": "-f1_kdl050s",
+      "video_sha256": "84db7852c13696e21936d53c8708e0710eb53b07aaefa4d43c434ea232c3cc35"
+    },
+    {
+      "id": "d_V_K6ziiNA_4-8-rgb_front",
+      "signer_id": null,
+      "source_video_group": "d_V_K6ziiNA",
+      "video_sha256": "b9e500d14ed1675db29d20b5cbcbb41223cae5b266dee569620a53fdba92b9f7"
+    },
+    {
+      "id": "bbSKqkE4EBs_8-8-rgb_front",
+      "signer_id": null,
+      "source_video_group": "bbSKqkE4EBs",
+      "video_sha256": "ab516acd20e3c1a2c82bc3834a196199cfc4fcb548442030ca9682ded32255d7"
+    },
+    {
+      "id": "cDJuwtDYaSg_10-8-rgb_front",
+      "signer_id": null,
+      "source_video_group": "cDJuwtDYaSg",
+      "video_sha256": "0bf67bd47abb997e1f3fc5f88dc7bb685f17fd486769597a4d92f0efa2d38066"
+    },
+    {
+      "id": "3HCjTYIijec_1-2-rgb_front",
+      "signer_id": null,
+      "source_video_group": "3HCjTYIijec",
+      "video_sha256": "63a72eec410bf4f8ed3443889fa931acb030a573e3c3556d0a1151b709331c16"
+    },
+    {
+      "id": "eY32ru3Nstc_8-8-rgb_front",
+      "signer_id": null,
+      "source_video_group": "eY32ru3Nstc",
+      "video_sha256": "b9926aaefa24dee072b698a44c842800e3509291d2719142db30ff736211dd3c"
+    },
+    {
+      "id": "0oGfy530AuI_8-1-rgb_front",
+      "signer_id": null,
+      "source_video_group": "0oGfy530AuI",
+      "video_sha256": "92b6dd860bf3186aadc3c3827535a8cc16930c95f60a5adcf98cd6efa8d832ba"
+    },
+    {
+      "id": "f5EGPzGSCJs_12-8-rgb_front",
+      "signer_id": null,
+      "source_video_group": "f5EGPzGSCJs",
+      "video_sha256": "0849b57654bff37b75a952e2d230ad563aa4dd31069dd906971287fae401fd13"
+    },
+    {
+      "id": "4PKquZ1fUGk_10-2-rgb_front",
+      "signer_id": null,
+      "source_video_group": "4PKquZ1fUGk",
+      "video_sha256": "58a1fa859b0be46d9cc5603bfc17fee97d86a9481a34eeda04b3ac42c918cf9c"
+    },
+    {
+      "id": "b9zJhvHGxyk_5-3-rgb_front",
+      "signer_id": null,
+      "source_video_group": "b9zJhvHGxyk",
+      "video_sha256": "4bf25a3610622e4965535ccdbfd4b2d24728b11113ee1bd8a5b77b89075c1679"
+    },
+    {
+      "id": "Enhria4v_jo_11-3-rgb_front",
+      "signer_id": null,
+      "source_video_group": "Enhria4v_jo",
+      "video_sha256": "456bbdc01ad2e17c8ff627098cdad520f0c010db6b1b9050d1671f7bd6fa53f7"
+    },
+    {
+      "id": "cHFW_U9e4sM_9-8-rgb_front",
+      "signer_id": null,
+      "source_video_group": "cHFW_U9e4sM",
+      "video_sha256": "9ba16f3216f559e64b6974a90de158b78bfe0dd5e865059c5607158073a46077"
+    },
+    {
+      "id": "FMSiqrDXABU_1-3-rgb_front",
+      "signer_id": null,
+      "source_video_group": "FMSiqrDXABU",
+      "video_sha256": "4892d435bfb289c5180aa0d9a02ae7c5393ffcc6c333372d7a9f7d6b9a5a1bca"
+    },
+    {
+      "id": "aUBqWgdXamE_1-3-rgb_front",
+      "signer_id": null,
+      "source_video_group": "aUBqWgdXamE",
+      "video_sha256": "b2f107c6273bf1a8241e5ced8ad5a7b2a7693f8e19506c885062e3f558dd6202"
+    },
+    {
+      "id": "eRiOhdeskNE_9-8-rgb_front",
+      "signer_id": null,
+      "source_video_group": "eRiOhdeskNE",
+      "video_sha256": "de4852a0ab2cb586f8dde1996fd65b74397e42fe25cfedbc2443106b46bdb63e"
+    },
+    {
+      "id": "EjzQn4ReeeI_3-5-rgb_front",
+      "signer_id": null,
+      "source_video_group": "EjzQn4ReeeI",
+      "video_sha256": "9ac31f29e8c26a57fd7d8c06c6ef564dfc49f3a97a7a64c1e95ce81d97b036d8"
+    },
+    {
+      "id": "204P_kHHWks_12-2-rgb_front",
+      "signer_id": null,
+      "source_video_group": "204P_kHHWks",
+      "video_sha256": "4da6caef7f3484fa14550c89b7e812dcaa4a6da4cc55c9a2417d3070f9a75015"
+    },
+    {
+      "id": "1QmgK8f5JnY_4-1-rgb_front",
+      "signer_id": null,
+      "source_video_group": "1QmgK8f5JnY",
+      "video_sha256": "36e7dd7fbb72f19921361f29af353807d5585a6f921b5f36e0f8584bc31e021a"
+    },
+    {
+      "id": "at8bAQq9jZY_3-3-rgb_front",
+      "signer_id": null,
+      "source_video_group": "at8bAQq9jZY",
+      "video_sha256": "443f146931a355afa19b3cac2225339ede301a4fe75c3ee74377b2b4e1d9bed7"
+    }
+  ],
+  "schema_version": "neosignis.evaluation-reservation-lock.v1",
+  "signer_disjointness_verified": false,
+  "training_eligible": false
+}

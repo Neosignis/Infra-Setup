@@ -22,8 +22,7 @@ def main():
     paths = [str(root / 'src')]
     if app_packages.is_dir():
         paths.append(str(app_packages))
-    environment = os.environ | {'PYTHONPATH': os.pathsep.join(paths), 'NEOSIGNIS_WEB_PORT': str(args.web_port),
-                                'HF_HOME': str(root / 'data/local/models/unisign/hf-cache')}
+    environment = os.environ | {'PYTHONPATH': os.pathsep.join(paths), 'NEOSIGNIS_WEB_PORT': str(args.web_port)}
     os.chdir(root)
     os.execve(str(python), [str(python), '-m', 'uvicorn', 'neosignis.experiment:app', '--host', '127.0.0.1',
                             '--port', str(args.port), '--no-access-log'], environment)

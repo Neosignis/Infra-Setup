@@ -1,4 +1,4 @@
-export interface ResearchStatus { available: boolean; busy: boolean; mode: 'experimental_buffered_video'; quality_validated: false; confidence_calibrated: false }
+export interface ResearchStatus { available: boolean; busy: boolean; mode: 'experimental_buffered_video'; model_family: 'popsign_rgb_pilot_v1'; unavailable_reason?: string | null; quality_validated: false; confidence_calibrated: false }
 export interface Outcome { disposition: 'abstained' | 'needs_review'; reason: string; candidate_text: string | null; translated_text: null; confidence: null; quality_validated: false; elapsed_s?: number; segments: { start_ms: number; end_ms: number }[] }
 export interface Job { id: string; state: 'processing' | 'complete' | 'failed' | 'cancelled'; phase: string; result: Outcome | null; error?: string }
 const headers = { 'X-Neosignis-Request': '1' };
@@ -7,7 +7,7 @@ export async function researchStatus(): Promise<ResearchStatus> {
   const response = await fetch('/research/status', { headers, cache: 'no-store' });
   if (!response.ok) throw new Error('Local interpreter is offline.');
   const data = await response.json();
-  if (typeof data.available !== 'boolean' || typeof data.busy !== 'boolean' || data.mode !== 'experimental_buffered_video' || data.quality_validated !== false || data.confidence_calibrated !== false) throw new Error('Unrecognized interpreter status.');
+  if (typeof data.available !== 'boolean' || typeof data.busy !== 'boolean' || data.mode !== 'experimental_buffered_video' || data.model_family !== 'popsign_rgb_pilot_v1' || data.quality_validated !== false || data.confidence_calibrated !== false) throw new Error('Unrecognized interpreter status.');
   return data;
 }
 export async function submitMessage(blob: Blob): Promise<string> {

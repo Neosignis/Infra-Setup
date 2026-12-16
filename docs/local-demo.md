@@ -1,5 +1,7 @@
 # Contributor Studio: local dataset capture
 
+**Scope correction, 23 November 2026:** the required demo is a two-person remote call on Neosignis. This guide starts local capture and recognition components; it does not start a remote call. See the [corrected delivery plan](delivery-plan.md).
+
 This guide covers the dataset capture screen at `http://127.0.0.1:5173/#studio`. The default screen is now the separate [Interpreter experiment](interpreter-experiment.md). Studio needs no model, AWS, Docker or signup. ASL is first; NSL remains a separate language pack and release gate.
 
 ## Install and start
@@ -16,6 +18,22 @@ npm --prefix apps/workbench ci
 ```
 
 Open `http://127.0.0.1:5173`. Leave the terminal open; Ctrl+C stops the services. Add `--open` to ask the launcher to open your default browser. The launcher uses loopback ports 5173 (web), 8000 (API) and 8001 (worker), with a fresh in-memory development token. It ignores any ambient engine provider configuration. No AWS credentials or `.env` edits are required.
+
+Once installed, start the complete local experiment from the repository root:
+
+```sh
+.venv/bin/python scripts/run_local_demo.py --with-interpreter --open
+```
+
+The active model path is the PopSign three-sign pilot (hello/yes/no). Its first validation result failed, so recognition is disabled; camera capture still works. How2Sign/UniSign is retired from this path. This starts the web app, API, worker and experimental model service. If a compatible model service is already running on port 8002 for this web origin, the launcher reuses it and leaves it running on exit. Model dependencies/assets must already be installed; this command does not download them.
+
+### If startup fails
+
+- Wait for the printed **Neosignis camera workbench** URL. Startup prints each service's progress and allows up to 90 seconds per service. A slow first start can use `--startup-timeout 180`.
+- **Port already in use:** another process owns that port. Use the existing workbench if it is healthy, or press Ctrl+C in its original terminal before restarting. Starting a second launcher does not replace the first one.
+- **Service exited / timed out:** the error names the startup stage. Copy the preceding service error together with the final launcher error for diagnosis. The launcher cleans up the services it started.
+- **`ETIMEDOUT ... read` while loading JavaScript:** on this Mac, some installed dependencies were offloaded (`dataless`) files. Stop the launcher, run `npm --prefix apps/workbench ci --prefer-offline --no-audit --no-fund` to restore the locked dependencies, then restart. Keep the checkout and its environments available locally rather than as storage placeholders.
+- Keep the terminal running while using the app. Closing it can stop the services; `--open` opens the browser but does not install a background service.
 
 If these ports are occupied, stop your previous run or select three different ports:
 

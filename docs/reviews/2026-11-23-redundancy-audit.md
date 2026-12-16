@@ -1,0 +1,116 @@
+# Repository redundancy and cleanup audit
+
+23 November 2026. This is a proposal against the current local checkout, including uncommitted work. No application files, datasets, models or environments were removed or changed for this audit.
+
+## Findings that matter first
+
+The main maintenance burden is the retired How2Sign/Uni-Sign research path and documentation that still presents it as current. The active frontend is small and connected: all 11 non-test TypeScript/TSX source files are reachable from `main.tsx`. There is no evidence supporting a wholesale frontend removal.
+
+The provisional product direction is a two-person Neosignis call across separate locations and browser sessions. Rooms, remote media and the complete bidirectional conversation loop are not implemented yet. The current PopSign experiment is an isolated-sign classifier for `hello`, `yes` and `no`, not sentence translation. Its recorded validation result is 2/9, below the majority baseline of 3/9, and recognition remains blocked by its validation gate. Preserve that evidence even though the model is unsuccessful. See [the active selection record](../../ml/popsign-recognition-selection.json).
+
+The best first cleanup is to correct the entrypoint documents, separate active ML installation/testing from optional research, and remove verified duplicate/generated material only after preserving needed evidence. Archive old research rather than deleting it while the direction remains provisional.
+
+## Scope and evidence
+
+Inspected the source, scripts, tests, frontend import graph, dependency manifests, CI, Docker exclusions, infrastructure entrypoints and documentation. The initial ignore-aware project inventory contained 216 files totaling 1,240,970 bytes; this excludes ignored local data, environments and unrelated output. Parsed 22 Python package/module files, totaling 2,535 lines. Starting from `neosignis.api`, `neosignis.worker` and `neosignis.experiment`, the conservative internal-import closure contains nine named modules totaling 936 lines. Package initializers execute implicitly and are not deletion candidates.
+
+This is static dependency evidence, not a runtime coverage trace. Optional function imports are included conservatively. Tests, scripts, dynamic provider factories and future consumers can still need code outside that closure. A module outside the default closure is not automatically dead. Exact review-packet duplicates were separately compared by SHA256 of every ZIP member and its corresponding local file. No network download, cloud inventory, deployment or paid operation was performed. Credentials and unrelated personal output were excluded.
+
+[The accompanying inventory](2026-11-23-redundancy-inventory.json) records paths, proposed actions, measured bytes, source fingerprints and the dependency analysis. Source references below are relative to the repository. Storage figures are a point-in-time snapshot; physical recovery can differ with filesystem sharing, snapshots or open files.
+
+## Prioritized file and code findings
+
+| ID / priority | Files or code | Finding | Proposed action and dependency |
+|---|---|---|---|
+| R01 / High | [README.md](../../README.md), [workbench README](../../apps/workbench/README.md) | The root README describes the old pose/translation service, required pretrained baseline and in-person MVP as current. The workbench README says no inference request exists, although the Interpreter has a separate video-job client. | Rewrite these as current entrypoints: provisional remote-call target, PopSign experiment and failed gate, separate Contributor Studio, actual launch commands and missing remote-call work. Link dated research instead of presenting it as current. |
+| R02 / High | [requirements-ml-macos.txt](../../requirements-ml-macos.txt), [requirements-interpreter.txt](../../requirements-interpreter.txt), [setup_ml_macos.sh](../../scripts/setup_ml_macos.sh), [ML setup guide](../data/ml-dependencies-and-setup.md), `requirements-ml-macos.lock.txt` | A fresh Interpreter installation still pulls the full retired pose/translation stack: torchvision, Transformers/tokenizers/SentencePiece, einops, ONNX Runtime, RTMLib and both OpenCV distributions. Active PopSign directly needs PyTorch, NumPy and PyAV, plus the API dependencies for serving. | Create a minimal active PopSign/Interpreter dependency set and fresh environment test. Keep a clearly named optional research dependency set and its matching lock. Do not uninstall packages from a running environment or reuse the old research lock as a new minimal lock. |
+| R03 / High | [CI workflow](../../.github/workflows/ci.yml), `tests/test_popsign_model.py`, `scripts/setup_ml_macos.sh` | The ML job installs the legacy stack and selects only `test_training_*.py`. It misses `test_popsign_model.py`. The general application job discovers that file, but does not install Torch; its optional runtime class therefore skips. | Add an active ML job that installs the minimal runtime and explicitly runs PopSign gradient/checkpoint/video tests. Keep optional legacy research checks separately. Change setup's test selection too. Do not remove old tests before preserving their shared-helper coverage. |
+| R04 / High | [.dockerignore](../../.dockerignore), [Dockerfile](../../Dockerfile) | Docker exclusions omit `.venv-ml`, `.venv-data`, `data/local`, `output`, frontend dependencies/results and the root ZIP. These contain large or private local material. | Exclude local datasets, environments, outputs, caches and unrelated archives from the build context. The Dockerfile currently copies only requirements and `src/`; omitted exclusions do not prove that these assets are in the image. Actual context transfer depends on the builder. |
+| R05 / Medium | [browser_backend.py](../../src/neosignis/training/browser_backend.py), `tests/test_experiment.py` | `BrowserBackend` is not referenced elsewhere in the scanned project. It is the old Uni-Sign service wrapper. However, `extract_video` from the same file is still imported by experiment tests and pulls in the old pose/utterance module chain. | Remove/archive the unused class after deciding where generic bounded-video utilities belong. Migrate or explicitly classify the legacy extractor tests first. Deleting the whole module now would break tests. |
+| R06 / Medium | `src/neosignis/training/{adapter,alignment,how2sign,pose,prepared,unisign_runtime}.py` | These six modules support the retired research workflow and are outside the current service import closure. They still have script/test consumers. | Archive as a coherent optional research component, with its scripts, tests, acquisition receipts and reproduction instructions. Extract reusable helpers first; do not delete individual files based solely on import counts. Full per-file consumers are in the inventory. |
+| R07 / Medium | [activity.py](../../src/neosignis/training/activity.py) | `activity()` is an old COCO-133 motion/visibility heuristic; current PopSign does not call it. `apply_output_policy()` and its meaning allowlist are still used by PopSign. | Separate the shared output policy from the legacy pose heuristic. Keep abstention, null confidence and review-required behavior covered. The allowlist is an output guard, not a claim that all listed meanings were trained. Do not delete this module wholesale. |
+| R08 / Medium | [how2sign.py](../../src/neosignis/training/how2sign.py), [evaluation.py](../../src/neosignis/training/evaluation.py), [popsign_model.py](../../src/neosignis/training/popsign_model.py), `scripts/data/probe_how2sign.py` | File-hashing logic is repeated, and reusable `sha256_file` lives in a dataset-specific module. Old preparation/adapter modules depend on it. | Extract a small streaming file-hash helper into a neutral module; retain distinct byte/text hashing operations. Update imports before moving How2Sign code. Keep checkpoint verification's same-file-handle hash/load semantics; a convenience hash function is not a drop-in replacement for that protection. |
+| R09 / Medium | `src/neosignis/training/{utterances,checkpoint,evaluation,remote_zip}.py` | Not used by the active PopSign service, but contain reusable full-sequence batching/masking, safe tensor loading, holdout protections and bounded HTTP range reading. The range reader also has publisher-specific URL constraints. | Keep as optional utilities or extract into clearly scoped common/research modules. Separate How2Sign policy/wiring from generic holdout logic. Preserve existing transfer bounds and URL restrictions when adapting the range reader. These are not blanket deletion candidates. |
+| R10 / Medium | Research scripts listed below | Several CLI entrypoints can still reacquire or execute the retired model/data workflow, even though the default service no longer uses it. | Put them behind an explicit research entrypoint or archive directory with a retirement notice. Update imports, docs and checks together. Retain provenance and policy records. |
+| R11 / Medium | [model-options.md](../model-options.md), [recognition-model-decision.md](../recognition-model-decision.md), [engine.md](../engine.md), [AWS collection setup](../data/aws-collection-setup.md), [status.md](../status.md) | Old decisions still say the selected baseline has not been downloaded; the engine opening still says in-person. The dated AWS setup records an old CLI/setup state. Status mixes current scope with many historical sections labelled “Latest”, including “No training has run.” | Add explicit historical/superseded status to old decisions and dated setup observations. Keep one concise current status with a dated experiment timeline. Verify environment-dependent setup facts when updating; this audit did not recheck AWS identity or resources. |
+| R12 / Medium | [architecture.md](../architecture.md), [system architecture and delivery plan](../neosignis-system-architecture-and-delivery-plan.md), [delivery-plan.md](../delivery-plan.md), `docs/engine.md`, `docs/status.md` | Architecture, sequence and readiness facts repeat across several long documents, increasing drift. These are overlapping documents, not exact duplicate files. | Give each a single role: architecture as technical design, delivery plan as next work, status as current evidence, engine as ML detail. Preserve the comprehensive plan as a versioned reference/handoff, linking to current owners instead of repeating frequently changing facts. No need to delete the original review or decision history. |
+| R13 / Low | [styles.css](../../apps/workbench/src/styles.css), line 168: `.record-hint` | The selector appears once, paired with `.capture-status`; no matching token was found in the scanned UI or project consumers. | Remove only `.record-hint` from the grouped selector after confirming no external stylesheet consumer. Preserve `.capture-status` and its declarations. Negligible storage benefit. |
+| R14 / Low | `Neosignis-architecture-foundation.zip` | Tracked root snapshot: 69 files, 53 byte-identical to current counterparts and 16 different. It is an older partial handoff, not a backup of today's work. Size: 92,161 bytes. | Archive as a labelled historical release outside the source root, or remove in a reviewed commit once its purpose is documented. Prefer Git tags/release artifacts for future snapshots. Do not use it as the backup before cleanup. |
+| R15 / Medium | Local review packets and incomplete overlays | Both portable review ZIPs exactly match their unpacked counterparts: 30/30 and 102/102 file members. All 43 files in `how2sign-training-32-2026-11-20-incomplete-overlays` also exactly match final overlays. | The incomplete overlay directory is a confirmed redundant copy. Keep the canonical final packet. For complete ZIP/folder pairs, choose one working copy plus a verified independent archive; update referenced packet locations before removing either. Preserve acquisition/review evidence. |
+| R16 / Low | `data/local/{wheels,pip-cache}`, `apps/workbench/{dist,test-results}` | Rebuildable installers, package cache and generated frontend/test output occupy approximately 170.42 MiB allocated. | Delete only after useful failure artifacts and offline installers have been retained elsewhere if needed. Rebuild with the documented dependency and frontend setup. Do not remove active environments or `node_modules` as part of this small cache cleanup. |
+
+### Research CLI candidates to archive together
+
+All paths below start at `scripts/data/`. These are executable code with historical consumers, not independent safe-delete files:
+
+| File | Reason / handling |
+|---|---|
+| `download_unisign_assets.py` | Acquires the retired baseline; archive with acquisition metadata. |
+| `download_pose_assets.py` | Acquires the old pose model; archive with the matching extractor version. |
+| `run_asl_baseline.py` | Runs retired Uni-Sign inference. |
+| `train_asl_adapter.py` | Fits the old adapter; preserve evaluation exclusions and results. |
+| `evaluate_asl_adapter.py` | Evaluates the old adapter; archive with training code. |
+| `prepare_training_pilot.py` | Builds the old pose-feature training sample. |
+| `prepare_validation_pilot.py` | Builds the old validation feature sample. |
+| `prepare_alignment_review.py` | Produces old source/pose review packets; retain as reproduction tooling until archival migration is verified. |
+| `check_pose_parity.py` | Specific old extractor/preprocessing parity check. |
+| `check_prepared_training.py` | Checks the old prepared-feature path. |
+| `check_training_loader.py` | Despite the generic name, imports `How2SignArchive`. Rename/archive accordingly. |
+| `probe_how2sign.py` | Dataset-specific access/inspection probe. |
+| `freeze_evaluation_set.py` | Current CLI wires the old How2Sign source/review records into generic holdout protections. Preserve existing locked identities; factor a reusable entrypoint before reuse with PopSign. |
+
+Keep `download_popsign_subset.py`, `train_popsign_pilot.py`, `inspect_source_archive.py`, `validate_capture.py` and `check_mac_training.py`. The last three support reusable inspection, capture validation and compute checks; lack of active-service imports is expected for CLI tools.
+
+The legacy test set is `tests/test_training_{adapter,alignment,evaluation,loader,pose,preparation,runtime}.py`. Move dataset-specific cases with their implementation; retain common-helper cases in default coverage. `tests/test_experiment.py` is mixed active service/output-policy and legacy extraction coverage, so it cannot be removed wholesale.
+
+## Storage candidates and what can actually be reclaimed
+
+`df` reported approximately 15 GiB available on the current volume. This audit measures explicit project paths plus the previously identified How2Sign ZIP in Downloads; it does not inventory the rest of Downloads or personal output.
+
+| Path / non-overlapping group | Allocated size | Disposition |
+|---|---:|---|
+| `data/local/models/unisign/` | 1,422.00 MiB | Offload the complete retired model bundle, source/decoder/extractor and receipts to a private verified archive. The checkpoint alone is 1,186,925,007 logical bytes. Current PopSign does not require it. |
+| `/Users/user/Downloads/val_rgb_front_clips.zip` | 1,695.71 MiB | Offload the retired raw validation archive after verifying the destination and preserving source/hash metadata. Do not rename it as a training corpus. |
+| `data/local/{evaluation,how2sign,prepared,reviews,runs}/` | 283.51 MiB | Archive the retired derived research and holdout evidence together; some scripts/locks refer to these paths. Keep identities, hashes, exclusions and unresolved signer-overlap records available. |
+| `data/local/popsign_v1_0/` | 884.95 MiB | Older larger hello validation acquisition. Optional offload; not an exact duplicate of the 45-clip active subset. Do not discard it as if all its samples were already in that subset. |
+| `data/local/{wheels,pip-cache}`, `apps/workbench/{dist,test-results}` | 170.42 MiB | Rebuildable output; save useful diagnostics/offline installers first. |
+| `data/local/reviews/how2sign-training-32-2026-11-20-incomplete-overlays/` | 50.43 MiB | Verified duplicate of final overlays; removable after retaining the canonical packet. This is already included in the 283.51 MiB research group above. |
+| Two `*-review.zip` files within `data/local/reviews/` | 97.84 MiB | Exact duplicate content of unpacked packets, deliberately packaged for sharing. Retain one accessible canonical copy and independent backup; do not delete simply because packaging duplicates content. Also included in the research group. |
+| `apps/workbench/node_modules/` | 121.10 MiB | Reinstallable but used by the running development app. Low priority; remove only as part of a planned clean reinstall. |
+| `.venv/` and `.venv-ml/` | 44.30 + 464.46 MiB | Keep until a tested replacement environment exists. The launcher currently uses `.venv-ml` and borrows API packages from `.venv`; these are not interchangeable duplicate folders. |
+| `data/local/popsign-training-pilot-2026-11-21/` and `data/local/models/popsign-pilot/` | 242.92 + 4.93 MiB | Keep active videos, manifest, checkpoint, config and failed-validation report. |
+| `data/local/ui-previews/`, `data/local/ceo-update-qa-2026-11-20/` | 3.07 + 0.12 MiB | Keep or archive as dated appearance/QA evidence. These can back stakeholder updates and are not the cause of disk pressure. |
+
+Retired research, including the external raw ZIP, totals **3,565,703,183 logical bytes / approximately 3.32 GiB allocated**. Adding optional offload of the older PopSign acquisition brings that to approximately **4.19 GiB allocated**. These are archive-first candidates, not immediate deletion savings. The smaller generated-output group plus confirmed incomplete-overlay duplicate totals approximately **220.85 MiB allocated** if retained evidence no longer needs those copies. Do not add duplicate rows to the research total a second time.
+
+Before local media/model removal, record source and destination, byte count and SHA256, verify the archived bytes and a restoration sample, and preserve manifests/locks. A second folder or ZIP on this same disk is not an independent backup. Archiving changes local reproduction paths: retain a documented mapping or restore the original layout when reproducing old experiments. This audit does not assert that an S3 backup already exists.
+
+## Keep despite appearing unused or repetitive
+
+| Files / component | Why keep it |
+|---|---|
+| `apps/workbench/src/ContributorStudio.tsx`, `domain.ts`, `engine.ts`, `export-session.ts`, `recorder.ts` and their tests | The studio is deliberately separate collection tooling. Meaning labels belong there. App routing reaches it and its export/recording paths are used; it is not an obsolete public Interpreter screen. |
+| `apps/workbench/src/{App,Interpreter,BrandMark,Theme}.tsx`, `main.tsx`, `interpreter-client.ts` | All are connected through the frontend import graph. Theme initialization before render and the provider's reactive update have different lifecycle purposes; they are not two duplicate providers. |
+| `src/neosignis/{api,worker,auth,contracts,http_common,providers}.py`, `contracts/`, API/worker tests | Authenticated foundation APIs and the separate loopback raw-video experiment have different payload/security contracts. Shared “health” endpoints do not make them duplicate services. Keep provider seams and unavailable states; migrate deliberately if the call architecture changes. |
+| `infra/`, `db/`, `.github/workflows/publish-image.yml`, `compose.yaml`, `Dockerfile` | Reusable deployment, isolation and packaging foundations. Runtime/database/GPU paths are explicitly gated in Terraform. Local inactivity is not evidence of redundancy or of deployed AWS resources. Deleting Terraform code would not shut down cloud resources. |
+| `ml/languages/nsl.json` | Parked language scaffolding, not a validated model. Keep outside active ASL acceptance; negligible space and provisional direction. |
+| `ml/evaluation/weekly-demo-2026-11-23.scope.json` and its old results template | Superseded shared-session scope is referenced by the remote-v2 supersession record, including a pinned hash. Mark/index as historical; do not silently edit, rename or delete pinned evidence. |
+| `ml/evaluation/how2sign-holdout-v1.{policy,lock}.json`, `ml/recognition-selection.json`, source-register and dated JSON reports | Evidence of what was trained/evaluated, exclusions, retirement and remaining review gaps. Keep concise metadata even if media is offloaded. No need to erase failed experiments. |
+| `contracts/openapi.json`, `apps/workbench/package-lock.json`, Terraform lockfiles | Generated or locked artifacts with reproducibility/CI consumers. These are not disposable runtime caches. |
+| `output/` | Mixed destination. No blanket cleanup or deletion proposal; identify project deliverables individually in a separate review. Unrelated content was excluded. |
+
+No nonempty byte-identical source/config/document files were found among the scanned Python, TS/TSX, CSS, JSON, Markdown, requirements, Terraform, YAML, SQL and HTML files. Most duplication is historical assets, repeated policy/helper logic and overlapping narrative, rather than duplicate source files that can be safely dropped.
+
+## Proposed implementation order
+
+1. Preserve the current uncommitted work in a reviewed Git checkpoint and back up ignored active data independently. Do not use the older root ZIP as that checkpoint.
+2. Correct the two READMEs and establish one current status entry. Label old model/setup decisions as historical and link to their active replacements. Keep versioned acceptance evidence immutable.
+3. Add the minimal PopSign environment and CI coverage. Verify a fresh install, launch the separate experiment, and check gradient/checkpoint/video tests before retiring any installed packages.
+4. Extract output policy, hash and bounded-media helpers where justified. Move/archive the retired class, research modules, CLI tools and dataset-specific tests as one dependency-aware change. Preserve safe-load and holdout behavior.
+5. Tighten Docker exclusions. Remove the unused CSS selector and relocate the old handoff ZIP in a small, reviewable change.
+6. Remove the verified incomplete overlay copies and expendable generated files. Offload larger research/older PopSign acquisitions only after destination verification and restore checks; preserve their provenance and evaluation locks.
+7. Recheck Python and frontend tests/build, launch flows, OpenAPI drift and repository links after code moves. Keep optional archived-research reproduction checks separately. Then continue remote-call implementation against the provisional remote-v2 scope.
+
+## Verification of this audit
+
+Performed static import/reference analysis, source/config review, per-path storage measurement, root handoff ZIP comparison, and SHA256 comparisons for both review ZIPs and all 43 incomplete overlay files. New report/inventory paths and links, JSON structure, referenced source fingerprints and whitespace were checked. Runtime/model suites were not rerun for this documentation-only audit; earlier test counts in selection records remain historical evidence. No cleanup was executed.

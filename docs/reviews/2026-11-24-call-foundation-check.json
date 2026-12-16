@@ -1,0 +1,84 @@
+{
+  "schema_version": "neosignis.remote-call-foundation-check.v1",
+  "checked_at": "2026-11-24",
+  "scope": "Two-person call transport foundation; no automatic ASL recognition/playback integration",
+  "python_tests": {
+    "passed": 235,
+    "runtime": "ML environment plus existing API packages"
+  },
+  "frontend_tests": {
+    "passed": 46,
+    "files": 9,
+    "pool": "forks",
+    "max_workers": 1
+  },
+  "browser_regression": {
+    "passed": 12,
+    "actual_call_flow": true,
+    "separate_browser_contexts": true,
+    "synthetic_camera_microphone": true,
+    "guest_viewport_width": 390,
+    "checks": [
+      "bidirectional video frames",
+      "typed messages both directions",
+      "microphone track mute",
+      "video track disable/enable",
+      "third guest rejected",
+      "leave stops tracks",
+      "remaining peer waits",
+      "guest rejoins and exchanges text",
+      "mobile overflow absent"
+    ]
+  },
+  "call_only_browser_suite_passed": true,
+  "standard_and_call_only_builds_passed": true,
+  "openapi_drift_check_passed": true,
+  "public_https_checks": {
+    "health": true,
+    "two_authenticated_seats": true,
+    "signal_exchange": true,
+    "leave": true,
+    "excluded_routes": {
+      "/research/status": 404,
+      "/engine/v1/capabilities": 404,
+      "/data/local/manifest.json": 404,
+      "/docs": 404
+    }
+  },
+  "public_demo": {
+    "host": "this Mac",
+    "transport": "temporary Cloudflare HTTPS tunnel",
+    "active_url_record": "data/local/calls/active-demo.json",
+    "configured_lifetime_minutes": 60,
+    "turn_relay_configured": false
+  },
+  "not_verified": [
+    "physical Chrome on iPhone",
+    "participants in different networks/locations",
+    "TURN relay connectivity",
+    "audible quality or P50/P95 media latency",
+    "ASL language accuracy or full conversation acceptance"
+  ],
+  "automatic_sign_recognition_connected": false,
+  "text_to_sign_connected": false,
+  "baseline_result": "ml/popsign-expanded-baseline-2026-11-24.json",
+  "screenshots": {
+    "desktop": "data/local/calls/qa/connected-desktop.png",
+    "mobile": "data/local/calls/qa/connected-mobile.png",
+    "input": "synthetic test video; invitation token masked"
+  },
+  "source_sha256": {
+    "src/neosignis/calls.py": "dc35621689318d995622f9c1a33a40235b719a1df3865b2509ebdd889485b9dd",
+    "apps/workbench/src/call-client.ts": "b21246dd3bdbc181606dd21f10ee616bd6503eab26018211644d9624c6843e17",
+    "apps/workbench/src/CallRoom.tsx": "3901c48332e94708a22d670473746cadf8aff79d3e1c1a40f022f2e2b34addfe",
+    "scripts/run_call_demo.py": "105ec5bfda114aa654b09f6c71efd148d12455967454c291639ade91da34fac2",
+    "tests/test_calls.py": "d882d04357c68c9e379baddffbd6a13b9e5bd78baee41687594ec4d7dc480589",
+    "apps/workbench/e2e/calls.spec.ts": "5ae4a4f37439fb8668a5fac656aa6e426083a3445fe150b4cc749a718a0d681b"
+  },
+  "initial_check_issues_resolved": [
+    "Cloud-evicted npm files restored from integrity-verified existing lockfile cache without changing package versions.",
+    "Thread-worker startup timeouts replaced with single-process frontend workers.",
+    "Normal peer departure no longer fails the remaining seat; leave acknowledgement precedes rejoin.",
+    "Restricted socket errors are distinguished from occupied ports; browser checks ran with normal runner permissions."
+  ]
+}
