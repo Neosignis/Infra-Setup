@@ -1,4 +1,4 @@
-import { checkedPreview, referenceFromMessage, supportedCandidates, type LanguageCapabilities, type SignPreview, type SignReference } from './call-language';
+import { checkedPreview, referenceFromMessage, isLetterCandidate, type LanguageCapabilities, type SignPreview, type SignReference } from './call-language';
 export type CallCredentials = { room: string; token: string };
 export type CallState = 'waiting' | 'connecting' | 'connected' | 'failed' | 'ended';
 export type ConversationLine = { id: string; text: string; sender: 'you' | 'partner'; kind?: 'text' | 'sign_candidate' | 'sign_reference'; reference?: SignReference };
@@ -113,7 +113,7 @@ export class PeerCall {
           if (!reference) return;
           line = { id: data.id, text: reference.asset.text, reference, kind: 'sign_reference', sender: 'partner' };
         } else if (data.type === 'sign_candidate') {
-          if (!supportedCandidates.includes(data.text) || data.quality_validated !== false || data.confidence !== null || data.sender_confirmed !== true) return;
+          if (!isLetterCandidate(data.text) || data.quality_validated !== false || data.confidence !== null || data.sender_confirmed !== true) return;
           line = { id: data.id, text: data.text, kind: 'sign_candidate', sender: 'partner' };
         } else {
           if (data.type !== 'text' || typeof data.text !== 'string' || !data.text.trim() || data.text.length > 2000) return;
@@ -194,7 +194,7 @@ export class PeerCall {
   }
 
   sendSignCandidate(candidate: string) {
-    if (!supportedCandidates.includes(candidate)) throw new Error('Unsupported sign suggestion.');
+    if (!isLetterCandidate(candidate)) throw new Error('Unsupported sign suggestion.');
     this.sendLanguage({ type: 'sign_candidate', text: candidate, quality_validated: false, confidence: null, sender_confirmed: true },
       { text: candidate, kind: 'sign_candidate' });
   }

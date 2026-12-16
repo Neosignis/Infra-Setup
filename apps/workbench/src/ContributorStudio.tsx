@@ -38,7 +38,7 @@ export function CameraIllustration() {
   </svg>;
 }
 
-export default function ContributorStudio({ active = true, onInterpreter = () => { window.location.hash = 'interpreter'; } }: { active?: boolean; onInterpreter?: () => void }) {
+export default function ContributorStudio({ active = true, onInterpreter = () => { window.location.hash = 'call'; } }: { active?: boolean; onInterpreter?: () => void }) {
   const [view, setView] = useState<'capture' | 'clips'>('capture');
   const [camera, setCamera] = useState<'off' | 'requesting' | 'on'>('off');
   const [recording, setRecording] = useState(false);
@@ -219,7 +219,7 @@ export default function ContributorStudio({ active = true, onInterpreter = () =>
       </a>
       <div className="workspace-label">LOCAL WORKSPACE <span>01</span></div>
       <nav>
-        <button className="nav-item" onClick={onInterpreter}><Icon name="interpreter" /> Interpreter</button>
+        <button className="nav-item" onClick={onInterpreter}><Icon name="interpreter" /> Video call</button>
         <button className={`nav-item ${view === 'capture' ? 'active' : ''}`} aria-current={view === 'capture' ? 'page' : undefined} onClick={() => setView('capture')}><Icon name="camera" /> Camera capture</button>
         <button className={`nav-item ${view === 'clips' ? 'active' : ''}`} aria-current={view === 'clips' ? 'page' : undefined} onClick={() => setView('clips')}><Icon name="clips" /> Session clips <span className="nav-count">{clips.length}</span></button>
       </nav>

@@ -1,23 +1,24 @@
 import { useEffect, useState } from 'react';
 import ContributorStudio from './ContributorStudio';
-import Interpreter from './Interpreter';
 import { ThemeProvider } from './Theme';
 import CallRoom from './CallRoom';
 
+const inStudio = () => import.meta.env.VITE_CALL_ONLY !== '1' && window.location.hash.startsWith('#studio');
+
 export default function App() {
-  const current = () => window.location.hash.startsWith('#call') ? 'call' : window.location.hash.startsWith('#studio') ? 'studio' : 'interpreter';
-  const [mode, setMode] = useState(current);
-  const [visitedStudio, setVisitedStudio] = useState(current() === 'studio');
+  const [studio, setStudio] = useState(inStudio);
+  const [visitedStudio, setVisitedStudio] = useState(inStudio);
   useEffect(() => {
-    const change = () => { const next = current(); setMode(next); if (next === 'studio') setVisitedStudio(true); };
+    const change = () => {
+      const next = inStudio();
+      setStudio(next);
+      if (next) setVisitedStudio(true);
+    };
     window.addEventListener('hashchange', change);
     return () => window.removeEventListener('hashchange', change);
   }, []);
-  const navigate = (next: string) => { window.location.hash = next; setMode(next); if (next === 'studio') setVisitedStudio(true); };
-  if (import.meta.env.VITE_CALL_ONLY === '1') return <ThemeProvider><CallRoom workbench={false} /></ThemeProvider>;
   return <ThemeProvider>
-    <div hidden={mode !== 'interpreter'} style={{ display: mode === 'interpreter' ? undefined : 'none' }}><Interpreter active={mode === 'interpreter'} onStudio={() => navigate('studio')} /></div>
-    {visitedStudio && <div hidden={mode !== 'studio'} style={{ display: mode === 'studio' ? undefined : 'none' }}><ContributorStudio active={mode === 'studio'} onInterpreter={() => navigate('interpreter')} /></div>}
-    {mode === 'call' && <CallRoom />}
+    {!studio && <CallRoom workbench={import.meta.env.VITE_CALL_ONLY !== '1'} />}
+    {visitedStudio && <div hidden={!studio} style={{ display: studio ? undefined : 'none' }}><ContributorStudio active={studio} /></div>}
   </ThemeProvider>;
 }

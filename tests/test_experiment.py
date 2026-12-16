@@ -93,6 +93,29 @@ class FakeBackend:
         return result
 
 
+class AlphabetPreviewTests(unittest.TestCase):
+    def test_local_upload_maps_mov_and_flags_guess_as_unverified(self):
+        class Alphabet:
+            evaluation = {'correct': 8, 'examples': 25, 'split': 'take_holdout', 'excluded_letters': ['G']}
+
+            def predict(self, payload, mime):
+                if payload != b'video-bytes' or mime != 'video/mp4':
+                    raise ValueError('Unexpected input')
+                return 'A'
+
+        app = create_app(FakeBackend(), alphabet=Alphabet())
+        with TestClient(app, base_url='http://127.0.0.1') as client:
+            status = client.get('/alphabet/status', headers=HEADERS)
+            self.assertEqual(status.json(), {'available': True, 'evaluation': Alphabet.evaluation})
+            headers = HEADERS | {'Content-Type': 'video/quicktime'}
+            good = client.post('/alphabet', headers=headers, content=b'video-bytes')
+            self.assertEqual(good.json(), {'candidate_letter': 'A', 'quality_validated': False})
+            invalid = client.post('/alphabet', headers=headers, content=b'bad')
+            self.assertEqual(invalid.status_code, 422)
+            blocked = client.post('/alphabet', headers=headers | {'Origin': 'https://example.com'}, content=b'video-bytes')
+            self.assertEqual(blocked.status_code, 403)
+
+
 class ServiceTests(unittest.TestCase):
     def setUp(self):
         self.backend = FakeBackend()

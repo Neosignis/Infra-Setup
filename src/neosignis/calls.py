@@ -245,7 +245,8 @@ def create_app(*, origins=None, ice_servers=None, static_dir=None, clock=time.mo
             from .experiment import ExperimentResult
             result = await asyncio.shield(operation)
             result = ExperimentResult.model_validate(result).model_dump(mode='json')
-            if result['candidate_text'] not in (None, 'Hello.', 'Yes.', 'No.'):
+            labels = language.capabilities()['sign_to_text'].get('labels', ())
+            if result['candidate_text'] not in {None, *labels, *(label.capitalize() + '.' for label in labels if len(label) > 1)}:
                 raise ValueError('Unsupported sign result')
             authorize(room_id, request)
             return result | {'demo_preview': True,
@@ -272,7 +273,7 @@ def create_app(*, origins=None, ice_servers=None, static_dir=None, clock=time.mo
                 raise ValueError()
             return language.render(data['text'])
         except (ValueError, KeyError, TypeError):
-            raise HTTPException(422, 'Reference playback supports hello, yes or no only') from None
+            raise HTTPException(422, 'No approved ASL playback matches this message. You can still send it as text.') from None
 
     @app.get('/call-api/rooms/{room_id}/reference/{asset_id}')
     async def reference(room_id: str, asset_id: str, request: Request):
@@ -291,11 +292,14 @@ def create_app(*, origins=None, ice_servers=None, static_dir=None, clock=time.mo
 
 
 def environment_language():
-    if os.getenv('NEOSIGNIS_CALL_LANGUAGE_ENABLED') != '1':
+    if os.getenv('NEOSIGNIS_CALL_LANGUAGE_ENABLED', '1') != '1':
         return None
-    from .call_language import CallLanguage
+    from .proprietary_call_language import ProprietaryCallLanguage
     root = Path(__file__).resolve().parents[2]
-    return CallLanguage(root / 'data/local/call-language', root / 'ml/popsign-expanded-baseline-2026-11-24.json')
+    return ProprietaryCallLanguage(
+        os.getenv('NEOSIGNIS_ALPHABET_MODEL_ROOT', str(root / 'data/local/models/alphabet-baseline-2026-12-15')),
+        os.getenv('NEOSIGNIS_ASL_PLAYBACK_ROOT'),
+    )
 
 
 app = create_app(static_dir=os.getenv('NEOSIGNIS_CALL_STATIC_DIR'), language=environment_language())

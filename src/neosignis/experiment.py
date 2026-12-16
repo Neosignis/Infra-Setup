@@ -1,6 +1,7 @@
 """Loopback-only experimental buffered-video service, separate from approved APIs."""
 import asyncio
 from contextlib import asynccontextmanager
+import logging
 import os
 from pathlib import Path
 import time
@@ -13,6 +14,8 @@ from typing import Literal
 
 MAX_BYTES = 16 * 1024**2
 PHASES = {'loading_pose', 'detecting', 'loading_model', 'translating'}
+ALPHABET_VIDEO_TYPES = {'video/mp4': 'video/mp4', 'video/quicktime': 'video/mp4', 'video/webm': 'video/webm'}
+logger = logging.getLogger(__name__)
 
 
 class Segment(BaseModel):
@@ -47,7 +50,7 @@ class ExperimentResult(BaseModel):
         return self
 
 
-def create_app(backend=None, *, web_port=5173):
+def create_app(backend=None, *, web_port=5173, alphabet=None):
     @asynccontextmanager
     async def lifespan(app):
         if backend is None:
@@ -55,6 +58,14 @@ def create_app(backend=None, *, web_port=5173):
             app.state.backend = PopSignBackend(os.getenv('NEOSIGNIS_POPSIGN_MODEL_ROOT', str(Path(__file__).resolve().parents[2] / 'data/local/models/popsign-pilot')))
         else:
             app.state.backend = backend
+        app.state.alphabet = alphabet
+        alphabet_root = os.getenv('NEOSIGNIS_ALPHABET_MODEL_ROOT')
+        if alphabet is None and alphabet_root:
+            try:
+                from .training.alphabet_preview import AlphabetPreview
+                app.state.alphabet = AlphabetPreview(alphabet_root)
+            except (ImportError, KeyError, OSError, RuntimeError, ValueError):
+                logger.exception('Could not load the local alphabet preview')
         app.state.busy = False
         app.state.jobs = {}
         app.state.operations = set()
@@ -88,6 +99,48 @@ def create_app(backend=None, *, web_port=5173):
                 'unavailable_reason': (app.state.backend.availability_reason()
                                        if hasattr(app.state.backend, 'availability_reason') else None),
                 'confidence_calibrated': False, 'max_duration_ms': 30000, 'max_bytes': MAX_BYTES}
+
+    @app.get('/alphabet/status')
+    def alphabet_status():
+        model = app.state.alphabet
+        return {'available': model is not None, 'evaluation': model.evaluation if model is not None else None}
+
+    @app.post('/alphabet')
+    async def classify_alphabet(request: Request):
+        model = app.state.alphabet
+        if model is None:
+            return JSONResponse({'error': 'Alphabet preview is unavailable.'}, 503)
+        if app.state.busy:
+            return JSONResponse({'error': 'Another clip is processing. Try again shortly.'}, 429)
+        uploaded_type = request.headers.get('content-type', '').split(';')[0].strip()
+        mime = ALPHABET_VIDEO_TYPES.get(uploaded_type)
+        if mime is None:
+            return JSONResponse({'error': 'Choose a MOV, MP4, or WebM video.'}, 415)
+        payload = bytearray()
+        async for chunk in request.stream():
+            if len(payload) + len(chunk) > MAX_BYTES:
+                return JSONResponse({'error': 'Choose a video under 16 MiB.'}, 413)
+            payload.extend(chunk)
+        if not payload:
+            return JSONResponse({'error': 'The selected video is empty.'}, 422)
+        if app.state.busy:
+            return JSONResponse({'error': 'Another clip is processing. Try again shortly.'}, 429)
+        app.state.busy = True
+
+        async def analyze():
+            try:
+                letter = await asyncio.to_thread(model.predict, bytes(payload), mime)
+                return {'candidate_letter': letter, 'quality_validated': False}
+            except (OSError, ValueError):
+                return JSONResponse({'error': 'Could not read that clip. Try another recording.'}, 422)
+            finally:
+                payload.clear()
+                app.state.busy = False
+
+        task = asyncio.create_task(analyze())
+        app.state.operations.add(task)
+        task.add_done_callback(app.state.operations.discard)
+        return await asyncio.shield(task)
 
     @app.post('/jobs')
     async def submit(request: Request):

@@ -13,9 +13,6 @@ export function ReferencePlayer({ call, reference }: { call: PeerCall; reference
   }, [call, reference]);
   return <div className="call-reference">
     {url ? <video src={url} aria-label={`ASL reference: ${reference.asset.label}`} controls autoPlay muted playsInline /> : <p>{error || 'Loading ASL reference…'}</p>}
-    <details><summary>Reference source and attribution</summary><p>{reference.asset.attribution}</p>
-      <p><a href={reference.asset.data_card_url} target="_blank" rel="noreferrer">PopSign data card</a> · <a href={reference.asset.license_url} target="_blank" rel="noreferrer">CC BY 4.0</a></p>
-      <p>{reference.asset.changes}</p></details>
   </div>;
 }
 
@@ -44,19 +41,20 @@ export default function CallLanguagePanel({ call, language, stream, camera, conn
       session.current = recorder; recorder.start(); setPhase('recording');
     } catch (cause) { setPhase('idle'); setError(cause instanceof Error ? cause.message : 'Recording unavailable.'); }
   }
-  return <section className="panel call-sign-check" aria-label="Experimental sign to text">
+  return <section className="panel call-sign-check" aria-label="Sign to text">
     <div className="panel-heading"><h2>Sign → text</h2><span className="eyebrow">EXPERIMENTAL</span></div>
-    <p>One complete <strong>hello, yes or no</strong> sign, up to five seconds. Finish recording to check it; this is a buffered preview.</p>
-    <p className="call-model-warning">Validation: {language.sign_to_text.validation_correct}/{language.sign_to_text.validation_examples} correct (25%). Suggestions are unreliable and may be wrong.</p>
+    <p>{language.sign_to_text.available ? "Sign one letter, then finish recording to check the suggested text." : "Sign recognition is unavailable in this call."}</p>
+    {language.sign_to_text.available && <>
+    <p className="call-model-warning">The letter model got {language.sign_to_text.validation_correct} of {language.sign_to_text.validation_examples} held-out recordings right. Check every suggestion before sharing.</p>
     <label className="call-mic-choice"><input type="checkbox" checked={ack} disabled={phase !== 'idle'} onChange={e => setAck(e.target.checked)} /> I understand this is unverified. Send my short, video-only clip to the host Mac for this check.</label>
     <div className="call-controls">
       {phase === 'recording' ? <button className="button primary" onClick={() => session.current?.stop()}>Finish sign ({seconds.toFixed(1)}s)</button>
-        : <button className="button primary" disabled={!ack || !camera || !connected || !language.sign_to_text.available || phase !== 'idle'} onClick={record}>{phase === 'processing' ? 'Checking sign…' : 'Record one sign'}</button>}
+        : <button className="button primary" disabled={!ack || !camera || !connected || !language.sign_to_text.available || phase !== 'idle'} onClick={record}>{phase === 'processing' ? 'Checking sign…' : 'Record a letter'}</button>}
     </div>
-    {!language.sign_to_text.available && <p>The host needs the language-enabled demo runtime.</p>}
+    </>}
     {error && <p role="alert">{error}</p>}
     {result && <div className="call-sign-result" aria-live="polite"><strong>{result.candidate_text ? `Unverified suggestion: ${result.candidate_text}` : 'No suggestion. Please repeat the sign with both hands in view.'}</strong>
-      <p>Nothing is shared automatically. Check that this matches what you meant.</p>
+      <p>Share the suggestion if it matches what you signed. You can type a correction in the conversation.</p>
       {result.candidate_text && <button className="button" disabled={!connected} onClick={() => { try { call.sendSignCandidate(result.candidate_text!); setResult(null); setError(''); } catch (cause) { setError(cause instanceof Error ? cause.message : 'Could not share.'); } }}>Share unverified suggestion</button>}
       <button className="text-button" onClick={() => setResult(null)}>Discard suggestion</button>
     </div>}

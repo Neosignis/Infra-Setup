@@ -95,7 +95,7 @@ export default function Interpreter({ active, onStudio }: { active: boolean; onS
     <aside className="sidebar" aria-label="Interpreter navigation">
       <a className="brand" href="#interpreter"><span className="brand-mark"><BrandMark /></span><span>Neosignis<span className="brand-subtitle">INTERPRETER</span></span></a>
       <div className="workspace-label">YOUR CONVERSATION</div>
-      <nav><button className="nav-item active" aria-current="page"><Icon name="camera" /> Interpreter</button><a className="nav-item" href="#call"><Icon name="camera" /> Video call</a><button className="nav-item" onClick={onStudio}><Icon name="clips" /> Contributor Studio</button></nav>
+      <nav><button className="nav-item active" aria-current="page"><Icon name="camera" /> Interpreter</button><a className="nav-item" href="#call"><Icon name="camera" /> Video call</a><button className="nav-item" onClick={onStudio}><Icon name="clips" /> Contributor Studio</button><a className="nav-item" href="#alphabet">A–Z test</a></nav>
       <div className="sidebar-note"><span className="eyebrow">ONE ENGINE. HUMAN CONNECTION.</span><p>Your hands.<br />Your message.</p><div className="small-rule" /><span>ASL → English · Local experiment</span></div>
       <div className="local-label"><span className="status-dot" /> Processed on this computer</div>
     </aside>

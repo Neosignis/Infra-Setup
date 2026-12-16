@@ -70,7 +70,7 @@ class FakeLanguage:
                   translated_text=None, confidence=None, quality_validated=False, segments=[], elapsed_s=0.01)
 
     def capabilities(self):
-        return {'sign_to_text': {'available': True, 'validation_correct': 6, 'validation_examples': 24}}
+        return {'sign_to_text': {'available': True, 'labels': ['hello'], 'validation_correct': 6, 'validation_examples': 24}}
 
     def preview(self, payload, mime):
         return copy.deepcopy(self.result)

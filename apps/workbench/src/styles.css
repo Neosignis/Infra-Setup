@@ -147,6 +147,10 @@ svg { flex-shrink: 0; }
 .status-dot { width: 6px; height: 6px; display: inline-block; border-radius: 50%; background: var(--quiet); flex-shrink: 0; }
 .local-label .status-dot { background: var(--accent-strong); }
 .main-shell { width: calc(100% - 240px); margin-left: 240px; min-width: 0; }
+.alphabet-shell main { max-width: 980px; margin: 0 auto; }
+.alphabet-shell .topbar { justify-content: space-between; }
+.alphabet-shell input[type='file'] { display: block; width: 100%; }
+.alphabet-submit { display: block; margin: 18px 0 10px; }
 .topbar { min-height: 78px; padding: 14px 38px; display: flex; align-items: center; justify-content: space-between; gap: 14px; border-bottom: 1px solid var(--border-soft); color: var(--muted); font-size: 13px; background: var(--sidebar); }
 .topbar strong { color: var(--text); font-weight: 550; }
 .topbar-slash { margin: 0 11px; color: var(--quiet); }

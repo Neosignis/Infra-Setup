@@ -115,7 +115,7 @@ def main():
     parser.add_argument('--api-port', type=int, default=8000)
     parser.add_argument('--worker-port', type=int, default=8001)
     parser.add_argument('--call-port', type=int, help='Call signaling port (default: API port + 3)')
-    parser.add_argument('--with-interpreter', action='store_true', help='Start the experimental local video model service')
+    parser.add_argument('--with-interpreter', action='store_true', help='Start the archived research API on loopback')
     parser.add_argument('--interpreter-port', type=int, default=8002)
     parser.add_argument('--startup-timeout', type=int, default=90, help='Seconds allowed for each service to start (default: 90)')
     parser.add_argument('--open', action='store_true', help='Open the workbench in the default browser')
@@ -160,11 +160,17 @@ def main():
             # A camera demo never enables an ambient/unreviewed provider by accident.
             'ENGINE_PROVIDER': '',
         }
+        ml_python = ROOT / '.venv-ml/bin/python'
+        call_python = str(ml_python) if ml_python.is_file() and os.name == 'posix' else python
+        api_packages = sorted((ROOT / '.venv/lib').glob('python*/site-packages'))
+        call_environment = environment | {
+            'PYTHONPATH': os.pathsep.join([environment['PYTHONPATH'], *(str(path) for path in api_packages)]),
+        } if call_python != python else environment
         for module, port in [('worker', args.worker_port), ('api', args.api_port), ('calls', call_port)]:
             print(f'Starting {module} on port {port} (up to {args.startup_timeout}s)...', flush=True)
             processes.append(subprocess.Popen(
-                [python, '-m', 'uvicorn', f'neosignis.{module}:app', '--host', '127.0.0.1', '--port', str(port), '--no-access-log'],
-                cwd=ROOT, env=environment, start_new_session=os.name == 'posix',
+                [call_python if module == 'calls' else python, '-m', 'uvicorn', f'neosignis.{module}:app', '--host', '127.0.0.1', '--port', str(port), '--no-access-log'],
+                cwd=ROOT, env=call_environment if module == 'calls' else environment, start_new_session=os.name == 'posix',
             ))
             wait_for_http(f'http://127.0.0.1:{port}/healthz', processes, args.startup_timeout, module)
         if reuse_interpreter:
@@ -179,7 +185,7 @@ def main():
         wait_for_http(url, processes, args.startup_timeout, 'Web app')
         print(f'\nNeosignis camera workbench: {url}', flush=True)
         print(f'Two-person call preview: {url}/#call', flush=True)
-        print(('PopSign experiment enabled for hello, yes and no; sentence translation is not supported.' if args.with_interpreter else 'Interpreter UI and Contributor Studio available. Add --with-interpreter to start the PopSign experiment.') + '\nSigned playback is not installed. Press Ctrl+C to stop these local services.\n', flush=True)
+        print('Video call and Contributor Studio are available. Press Ctrl+C to stop the local workbench.\n', flush=True)
         if args.open:
             webbrowser.open(url)
         while all(process.poll() is None for process in processes):

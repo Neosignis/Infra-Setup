@@ -56,8 +56,8 @@ test('two separate browsers exchange video and text, reject a third seat, and re
   } finally { await hostContext.close(); await guestContext.close(); await thirdContext.close(); }
 });
 
-test('three-sign call plays real references at both peers and shares suggestions only after confirmation', async ({ browser, baseURL }) => {
-  test.skip(process.env.NEOSIGNIS_CALL_TEST_LANGUAGE !== '1', 'Requires local, ignored reference assets and ML environment');
+test('proprietary letter suggestions stay private until shared', async ({ browser, baseURL }) => {
+  test.skip(process.env.NEOSIGNIS_CALL_TEST_LANGUAGE !== '1', 'Requires the local proprietary letter checkpoint and ML environment');
   test.setTimeout(90_000);
   const hostContext = await browser.newContext({ baseURL, permissions: ['camera', 'microphone'] });
   const guestContext = await browser.newContext({ baseURL, permissions: ['camera', 'microphone'], viewport: { width: 390, height: 844 } });
@@ -68,36 +68,21 @@ test('three-sign call plays real references at both peers and shares suggestions
     await guest.goto(invite); await guest.getByRole('button', { name: 'Join call', exact: true }).click();
     await expect(host.getByRole('status')).toHaveText('Connected', { timeout: 25000 });
     await expect(guest.getByRole('status')).toHaveText('Connected');
-    const record = host.getByRole('button', { name: 'Record one sign', exact: true });
+    const record = host.getByRole('button', { name: 'Record a letter', exact: true });
     await expect(record).toBeDisabled();
-    await host.getByLabel('Message your partner').fill('hello');
-    await host.getByRole('button', { name: 'Send as ASL', exact: true }).click();
-    for (const page of [host, guest]) {
-      await expect(page.getByRole('log')).toContainText('ASL reference');
-      await expect.poll(() => page.getByLabel('ASL reference: hello').evaluate((v: HTMLVideoElement) => v.videoWidth > 0)).toBe(true);
-      await page.getByText('Reference source and attribution', { exact: true }).click();
-      await expect(page.getByRole('log')).toContainText('CC BY 4.0');
-    }
-    await guest.getByLabel('Message your partner').fill('yes');
-    await guest.getByRole('button', { name: 'Send as ASL', exact: true }).click();
-    await expect.poll(() => host.getByLabel('ASL reference: yes').evaluate((v: HTMLVideoElement) => v.videoWidth > 0)).toBe(true);
-    await host.getByLabel('Message your partner').fill('I need help');
-    await host.getByRole('button', { name: 'Send as ASL', exact: true }).click();
-    await expect(host.getByRole('alert')).toContainText('hello, yes or no only');
-    await expect(guest.getByRole('log')).not.toContainText('I need help');
+    await expect(host.getByRole('button', { name: 'Send as ASL', exact: true })).toBeDisabled();
 
-    // Deterministic UI/transport fixture only. Actual checkpoint inference is
-    // verified separately through the authenticated HTTP route, not this fixture.
+    // A deterministic output checks private review and transport.
     await host.route('**/recognize-preview', route => route.fulfill({ json: {
-      disposition: 'needs_review', reason: 'unverified_model', candidate_text: 'Hello.', translated_text: null,
+      disposition: 'needs_review', reason: 'unverified_model', candidate_text: 'A', translated_text: null,
       confidence: null, quality_validated: false, segments: [], elapsed_s: .01, demo_preview: true,
-      validation_correct: 6, validation_examples: 24,
+      validation_correct: 8, validation_examples: 25,
     } }));
     await host.getByRole('checkbox', { name: /I understand this is unverified/ }).check();
     await record.click();
     await host.waitForTimeout(500);
     await host.getByRole('button', { name: /Finish sign/ }).click();
-    await expect(host.getByText('Unverified suggestion: Hello.', { exact: true })).toBeVisible();
+    await expect(host.getByText('Unverified suggestion: A', { exact: true })).toBeVisible();
     await expect(guest.getByRole('log')).not.toContainText('Unverified sign suggestion');
     await host.getByRole('button', { name: 'Share unverified suggestion', exact: true }).click();
     await expect(guest.getByRole('log')).toContainText('Unverified sign suggestion');
@@ -107,6 +92,6 @@ test('three-sign call plays real references at both peers and shares suggestions
     await guest.screenshot({ path: resolve(screenshots, 'language-mobile.png'), fullPage: true });
     expect(await guest.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await host.getByRole('button', { name: 'Leave call', exact: true }).click();
-    await expect(host.getByRole('region', { name: 'Experimental sign to text' })).toHaveCount(0);
+    await expect(host.getByRole('region', { name: 'Sign to text' })).toHaveCount(0);
   } finally { await hostContext.close(); await guestContext.close(); }
 });
