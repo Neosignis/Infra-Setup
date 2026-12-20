@@ -1,0 +1,73 @@
+{
+  "schema_version": "neosignis.expanded-source-review-summary.v1",
+  "date": "2026-11-20",
+  "status": "technical_media_pairing_ready_for_human_review",
+  "publisher_repo": "ZechengLi19/Uni-Sign",
+  "publisher_revision": "eab251b7fe7e8521afc0e67be98add670ea40a0d",
+  "prepared_training_examples": 32,
+  "new_source_videos_downloaded": 24,
+  "verified_source_videos_reused": 8,
+  "examples_used_in_initial_fitting": 8,
+  "source_video_bytes": 14417817,
+  "archive_range_transfer_bytes": 29274331,
+  "archive_range_transfer_limit_bytes": 67108864,
+  "whole_archive_downloaded": false,
+  "whole_part_hashes_verified": false,
+  "source_video_frames": 4203,
+  "matching_pose_frame_counts": 32,
+  "exact_source_frame_index_coverage": 32,
+  "derived_frame_counts_and_timestamps_verified": 32,
+  "fresh_pose_sampled_frames": 160,
+  "fresh_pose_comparisons_unavailable": 0,
+  "review_flags": {
+    "very_short_utterance_review_needed": 1,
+    "priority_caption_review": 1
+  },
+  "spatial_threshold_is_uncalibrated": true,
+  "source_and_pose_hashes_rechecked": true,
+  "source_zip_crcs_rechecked": true,
+  "prepared_manifest_unchanged": true,
+  "original_eight_source_copies_unchanged": true,
+  "original_adapter_unchanged": true,
+  "training_labels_changed": false,
+  "linguistic_review_completed": false,
+  "full_temporal_alignment_approved": false,
+  "pose_timestamps_known": false,
+  "training_started": false,
+  "model_promoted": false,
+  "cloud_resources_started": false,
+  "mvp_everyday_coverage_established": false,
+  "review_directory": "data/local/reviews/how2sign-training-32-2026-11-20",
+  "review_bundle": {
+    "filename": "how2sign-training-32-2026-11-20-review.zip",
+    "bytes": 87152366,
+    "sha256": "415b68c62defdb3ae860e699aa8b0613f8ee22bbf6547e5a54817edd57fb3a82",
+    "files": 102,
+    "zip_crc_checked": true
+  },
+  "verification": {
+    "python_tests_passed": 192,
+    "alignment_review_tests_passed": 15,
+    "browser": {
+      "schema_version": "neosignis.offline-review-browser-check.v1",
+      "date": "2026-11-20",
+      "records": 32,
+      "metadata_decoded": 32,
+      "played_examples": [
+        1,
+        14,
+        22,
+        32
+      ],
+      "reference_reveal_checked": true,
+      "export_record_ids_checked": true,
+      "export_values_checked": true,
+      "all_review_decisions_pending": true,
+      "mobile_width": 390,
+      "mobile_no_horizontal_overflow": true,
+      "external_requests": [],
+      "page_errors": [],
+      "linguistic_review_completed": false
+    }
+  }
+}

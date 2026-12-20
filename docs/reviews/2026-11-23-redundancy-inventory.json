@@ -1,0 +1,2718 @@
+{
+  "schema_version": "neosignis.repository-redundancy-audit.v1",
+  "audited_on": "2026-11-23",
+  "workspace": "/Users/user/Documents/ChatGPT/Neosignis",
+  "mode": "proposal_only",
+  "cleanup_executed": false,
+  "application_code_changed": false,
+  "scope": "Current local checkout including existing uncommitted changes; provisional remote-call direction and separate PopSign experiment.",
+  "report": "docs/reviews/2026-11-23-redundancy-audit.md",
+  "active_default_roots": [
+    "neosignis.api",
+    "neosignis.worker",
+    "neosignis.experiment"
+  ],
+  "method_limits": [
+    "Static conservative imports are not runtime coverage.",
+    "Package initializers execute implicitly despite not appearing in named-module closure.",
+    "Import-reference lists use text matching and are candidate consumers, not a full dynamic call graph.",
+    "No external callers, AWS resources, private credentials or unrelated output inspected.",
+    "Allocated and logical sizes differ; rows can nest and must not be added indiscriminately.",
+    "No runtime test suite rerun for documentation-only audit."
+  ],
+  "findings": [
+    {
+      "id": "R01",
+      "priority": "high",
+      "category": "stale_entrypoints",
+      "paths": [
+        "README.md",
+        "apps/workbench/README.md"
+      ],
+      "proposed_action": "Rewrite as current entrypoints; link retired research as history.",
+      "preconditions": [],
+      "evidence": [
+        "Root README lines 3-19 describe old baseline and shared in-person scope.",
+        "Workbench README line 15 says no inference request; interpreter-client.ts implements video jobs."
+      ],
+      "cleanup_executed": false
+    },
+    {
+      "id": "R02",
+      "priority": "high",
+      "category": "legacy_dependencies",
+      "paths": [
+        "requirements-ml-macos.txt",
+        "requirements-interpreter.txt",
+        "requirements-ml-macos.lock.txt",
+        "scripts/setup_ml_macos.sh",
+        "docs/data/ml-dependencies-and-setup.md"
+      ],
+      "proposed_action": "Split active minimal ML/runtime installation from optional retired research stack.",
+      "preconditions": [
+        "Fresh environment install and launch verification before retiring packages."
+      ],
+      "evidence": [
+        "PopSign uses torch/numpy/av and shared output policy; full current ML requirements include retired pose/decoder stack."
+      ],
+      "cleanup_executed": false
+    },
+    {
+      "id": "R03",
+      "priority": "high",
+      "category": "ci_coverage_gap",
+      "paths": [
+        ".github/workflows/ci.yml",
+        "tests/test_popsign_model.py",
+        "scripts/setup_ml_macos.sh"
+      ],
+      "proposed_action": "Run PopSign runtime tests in a Torch/PyAV-equipped active ML job; separate research checks.",
+      "preconditions": [
+        "Preserve shared-helper coverage."
+      ],
+      "evidence": [
+        "CI lines 62-72 select test_training_*.py.",
+        "Application job does not install Torch; PopSignRuntimeTests is optional and skips without Torch/PyAV."
+      ],
+      "cleanup_executed": false
+    },
+    {
+      "id": "R04",
+      "priority": "high",
+      "category": "build_context_exclusions",
+      "paths": [
+        ".dockerignore",
+        "Dockerfile"
+      ],
+      "proposed_action": "Exclude private working data, extra environments and generated frontend/output assets from build context.",
+      "preconditions": [
+        "Verify actual Dockerfile inputs still build."
+      ],
+      "evidence": [
+        "Current .dockerignore has 12 lines, omitting data/local, output, .venv-ml and node_modules.",
+        "Dockerfile copies requirements and src only; no claim omitted assets are in built image."
+      ],
+      "cleanup_executed": false
+    },
+    {
+      "id": "R05",
+      "priority": "medium",
+      "category": "unused_legacy_class_mixed_with_test_helper",
+      "paths": [
+        "src/neosignis/training/browser_backend.py",
+        "tests/test_experiment.py"
+      ],
+      "proposed_action": "Archive/remove BrowserBackend; relocate or explicitly retain extract_video tests first.",
+      "preconditions": [
+        "Do not delete whole module while tests import extract_video."
+      ],
+      "evidence": [
+        "BrowserBackend occurs only at its definition in scanned project text.",
+        "tests/test_experiment.py imports extract_video at line 11."
+      ],
+      "cleanup_executed": false
+    },
+    {
+      "id": "R06",
+      "priority": "medium",
+      "category": "optional_retired_research",
+      "paths": [
+        "src/neosignis/training/adapter.py",
+        "src/neosignis/training/alignment.py",
+        "src/neosignis/training/how2sign.py",
+        "src/neosignis/training/pose.py",
+        "src/neosignis/training/prepared.py",
+        "src/neosignis/training/unisign_runtime.py"
+      ],
+      "proposed_action": "Archive research workflow as a coherent optional component.",
+      "preconditions": [
+        "Extract reusable helpers and migrate imports/tests/CLI docs together."
+      ],
+      "evidence": [
+        "Outside conservative default-service import closure, but test and CLI consumers remain."
+      ],
+      "cleanup_executed": false
+    },
+    {
+      "id": "R07",
+      "priority": "medium",
+      "category": "mixed_active_and_legacy_policy",
+      "paths": [
+        "src/neosignis/training/activity.py",
+        "src/neosignis/training/popsign_model.py"
+      ],
+      "proposed_action": "Separate active output policy from old COCO-133 motion heuristic.",
+      "preconditions": [
+        "Retain review-required, abstention and null-confidence behavior."
+      ],
+      "evidence": [
+        "PopSign imports apply_output_policy.",
+        "activity() is only used in retired pose path and tests."
+      ],
+      "cleanup_executed": false
+    },
+    {
+      "id": "R08",
+      "priority": "medium",
+      "category": "repeated_hash_helpers",
+      "paths": [
+        "src/neosignis/training/how2sign.py",
+        "src/neosignis/training/evaluation.py",
+        "src/neosignis/training/popsign_model.py",
+        "scripts/data/probe_how2sign.py",
+        "src/neosignis/training/checkpoint.py"
+      ],
+      "proposed_action": "Extract common streaming file hash utility without changing same-handle checkpoint verification.",
+      "preconditions": [
+        "Update import consumers before archiving dataset-specific modules.",
+        "Do not replace bytes/text hashing or safe-load transaction with a naive path hash."
+      ],
+      "evidence": [
+        "sha256_file, file_sha256, sha256 and file_hash overlap in file-hashing purpose."
+      ],
+      "cleanup_executed": false
+    },
+    {
+      "id": "R09",
+      "priority": "medium",
+      "category": "reusable_optional_utilities",
+      "paths": [
+        "src/neosignis/training/utterances.py",
+        "src/neosignis/training/checkpoint.py",
+        "src/neosignis/training/evaluation.py",
+        "src/neosignis/training/remote_zip.py"
+      ],
+      "proposed_action": "Keep/extract generic utilities; isolate old dataset-specific wiring.",
+      "preconditions": [
+        "Preserve full-sequence/mask batching, holdout guards, safe tensor loading and range transfer/URL bounds."
+      ],
+      "evidence": [
+        "Not active-service imports; they retain tested reusable behavior."
+      ],
+      "cleanup_executed": false
+    },
+    {
+      "id": "R10",
+      "priority": "medium",
+      "category": "retired_research_cli",
+      "paths": [
+        "scripts/data/download_unisign_assets.py",
+        "scripts/data/download_pose_assets.py",
+        "scripts/data/run_asl_baseline.py",
+        "scripts/data/train_asl_adapter.py",
+        "scripts/data/evaluate_asl_adapter.py",
+        "scripts/data/prepare_training_pilot.py",
+        "scripts/data/prepare_validation_pilot.py",
+        "scripts/data/prepare_alignment_review.py",
+        "scripts/data/check_pose_parity.py",
+        "scripts/data/check_prepared_training.py",
+        "scripts/data/check_training_loader.py",
+        "scripts/data/probe_how2sign.py",
+        "scripts/data/freeze_evaluation_set.py"
+      ],
+      "proposed_action": "Archive behind explicit research entrypoint with matching tests and evidence.",
+      "preconditions": [
+        "Keep frozen holdout identity/exclusion records.",
+        "Preserve generic evaluation utilities before adapting CLI for new data."
+      ],
+      "evidence": [
+        "Dataset/model-specific imports and command defaults inspected; CLI absence from service imports is expected, not proof of dead code."
+      ],
+      "cleanup_executed": false
+    },
+    {
+      "id": "R11",
+      "priority": "medium",
+      "category": "stale_and_historical_documentation",
+      "paths": [
+        "docs/model-options.md",
+        "docs/recognition-model-decision.md",
+        "docs/engine.md",
+        "docs/data/aws-collection-setup.md",
+        "docs/status.md"
+      ],
+      "proposed_action": "Mark superseded facts historical; link current state; keep dated records.",
+      "preconditions": [
+        "Verify environment-dependent facts before updating; no AWS state checked in this audit."
+      ],
+      "evidence": [
+        "model-options line 3 says selected baseline not downloaded.",
+        "Status has multiple Latest headings from different historical stages."
+      ],
+      "cleanup_executed": false
+    },
+    {
+      "id": "R12",
+      "priority": "medium",
+      "category": "overlapping_document_ownership",
+      "paths": [
+        "docs/architecture.md",
+        "docs/neosignis-system-architecture-and-delivery-plan.md",
+        "docs/delivery-plan.md",
+        "docs/engine.md",
+        "docs/status.md"
+      ],
+      "proposed_action": "Assign each document a distinct role and replace repeated volatile facts with links.",
+      "preconditions": [
+        "Retain original reviews/decision history."
+      ],
+      "evidence": [
+        "Overlapping architecture, milestone and readiness sections inspected; files are not byte-identical."
+      ],
+      "cleanup_executed": false
+    },
+    {
+      "id": "R13",
+      "priority": "low",
+      "category": "unused_css_selector",
+      "paths": [
+        "apps/workbench/src/styles.css"
+      ],
+      "proposed_action": "Remove .record-hint only from grouped selector, retaining .capture-status.",
+      "preconditions": [
+        "Confirm no external stylesheet consumers."
+      ],
+      "evidence": [
+        "Line 168 is only .record-hint/token occurrence in scanned project/UI."
+      ],
+      "cleanup_executed": false
+    },
+    {
+      "id": "R14",
+      "priority": "low",
+      "category": "old_tracked_handoff_archive",
+      "paths": [
+        "Neosignis-architecture-foundation.zip"
+      ],
+      "proposed_action": "Relocate labelled historical snapshot or remove in reviewed commit; use Git/release artifacts for future snapshots.",
+      "preconditions": [
+        "Preserve snapshot purpose and current Git checkpoint first."
+      ],
+      "evidence": [
+        {
+          "files": 69,
+          "matching_current_files": 53,
+          "different_current_files": 16,
+          "unmatched_entries": [],
+          "differing_examples": [
+            "Neosignis/.github/workflows/ci.yml",
+            "Neosignis/.gitignore",
+            "Neosignis/README.md",
+            "Neosignis/apps/workbench/README.md",
+            "Neosignis/docs/architecture.md",
+            "Neosignis/docs/decisions.md",
+            "Neosignis/docs/delivery-plan.md",
+            "Neosignis/docs/engine.md",
+            "Neosignis/docs/model-options.md",
+            "Neosignis/docs/requirements.md",
+            "Neosignis/docs/status.md",
+            "Neosignis/docs/validation.md"
+          ]
+        }
+      ],
+      "cleanup_executed": false
+    },
+    {
+      "id": "R15",
+      "priority": "medium",
+      "category": "verified_duplicate_review_media",
+      "paths": [
+        "data/local/reviews/asl-adapter-pilot-2026-11-19-review.zip",
+        "data/local/reviews/how2sign-training-32-2026-11-20-review.zip",
+        "data/local/reviews/how2sign-training-32-2026-11-20-incomplete-overlays"
+      ],
+      "proposed_action": "Remove redundant incomplete overlays after preserving final packet; retain one accessible packet representation and independent archive.",
+      "preconditions": [
+        "Update referenced packet locations and verify destination before removing complete packet copy."
+      ],
+      "evidence": [
+        {
+          "review_zip_comparisons": [
+            {
+              "zip": "data/local/reviews/asl-adapter-pilot-2026-11-19-review.zip",
+              "matched_entries": 30,
+              "missing_entries": [],
+              "different_entries": []
+            },
+            {
+              "zip": "data/local/reviews/how2sign-training-32-2026-11-20-review.zip",
+              "matched_entries": 102,
+              "missing_entries": [],
+              "different_entries": []
+            }
+          ],
+          "incomplete_overlay_comparison": {
+            "matched": 43,
+            "missing": 0,
+            "different": 0,
+            "old_files": 43
+          }
+        }
+      ],
+      "cleanup_executed": false
+    },
+    {
+      "id": "R16",
+      "priority": "low",
+      "category": "rebuildable_generated_material",
+      "paths": [
+        "data/local/wheels",
+        "data/local/pip-cache",
+        "apps/workbench/dist",
+        "apps/workbench/test-results"
+      ],
+      "proposed_action": "Discard only expendable generated material.",
+      "preconditions": [
+        "Save useful failure artifacts and needed offline installers first.",
+        "Do not remove live node_modules/environments in this cleanup."
+      ],
+      "evidence": [
+        {
+          "non_overlapping_paths": [
+            "data/local/wheels",
+            "data/local/pip-cache",
+            "apps/workbench/dist",
+            "apps/workbench/test-results"
+          ],
+          "allocated_bytes": 178696192
+        }
+      ],
+      "cleanup_executed": false
+    }
+  ],
+  "protected_or_keep_paths": [
+    "apps/workbench/src/ContributorStudio.tsx",
+    "src/neosignis/api.py",
+    "src/neosignis/worker.py",
+    "src/neosignis/auth.py",
+    "src/neosignis/contracts.py",
+    "src/neosignis/http_common.py",
+    "src/neosignis/providers.py",
+    "infra",
+    "db",
+    "contracts",
+    "ml/languages/nsl.json",
+    "ml/evaluation/how2sign-holdout-v1.lock.json",
+    "ml/evaluation/how2sign-holdout-v1.policy.json",
+    "ml/recognition-selection.json",
+    "ml/evaluation/weekly-demo-2026-11-23.scope.json",
+    "ml/evaluation/weekly-demo-2026-11-23.results.example.json",
+    "apps/workbench/package-lock.json",
+    "data/local/popsign-training-pilot-2026-11-21",
+    "data/local/models/popsign-pilot",
+    ".venv",
+    ".venv-ml"
+  ],
+  "storage": [
+    {
+      "path": "data/local/models/unisign",
+      "regular_files": 26,
+      "logical_bytes": 1491030655,
+      "allocated_bytes_du": 1491079168
+    },
+    {
+      "path": "/Users/user/Downloads/val_rgb_front_clips.zip",
+      "regular_files": 1,
+      "logical_bytes": 1778074855,
+      "allocated_bytes_du": 1778077696
+    },
+    {
+      "path": "data/local/evaluation",
+      "regular_files": 26,
+      "logical_bytes": 23102356,
+      "allocated_bytes_du": 23154688
+    },
+    {
+      "path": "data/local/how2sign",
+      "regular_files": 14,
+      "logical_bytes": 8736146,
+      "allocated_bytes_du": 8765440
+    },
+    {
+      "path": "data/local/prepared",
+      "regular_files": 75,
+      "logical_bytes": 6000071,
+      "allocated_bytes_du": 6189056
+    },
+    {
+      "path": "data/local/reviews",
+      "regular_files": 183,
+      "logical_bytes": 258632750,
+      "allocated_bytes_du": 259022848
+    },
+    {
+      "path": "data/local/runs",
+      "regular_files": 8,
+      "logical_bytes": 126350,
+      "allocated_bytes_du": 147456
+    },
+    {
+      "path": "data/local/popsign_v1_0",
+      "regular_files": 5,
+      "logical_bytes": 927924026,
+      "allocated_bytes_du": 927936512
+    },
+    {
+      "path": "data/local/popsign-training-pilot-2026-11-21",
+      "regular_files": 53,
+      "logical_bytes": 254602642,
+      "allocated_bytes_du": 254717952
+    },
+    {
+      "path": "data/local/models/popsign-pilot",
+      "regular_files": 4,
+      "logical_bytes": 5162568,
+      "allocated_bytes_du": 5173248
+    },
+    {
+      "path": "data/local/popsign-planning-2026-11-21",
+      "regular_files": 2,
+      "logical_bytes": 66719,
+      "allocated_bytes_du": 69632
+    },
+    {
+      "path": "data/local/reviews/asl-adapter-pilot-2026-11-19-review.zip",
+      "regular_files": 1,
+      "logical_bytes": 15436751,
+      "allocated_bytes_du": 15437824
+    },
+    {
+      "path": "data/local/reviews/how2sign-training-32-2026-11-20-review.zip",
+      "regular_files": 1,
+      "logical_bytes": 87152366,
+      "allocated_bytes_du": 87154688
+    },
+    {
+      "path": "data/local/reviews/how2sign-training-32-2026-11-20-incomplete-overlays",
+      "regular_files": 43,
+      "logical_bytes": 52791264,
+      "allocated_bytes_du": 52883456
+    },
+    {
+      "path": "data/local/wheels",
+      "regular_files": 15,
+      "logical_bytes": 168893557,
+      "allocated_bytes_du": 168923136
+    },
+    {
+      "path": "data/local/pip-cache",
+      "regular_files": 65,
+      "logical_bytes": 3792991,
+      "allocated_bytes_du": 3866624
+    },
+    {
+      "path": "apps/workbench/test-results",
+      "regular_files": 13,
+      "logical_bytes": 5496734,
+      "allocated_bytes_du": 5513216
+    },
+    {
+      "path": "apps/workbench/dist",
+      "regular_files": 3,
+      "logical_bytes": 385064,
+      "allocated_bytes_du": 393216
+    },
+    {
+      "path": "apps/workbench/node_modules",
+      "regular_files": 4937,
+      "logical_bytes": 121259799,
+      "allocated_bytes_du": 126980096
+    },
+    {
+      "path": ".venv",
+      "regular_files": 2207,
+      "logical_bytes": 43003072,
+      "allocated_bytes_du": 46448640
+    },
+    {
+      "path": ".venv-ml",
+      "regular_files": 6439,
+      "logical_bytes": 476183094,
+      "allocated_bytes_du": 487022592
+    },
+    {
+      "path": "data/local/ui-previews",
+      "regular_files": 7,
+      "logical_bytes": 3206556,
+      "allocated_bytes_du": 3223552
+    },
+    {
+      "path": "data/local/ceo-update-qa-2026-11-20",
+      "regular_files": 2,
+      "logical_bytes": 115187,
+      "allocated_bytes_du": 122880
+    },
+    {
+      "path": "Neosignis-architecture-foundation.zip",
+      "regular_files": 1,
+      "logical_bytes": 92161,
+      "allocated_bytes_du": 94208
+    }
+  ],
+  "storage_groups": {
+    "legacy_archive_first": {
+      "paths": [
+        "data/local/models/unisign",
+        "/Users/user/Downloads/val_rgb_front_clips.zip",
+        "data/local/evaluation",
+        "data/local/how2sign",
+        "data/local/prepared",
+        "data/local/reviews",
+        "data/local/runs"
+      ],
+      "logical_bytes": 3565703183,
+      "allocated_bytes": 3566436352
+    },
+    "generated_cleanup_conditional": {
+      "paths": [
+        "data/local/wheels",
+        "data/local/pip-cache",
+        "apps/workbench/dist",
+        "apps/workbench/test-results"
+      ],
+      "logical_bytes": 178568346,
+      "allocated_bytes": 178696192
+    },
+    "older_popsign_optional_offload": {
+      "paths": [
+        "data/local/popsign_v1_0"
+      ],
+      "allocated_bytes": 927936512
+    },
+    "confirmed_incomplete_overlay_duplicate": {
+      "paths": [
+        "data/local/reviews/how2sign-training-32-2026-11-20-incomplete-overlays"
+      ],
+      "allocated_bytes": 52883456,
+      "already_included_in": "legacy_archive_first"
+    }
+  },
+  "duplicate_evidence": {
+    "review_zip_comparisons": [
+      {
+        "zip": "data/local/reviews/asl-adapter-pilot-2026-11-19-review.zip",
+        "matched_entries": 30,
+        "missing_entries": [],
+        "different_entries": []
+      },
+      {
+        "zip": "data/local/reviews/how2sign-training-32-2026-11-20-review.zip",
+        "matched_entries": 102,
+        "missing_entries": [],
+        "different_entries": []
+      }
+    ],
+    "incomplete_overlay_comparison": {
+      "matched": 43,
+      "missing": 0,
+      "different": 0,
+      "old_files": 43
+    }
+  },
+  "static_analysis": {
+    "active_module_roots": [
+      "neosignis.api",
+      "neosignis.worker",
+      "neosignis.experiment"
+    ],
+    "active_module_closure": [
+      "neosignis.api",
+      "neosignis.auth",
+      "neosignis.contracts",
+      "neosignis.experiment",
+      "neosignis.http_common",
+      "neosignis.providers",
+      "neosignis.training.activity",
+      "neosignis.training.popsign_model",
+      "neosignis.worker"
+    ],
+    "python_modules": [
+      {
+        "module": "neosignis",
+        "path": "src/neosignis/__init__.py",
+        "lines": 1,
+        "active_default_import_closure": false,
+        "internal_imports": [],
+        "definitions": [],
+        "test_or_script_import_refs": [
+          "tests/test_contracts.py",
+          "tests/test_concurrency.py",
+          "tests/test_auth.py",
+          "tests/test_experiment.py",
+          "tests/test_services.py",
+          "tests/test_training_pose.py",
+          "tests/test_popsign_model.py",
+          "tests/test_local_demo.py",
+          "tests/test_training_alignment.py",
+          "tests/test_training_loader.py",
+          "tests/test_capture_archive.py",
+          "tests/test_training_adapter.py",
+          "tests/test_training_preparation.py",
+          "tests/test_training_runtime.py",
+          "tests/test_training_evaluation.py",
+          "scripts/smoke_local.py",
+          "scripts/export_openapi.py",
+          "scripts/run_interpreter.py",
+          "scripts/run_local_demo.py",
+          "scripts/data/run_asl_baseline.py",
+          "scripts/data/evaluate_asl_adapter.py",
+          "scripts/data/validate_capture.py",
+          "scripts/data/check_pose_parity.py",
+          "scripts/data/prepare_training_pilot.py",
+          "scripts/data/freeze_evaluation_set.py",
+          "scripts/data/train_popsign_pilot.py",
+          "scripts/data/inspect_source_archive.py",
+          "scripts/data/train_asl_adapter.py",
+          "scripts/data/prepare_alignment_review.py",
+          "scripts/data/check_prepared_training.py",
+          "scripts/data/check_training_loader.py",
+          "scripts/data/download_popsign_subset.py",
+          "scripts/data/prepare_validation_pilot.py",
+          "scripts/data/probe_how2sign.py",
+          "scripts/data/check_mac_training.py"
+        ]
+      },
+      {
+        "module": "neosignis.api",
+        "path": "src/neosignis/api.py",
+        "lines": 110,
+        "active_default_import_closure": true,
+        "internal_imports": [
+          "neosignis.auth",
+          "neosignis.contracts",
+          "neosignis.http_common"
+        ],
+        "definitions": [
+          {
+            "name": "NoRedirect",
+            "line": 19,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "WorkerTransport",
+            "line": 24,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "create_app",
+            "line": 48,
+            "kind": "FunctionDef"
+          }
+        ],
+        "test_or_script_import_refs": [
+          "tests/test_services.py",
+          "scripts/export_openapi.py"
+        ]
+      },
+      {
+        "module": "neosignis.auth",
+        "path": "src/neosignis/auth.py",
+        "lines": 82,
+        "active_default_import_closure": true,
+        "internal_imports": [],
+        "definitions": [
+          {
+            "name": "Settings",
+            "line": 18,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "Authenticator",
+            "line": 51,
+            "kind": "ClassDef"
+          }
+        ],
+        "test_or_script_import_refs": [
+          "tests/test_auth.py",
+          "tests/test_services.py"
+        ]
+      },
+      {
+        "module": "neosignis.contracts",
+        "path": "src/neosignis/contracts.py",
+        "lines": 139,
+        "active_default_import_closure": true,
+        "internal_imports": [],
+        "definitions": [
+          {
+            "name": "StrictModel",
+            "line": 9,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "Language",
+            "line": 13,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "Point",
+            "line": 18,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "Frame",
+            "line": 26,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "RecognizeRequest",
+            "line": 40,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "RecognizeResult",
+            "line": 56,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "RenderRequest",
+            "line": 76,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "RenderResult",
+            "line": 88,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "Capability",
+            "line": 107,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "Capabilities",
+            "line": 122,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "ErrorBody",
+            "line": 133,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "ErrorResponse",
+            "line": 138,
+            "kind": "ClassDef"
+          }
+        ],
+        "test_or_script_import_refs": [
+          "tests/test_contracts.py",
+          "tests/test_services.py"
+        ]
+      },
+      {
+        "module": "neosignis.experiment",
+        "path": "src/neosignis/experiment.py",
+        "lines": 165,
+        "active_default_import_closure": true,
+        "internal_imports": [
+          "neosignis.training.popsign_model"
+        ],
+        "definitions": [
+          {
+            "name": "Segment",
+            "line": 18,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "ExperimentResult",
+            "line": 30,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "create_app",
+            "line": 50,
+            "kind": "FunctionDef"
+          }
+        ],
+        "test_or_script_import_refs": [
+          "tests/test_experiment.py",
+          "scripts/run_interpreter.py"
+        ]
+      },
+      {
+        "module": "neosignis.http_common",
+        "path": "src/neosignis/http_common.py",
+        "lines": 59,
+        "active_default_import_closure": true,
+        "internal_imports": [
+          "neosignis.contracts"
+        ],
+        "definitions": [
+          {
+            "name": "error",
+            "line": 15,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "BodyLimitMiddleware",
+            "line": 19,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "configure",
+            "line": 53,
+            "kind": "FunctionDef"
+          }
+        ],
+        "test_or_script_import_refs": []
+      },
+      {
+        "module": "neosignis.providers",
+        "path": "src/neosignis/providers.py",
+        "lines": 43,
+        "active_default_import_closure": true,
+        "internal_imports": [
+          "neosignis.contracts"
+        ],
+        "definitions": [
+          {
+            "name": "EngineUnavailable",
+            "line": 9,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "EngineProvider",
+            "line": 13,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "UnavailableProvider",
+            "line": 21,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "load_provider",
+            "line": 32,
+            "kind": "FunctionDef"
+          }
+        ],
+        "test_or_script_import_refs": []
+      },
+      {
+        "module": "neosignis.training",
+        "path": "src/neosignis/training/__init__.py",
+        "lines": 1,
+        "active_default_import_closure": false,
+        "internal_imports": [],
+        "definitions": [],
+        "test_or_script_import_refs": [
+          "tests/test_experiment.py",
+          "tests/test_training_pose.py",
+          "tests/test_popsign_model.py",
+          "tests/test_training_alignment.py",
+          "tests/test_training_loader.py",
+          "tests/test_training_adapter.py",
+          "tests/test_training_preparation.py",
+          "tests/test_training_runtime.py",
+          "tests/test_training_evaluation.py",
+          "scripts/data/run_asl_baseline.py",
+          "scripts/data/evaluate_asl_adapter.py",
+          "scripts/data/check_pose_parity.py",
+          "scripts/data/prepare_training_pilot.py",
+          "scripts/data/freeze_evaluation_set.py",
+          "scripts/data/train_popsign_pilot.py",
+          "scripts/data/train_asl_adapter.py",
+          "scripts/data/prepare_alignment_review.py",
+          "scripts/data/check_prepared_training.py",
+          "scripts/data/check_training_loader.py",
+          "scripts/data/prepare_validation_pilot.py"
+        ]
+      },
+      {
+        "module": "neosignis.training.activity",
+        "path": "src/neosignis/training/activity.py",
+        "lines": 60,
+        "active_default_import_closure": true,
+        "internal_imports": [],
+        "definitions": [
+          {
+            "name": "activity",
+            "line": 12,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "apply_output_policy",
+            "line": 50,
+            "kind": "FunctionDef"
+          }
+        ],
+        "test_or_script_import_refs": [
+          "tests/test_experiment.py"
+        ]
+      },
+      {
+        "module": "neosignis.training.adapter",
+        "path": "src/neosignis/training/adapter.py",
+        "lines": 146,
+        "active_default_import_closure": false,
+        "internal_imports": [
+          "neosignis.training.how2sign",
+          "neosignis.training.unisign_runtime"
+        ],
+        "definitions": [
+          {
+            "name": "build_adapter",
+            "line": 6,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "freeze_base",
+            "line": 26,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "select_training",
+            "line": 33,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "encode_source",
+            "line": 56,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "prepare_labels",
+            "line": 66,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "decoder_loss",
+            "line": 73,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "fit_step",
+            "line": 79,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "evaluate_loss",
+            "line": 98,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "generate_text",
+            "line": 114,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "load_trained_adapter",
+            "line": 125,
+            "kind": "FunctionDef"
+          }
+        ],
+        "test_or_script_import_refs": [
+          "tests/test_training_adapter.py",
+          "scripts/data/evaluate_asl_adapter.py",
+          "scripts/data/train_asl_adapter.py"
+        ]
+      },
+      {
+        "module": "neosignis.training.alignment",
+        "path": "src/neosignis/training/alignment.py",
+        "lines": 157,
+        "active_default_import_closure": false,
+        "internal_imports": [],
+        "definitions": [
+          {
+            "name": "inspect_video",
+            "line": 13,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "compare_poses",
+            "line": 50,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "draw_pose",
+            "line": 66,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "make_review_video",
+            "line": 88,
+            "kind": "FunctionDef"
+          }
+        ],
+        "test_or_script_import_refs": [
+          "tests/test_training_alignment.py",
+          "scripts/data/freeze_evaluation_set.py",
+          "scripts/data/prepare_alignment_review.py"
+        ]
+      },
+      {
+        "module": "neosignis.training.browser_backend",
+        "path": "src/neosignis/training/browser_backend.py",
+        "lines": 86,
+        "active_default_import_closure": false,
+        "internal_imports": [
+          "neosignis.training.activity",
+          "neosignis.training.pose",
+          "neosignis.training.unisign_runtime",
+          "neosignis.training.utterances"
+        ],
+        "definitions": [
+          {
+            "name": "extract_video",
+            "line": 15,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "BrowserBackend",
+            "line": 55,
+            "kind": "ClassDef"
+          }
+        ],
+        "test_or_script_import_refs": [
+          "tests/test_experiment.py"
+        ]
+      },
+      {
+        "module": "neosignis.training.checkpoint",
+        "path": "src/neosignis/training/checkpoint.py",
+        "lines": 47,
+        "active_default_import_closure": false,
+        "internal_imports": [],
+        "definitions": [
+          {
+            "name": "load_tensor_checkpoint",
+            "line": 8,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "restore_model",
+            "line": 40,
+            "kind": "FunctionDef"
+          }
+        ],
+        "test_or_script_import_refs": [
+          "tests/test_training_pose.py"
+        ]
+      },
+      {
+        "module": "neosignis.training.evaluation",
+        "path": "src/neosignis/training/evaluation.py",
+        "lines": 220,
+        "active_default_import_closure": false,
+        "internal_imports": [],
+        "definitions": [
+          {
+            "name": "file_sha256",
+            "line": 14,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "text_sha256",
+            "line": 22,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "read_json",
+            "line": 26,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "safe_file",
+            "line": 33,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "identities",
+            "line": 44,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "protection_index",
+            "line": 58,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "overlap_reasons",
+            "line": 67,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "ordered_candidates",
+            "line": 77,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "candidate_rejection",
+            "line": 107,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "guard_records",
+            "line": 121,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "validate_lock",
+            "line": 126,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "assert_fitting_excludes_evaluation",
+            "line": 147,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "verify_snapshot",
+            "line": 161,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "EvaluationVideo",
+            "line": 184,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "FrozenEvaluationSet",
+            "line": 203,
+            "kind": "ClassDef"
+          }
+        ],
+        "test_or_script_import_refs": [
+          "tests/test_training_evaluation.py",
+          "scripts/data/freeze_evaluation_set.py",
+          "scripts/data/train_asl_adapter.py"
+        ]
+      },
+      {
+        "module": "neosignis.training.how2sign",
+        "path": "src/neosignis/training/how2sign.py",
+        "lines": 183,
+        "active_default_import_closure": false,
+        "internal_imports": [
+          "neosignis.training.utterances"
+        ],
+        "definitions": [
+          {
+            "name": "sha256_file",
+            "line": 21,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "Clip",
+            "line": 30,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "How2SignArchive",
+            "line": 40,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "FeatureDataset",
+            "line": 172,
+            "kind": "ClassDef"
+          }
+        ],
+        "test_or_script_import_refs": [
+          "tests/test_training_loader.py",
+          "scripts/data/run_asl_baseline.py",
+          "scripts/data/evaluate_asl_adapter.py",
+          "scripts/data/prepare_training_pilot.py",
+          "scripts/data/freeze_evaluation_set.py",
+          "scripts/data/train_asl_adapter.py",
+          "scripts/data/prepare_alignment_review.py",
+          "scripts/data/check_training_loader.py",
+          "scripts/data/prepare_validation_pilot.py"
+        ]
+      },
+      {
+        "module": "neosignis.training.popsign_model",
+        "path": "src/neosignis/training/popsign_model.py",
+        "lines": 190,
+        "active_default_import_closure": true,
+        "internal_imports": [
+          "neosignis.training.activity"
+        ],
+        "definitions": [
+          {
+            "name": "sha256",
+            "line": 21,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "decode_rgb",
+            "line": 25,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "tensorize",
+            "line": 66,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "make_model",
+            "line": 75,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "checked_records",
+            "line": 99,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "load_checkpoint",
+            "line": 126,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "PopSignBackend",
+            "line": 141,
+            "kind": "ClassDef"
+          }
+        ],
+        "test_or_script_import_refs": [
+          "tests/test_popsign_model.py",
+          "scripts/data/train_popsign_pilot.py"
+        ]
+      },
+      {
+        "module": "neosignis.training.pose",
+        "path": "src/neosignis/training/pose.py",
+        "lines": 163,
+        "active_default_import_closure": false,
+        "internal_imports": [
+          "neosignis.training.utterances"
+        ],
+        "definitions": [
+          {
+            "name": "load_local_pose_extractor",
+            "line": 22,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "DetectedSignerPredictor",
+            "line": 39,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "WholeBodyFrameExtractor",
+            "line": 53,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "unisign_parts",
+            "line": 86,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "unisign_collate",
+            "line": 127,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "torch_unisign_collate",
+            "line": 159,
+            "kind": "FunctionDef"
+          }
+        ],
+        "test_or_script_import_refs": [
+          "tests/test_training_pose.py",
+          "tests/test_training_preparation.py",
+          "scripts/data/run_asl_baseline.py",
+          "scripts/data/evaluate_asl_adapter.py",
+          "scripts/data/check_pose_parity.py",
+          "scripts/data/prepare_training_pilot.py",
+          "scripts/data/train_asl_adapter.py",
+          "scripts/data/prepare_alignment_review.py",
+          "scripts/data/check_prepared_training.py",
+          "scripts/data/prepare_validation_pilot.py"
+        ]
+      },
+      {
+        "module": "neosignis.training.prepared",
+        "path": "src/neosignis/training/prepared.py",
+        "lines": 228,
+        "active_default_import_closure": false,
+        "internal_imports": [
+          "neosignis.training.how2sign",
+          "neosignis.training.pose",
+          "neosignis.training.utterances"
+        ],
+        "definitions": [
+          {
+            "name": "_DataUnpickler",
+            "line": 20,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "source_group",
+            "line": 43,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "load_publisher_labels",
+            "line": 50,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "select_pilot",
+            "line": 69,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "IndexedPoseUtterance",
+            "line": 106,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "convert_publisher_pose",
+            "line": 133,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "save_numeric",
+            "line": 159,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "PreparedPoseDataset",
+            "line": 174,
+            "kind": "ClassDef"
+          }
+        ],
+        "test_or_script_import_refs": [
+          "tests/test_training_alignment.py",
+          "tests/test_training_preparation.py",
+          "scripts/data/evaluate_asl_adapter.py",
+          "scripts/data/prepare_training_pilot.py",
+          "scripts/data/freeze_evaluation_set.py",
+          "scripts/data/train_asl_adapter.py",
+          "scripts/data/prepare_alignment_review.py",
+          "scripts/data/check_prepared_training.py",
+          "scripts/data/prepare_validation_pilot.py"
+        ]
+      },
+      {
+        "module": "neosignis.training.remote_zip",
+        "path": "src/neosignis/training/remote_zip.py",
+        "lines": 92,
+        "active_default_import_closure": false,
+        "internal_imports": [],
+        "definitions": [
+          {
+            "name": "MultipartRangeReader",
+            "line": 12,
+            "kind": "ClassDef"
+          }
+        ],
+        "test_or_script_import_refs": [
+          "tests/test_training_preparation.py",
+          "scripts/data/prepare_training_pilot.py",
+          "scripts/data/prepare_alignment_review.py"
+        ]
+      },
+      {
+        "module": "neosignis.training.unisign_runtime",
+        "path": "src/neosignis/training/unisign_runtime.py",
+        "lines": 130,
+        "active_default_import_closure": false,
+        "internal_imports": [
+          "neosignis.training.checkpoint"
+        ],
+        "definitions": [
+          {
+            "name": "verified_bundle",
+            "line": 21,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "load_unisign",
+            "line": 40,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "pose_embeddings",
+            "line": 93,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "translate",
+            "line": 115,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "translation_loss",
+            "line": 123,
+            "kind": "FunctionDef"
+          }
+        ],
+        "test_or_script_import_refs": [
+          "tests/test_training_runtime.py",
+          "scripts/data/run_asl_baseline.py",
+          "scripts/data/evaluate_asl_adapter.py",
+          "scripts/data/train_asl_adapter.py",
+          "scripts/data/check_prepared_training.py"
+        ]
+      },
+      {
+        "module": "neosignis.training.utterances",
+        "path": "src/neosignis/training/utterances.py",
+        "lines": 145,
+        "active_default_import_closure": false,
+        "internal_imports": [],
+        "definitions": [
+          {
+            "name": "Utterance",
+            "line": 9,
+            "kind": "ClassDef"
+          },
+          {
+            "name": "collate_utterances",
+            "line": 38,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "torch_collate_utterances",
+            "line": 94,
+            "kind": "FunctionDef"
+          },
+          {
+            "name": "LengthBucketSampler",
+            "line": 102,
+            "kind": "ClassDef"
+          }
+        ],
+        "test_or_script_import_refs": [
+          "tests/test_training_pose.py",
+          "tests/test_training_loader.py",
+          "tests/test_training_preparation.py",
+          "scripts/data/check_pose_parity.py"
+        ]
+      },
+      {
+        "module": "neosignis.worker",
+        "path": "src/neosignis/worker.py",
+        "lines": 88,
+        "active_default_import_closure": true,
+        "internal_imports": [
+          "neosignis.contracts",
+          "neosignis.http_common",
+          "neosignis.providers"
+        ],
+        "definitions": [
+          {
+            "name": "create_app",
+            "line": 15,
+            "kind": "FunctionDef"
+          }
+        ],
+        "test_or_script_import_refs": [
+          "tests/test_concurrency.py",
+          "tests/test_services.py"
+        ]
+      }
+    ],
+    "frontend_files": [
+      {
+        "path": "apps/workbench/src/App.tsx",
+        "imports": [
+          "apps/workbench/src/ContributorStudio.tsx",
+          "apps/workbench/src/Interpreter.tsx",
+          "apps/workbench/src/Theme.tsx"
+        ],
+        "lines": 20,
+        "reachable_from_main": true
+      },
+      {
+        "path": "apps/workbench/src/BrandMark.tsx",
+        "imports": [],
+        "lines": 5,
+        "reachable_from_main": true
+      },
+      {
+        "path": "apps/workbench/src/ContributorStudio.tsx",
+        "imports": [
+          "apps/workbench/src/domain.ts",
+          "apps/workbench/src/engine.ts",
+          "apps/workbench/src/export-session.ts",
+          "apps/workbench/src/recorder.ts",
+          "apps/workbench/src/BrandMark.tsx",
+          "apps/workbench/src/Theme.tsx"
+        ],
+        "lines": 292,
+        "reachable_from_main": true
+      },
+      {
+        "path": "apps/workbench/src/Interpreter.tsx",
+        "imports": [
+          "apps/workbench/src/ContributorStudio.tsx",
+          "apps/workbench/src/domain.ts",
+          "apps/workbench/src/recorder.ts",
+          "apps/workbench/src/interpreter-client.ts",
+          "apps/workbench/src/BrandMark.tsx",
+          "apps/workbench/src/Theme.tsx"
+        ],
+        "lines": 137,
+        "reachable_from_main": true
+      },
+      {
+        "path": "apps/workbench/src/Theme.tsx",
+        "imports": [],
+        "lines": 53,
+        "reachable_from_main": true
+      },
+      {
+        "path": "apps/workbench/src/domain.ts",
+        "imports": [],
+        "lines": 105,
+        "reachable_from_main": true
+      },
+      {
+        "path": "apps/workbench/src/engine.ts",
+        "imports": [],
+        "lines": 39,
+        "reachable_from_main": true
+      },
+      {
+        "path": "apps/workbench/src/export-session.ts",
+        "imports": [
+          "apps/workbench/src/domain.ts"
+        ],
+        "lines": 27,
+        "reachable_from_main": true
+      },
+      {
+        "path": "apps/workbench/src/interpreter-client.ts",
+        "imports": [],
+        "lines": 35,
+        "reachable_from_main": true
+      },
+      {
+        "path": "apps/workbench/src/main.tsx",
+        "imports": [
+          "apps/workbench/src/App.tsx",
+          "apps/workbench/src/styles.css",
+          "apps/workbench/src/Theme.tsx"
+        ],
+        "lines": 11,
+        "reachable_from_main": true
+      },
+      {
+        "path": "apps/workbench/src/recorder.ts",
+        "imports": [
+          "apps/workbench/src/domain.ts"
+        ],
+        "lines": 95,
+        "reachable_from_main": true
+      }
+    ],
+    "css_class_candidates_without_ui_token": [
+      {
+        "class": "record-hint",
+        "occurrences": 1
+      }
+    ],
+    "css_lines": 312,
+    "root_archive": {
+      "files": 69,
+      "matching_current_files": 53,
+      "different_current_files": 16,
+      "unmatched_entries": [],
+      "differing_examples": [
+        "Neosignis/.github/workflows/ci.yml",
+        "Neosignis/.gitignore",
+        "Neosignis/README.md",
+        "Neosignis/apps/workbench/README.md",
+        "Neosignis/docs/architecture.md",
+        "Neosignis/docs/decisions.md",
+        "Neosignis/docs/delivery-plan.md",
+        "Neosignis/docs/engine.md",
+        "Neosignis/docs/model-options.md",
+        "Neosignis/docs/requirements.md",
+        "Neosignis/docs/status.md",
+        "Neosignis/docs/validation.md"
+      ]
+    }
+  },
+  "initial_project_files": [
+    {
+      "path": ".dockerignore",
+      "bytes": 102,
+      "sha256": "ec2ede6386041b641ff2321dcda1b707afdad564e6f10370db83982797c92fde"
+    },
+    {
+      "path": ".env.example",
+      "bytes": 250,
+      "sha256": "7fe08d28d1cf6e63c9b522784960b38d5915ecd6ec32e2094a1931b9bfcfb7c9"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/work-package.md",
+      "bytes": 758,
+      "sha256": "6049fad7fe86a031238a825f0f819dc5282bb93562aec0b4813268c3916e7483"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 4574,
+      "sha256": "f0e2850e6f8858a4428f99bf741a9d6c2cc1f9467cd12a7c8501bb9335fab87b"
+    },
+    {
+      "path": ".github/workflows/publish-image.yml",
+      "bytes": 1550,
+      "sha256": "d61afab9ca0138c56fe796872b71082e615ef532ca6c00538cfa12f69d580a33"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 443,
+      "sha256": "7bcae7929e4328872c94f6280987dc78f3024627c507c4e4837335179bed8dbc"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 1211,
+      "sha256": "12db5306c0c005303d3a38b479a7fcd98ef3d342c5876d5bf6ebae8fa12b22bc"
+    },
+    {
+      "path": "Dockerfile",
+      "bytes": 372,
+      "sha256": "5433d88577ba48a92fe605b7aca0b0a1584cdc664ffeb9a0dc46b1e5ce12f813"
+    },
+    {
+      "path": "Neosignis-architecture-foundation.zip",
+      "bytes": 92161,
+      "sha256": "79d2af6ef3dddbc722155bc7d13784755dcc87581b8ca1a8c7f6f5cad769e111"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8220,
+      "sha256": "187e2180b0ec0701ff7c0b5fd6e13d72b00370977595217a147752b35494da03"
+    },
+    {
+      "path": "apps/workbench/README.md",
+      "bytes": 2845,
+      "sha256": "f1d38b94925d09891c43c72f435ea00a9631fb100072a46b385e497854ef1539"
+    },
+    {
+      "path": "apps/workbench/e2e/appearance.spec.ts",
+      "bytes": 4730,
+      "sha256": "cbd8320950acd756a6dcf784bbe8827e5b6c1a5a514b0b1934c8b7ac7ad49973"
+    },
+    {
+      "path": "apps/workbench/e2e/interpreter.spec.ts",
+      "bytes": 5068,
+      "sha256": "6ef8230cc6c374803f82bd6599f0def37ab04d596e12a0902158e4f974db0ed6"
+    },
+    {
+      "path": "apps/workbench/e2e/workbench.spec.ts",
+      "bytes": 7917,
+      "sha256": "8b9a12f1973576cca0dcf5a3097e17bd1369bdbad2b18f9369d35b7a10142f05"
+    },
+    {
+      "path": "apps/workbench/index.html",
+      "bytes": 460,
+      "sha256": "d1a5288573b486c39a306e210613c3d92508c923479ab4e104dfa83666987f32"
+    },
+    {
+      "path": "apps/workbench/package-lock.json",
+      "bytes": 72648,
+      "sha256": "3504569e532d299ca52b7ed6ce11289e4ed3a3c553ab92bed759cac3e3976649"
+    },
+    {
+      "path": "apps/workbench/package.json",
+      "bytes": 808,
+      "sha256": "457c6ad7ad91d137c978521fe82226b03e76f2fe7a424564170ea8b1ad0e94a7"
+    },
+    {
+      "path": "apps/workbench/playwright.config.ts",
+      "bytes": 898,
+      "sha256": "c62c8ac5e03e44bde6b9324012bcd836ec1751447d21723096dc71684992e676"
+    },
+    {
+      "path": "apps/workbench/src/App.test.tsx",
+      "bytes": 3845,
+      "sha256": "f70a5151b638af936032a7b65d377fef458f3f45af0fe80a093558517241e757"
+    },
+    {
+      "path": "apps/workbench/src/App.tsx",
+      "bytes": 1287,
+      "sha256": "0f5f78052b53ade7929046428a52fec65f47684f3f3f464e709634829064bcdb"
+    },
+    {
+      "path": "apps/workbench/src/BrandMark.tsx",
+      "bytes": 299,
+      "sha256": "576da10c9a14fb29ac7c5ac406ebd7535c71829058a260c28cec45afc86f175e"
+    },
+    {
+      "path": "apps/workbench/src/ContributorStudio.tsx",
+      "bytes": 23663,
+      "sha256": "32a84b197a199f05ca3101023c89535368f9f4497726b1c9b54c5215fb9dbdeb"
+    },
+    {
+      "path": "apps/workbench/src/Interpreter.test.tsx",
+      "bytes": 6796,
+      "sha256": "b977b3d4a252953096cf369ecdbbedfa40738fe7e3da963ee7d0cb201921d1f7"
+    },
+    {
+      "path": "apps/workbench/src/Interpreter.tsx",
+      "bytes": 14584,
+      "sha256": "1456692cc64f8cf7561f31e2016689618910c8bda54cc80184e584aa6c1ee1e0"
+    },
+    {
+      "path": "apps/workbench/src/Theme.test.tsx",
+      "bytes": 3504,
+      "sha256": "f5696260aa630b804fbbf3c700f486b0179f62c36355c7421f6c9eb109252005"
+    },
+    {
+      "path": "apps/workbench/src/Theme.tsx",
+      "bytes": 2754,
+      "sha256": "2112ba706fdfab31f21d53db2e2ecda68911ed641b5f0f692fc0753d4d315a19"
+    },
+    {
+      "path": "apps/workbench/src/domain.test.ts",
+      "bytes": 2173,
+      "sha256": "34d7f90889f82378b065809132d7179168e061eaeee05cf8c34f96d4b22cd039"
+    },
+    {
+      "path": "apps/workbench/src/domain.ts",
+      "bytes": 4164,
+      "sha256": "418f6859f4a2bca35c650ea0ee924c7d38888a0a987d2af2aaed12698ebe535b"
+    },
+    {
+      "path": "apps/workbench/src/engine.test.ts",
+      "bytes": 1472,
+      "sha256": "89590aaec1b9c8dde4ed93533281bc0979ef5145042fee18accb486aa1af99c8"
+    },
+    {
+      "path": "apps/workbench/src/engine.ts",
+      "bytes": 1609,
+      "sha256": "14bb2fd6905698ddfc27b9e67e6b25433ab1dd0d33cf1c28802b467b7b2c93df"
+    },
+    {
+      "path": "apps/workbench/src/export-session.test.ts",
+      "bytes": 1313,
+      "sha256": "d90655048b909b5021426ce3995cecbe24dc8d55516dba80f84059ac1c168956"
+    },
+    {
+      "path": "apps/workbench/src/export-session.ts",
+      "bytes": 1286,
+      "sha256": "53df10712aa763b796c6f179aa8b6a26a62021529d5c4af81ba4b726a713195e"
+    },
+    {
+      "path": "apps/workbench/src/interpreter-client.test.ts",
+      "bytes": 2765,
+      "sha256": "7aaf2a10edf6eaa4aa3485737ea75b9741f8fd0087be50c7905e804be3a32660"
+    },
+    {
+      "path": "apps/workbench/src/interpreter-client.ts",
+      "bytes": 3113,
+      "sha256": "25fe8137ca8cdbf8b33e85753f5bba4916e6791715b5ccd0514f4282ee5de7fa"
+    },
+    {
+      "path": "apps/workbench/src/main.tsx",
+      "bytes": 311,
+      "sha256": "73691a624d587cb049dc0a8287a6702869940894fe119d958c455c74066eee81"
+    },
+    {
+      "path": "apps/workbench/src/recorder.test.ts",
+      "bytes": 2541,
+      "sha256": "5820ce0e36f056489301969f05026e8df71d4662189bf339d7234d196f814332"
+    },
+    {
+      "path": "apps/workbench/src/recorder.ts",
+      "bytes": 3676,
+      "sha256": "9661a17f66b2396793f21576799dc042a14f9ddaddb10c095ced43985f55e955"
+    },
+    {
+      "path": "apps/workbench/src/styles.css",
+      "bytes": 25950,
+      "sha256": "bd00e2d4019c6ae595af4df14c21851a45a3879e844393400a5229fe495714f5"
+    },
+    {
+      "path": "apps/workbench/src/test-setup.ts",
+      "bytes": 150,
+      "sha256": "268e7200d092daa3225eb06790ed72842e5d3234a53980c90ff463d7b81528d3"
+    },
+    {
+      "path": "apps/workbench/tsconfig.json",
+      "bytes": 468,
+      "sha256": "2a9c2e21e804b8a1b161b6959de4068f14e927fe11794b61d6a9ac8dcfbbcc19"
+    },
+    {
+      "path": "apps/workbench/vite.config.ts",
+      "bytes": 1609,
+      "sha256": "5a7dc6659653e69fea60c6cbae58237e55b86c31956b22a518402b43de0b1ed0"
+    },
+    {
+      "path": "compose.yaml",
+      "bytes": 1127,
+      "sha256": "69b0dee820fbf6ccd385d662c276a5dd70db98e27bfc730ab1b2265bcf0a1d19"
+    },
+    {
+      "path": "contracts/openapi.json",
+      "bytes": 22683,
+      "sha256": "18e7a05d2822b234f93aaa905bb94c1373d50f5aae80b6c97d88dff08dd03133"
+    },
+    {
+      "path": "contracts/streaming.md",
+      "bytes": 4765,
+      "sha256": "0804b9dcd8a5a27546c4fca9f6bcce28a1a2dc4bacf5f0419dd72a44d33f6d7d"
+    },
+    {
+      "path": "db/README.md",
+      "bytes": 2925,
+      "sha256": "8bc5c268c096d9e23e407bc5721a37dbdb6ce7ceb6144742add388021f0f2239"
+    },
+    {
+      "path": "db/migrations/001_foundation.sql",
+      "bytes": 8727,
+      "sha256": "710f9453ec201cb3ab7086dbf32eb06d98119a4f4146893465558e047b52ec20"
+    },
+    {
+      "path": "docs/architecture.md",
+      "bytes": 14358,
+      "sha256": "807b61fd75d307216f4de29a1c1e0bbd30ac32e54d209a01bff96819edc8a65f"
+    },
+    {
+      "path": "docs/data/aws-collection-setup.md",
+      "bytes": 5713,
+      "sha256": "669d9d696f0b5124b6f46c80e1d064fbef56bc2ec892527c350cd4c8bfdf957e"
+    },
+    {
+      "path": "docs/data/browser-interpreter-smoke-2026-11-18.json",
+      "bytes": 967,
+      "sha256": "2df06dc2b792461681732fa07611154bbc2eed3710c9b36645b9029919757a6f"
+    },
+    {
+      "path": "docs/data/dataset-access-and-mvp-guide.md",
+      "bytes": 11840,
+      "sha256": "88b513b3662442c2eb467edafdd1adab428c4d95d1363d29195e761879189bc7"
+    },
+    {
+      "path": "docs/data/expanded-source-video-review-2026-11-20.json",
+      "bytes": 2516,
+      "sha256": "b68f0a7bb37e172a5496c4262e34f684fa5fcf170a316d3b526654045b31f84e"
+    },
+    {
+      "path": "docs/data/expanded-source-video-review.md",
+      "bytes": 3763,
+      "sha256": "39234e3cbb799d125fc89de70bad3995f1a62d18267718bfc7d2ed4fddba95b1"
+    },
+    {
+      "path": "docs/data/first-local-training.md",
+      "bytes": 4522,
+      "sha256": "b2f568e74b017f26cfdb21184db409b6e9caa9d7559779f12377b4ec7fe818d6"
+    },
+    {
+      "path": "docs/data/frozen-evaluation-2026-11-20.json",
+      "bytes": 3323,
+      "sha256": "d9abbbdeda10a18b7a9ae07e2eac158af5435e5ba8bb9b66d78485e63fae8255"
+    },
+    {
+      "path": "docs/data/how2sign-access-check-2026-11-18.json",
+      "bytes": 2208,
+      "sha256": "3eb9615b48e53bb56c584de2fd5b27a9d08e6b513d0c62ecd9c3691f9ba660dc"
+    },
+    {
+      "path": "docs/data/how2sign-acquisition-2026-11-18.json",
+      "bytes": 1345,
+      "sha256": "d2084d56cd693e1ec230122d226a073d66b3f9596e583336016a7c89f079ddbd"
+    },
+    {
+      "path": "docs/data/how2sign-decode-summary-2026-11-18.json",
+      "bytes": 1492,
+      "sha256": "66f1e84522ea039a960434a234a5b4e0629a2aea693a7a1ea2162fb9a84ae69d"
+    },
+    {
+      "path": "docs/data/how2sign-download-status.md",
+      "bytes": 4509,
+      "sha256": "1aea1c3601c65bc9604598f32bef355c057282f0b78f7d0ac4f2220353e2bf0d"
+    },
+    {
+      "path": "docs/data/local-baseline-results-2026-11-18.md",
+      "bytes": 3593,
+      "sha256": "d9ddb52d5cef4fa779cb246c79b4486f2aeb8c805d8e4ddb2af9ee8d5ffd413d"
+    },
+    {
+      "path": "docs/data/local-baseline-summary-2026-11-18.json",
+      "bytes": 488,
+      "sha256": "e338ab92e631903b1ae6b315c552012ff202088b71a87bcaf22c8e70c33b16a1"
+    },
+    {
+      "path": "docs/data/mac-compute-check-2026-11-18.json",
+      "bytes": 519,
+      "sha256": "790a32ec843a57337dffe14611c0862fb9f089ff4cbfb8768869e2344d33566a"
+    },
+    {
+      "path": "docs/data/ml-dependencies-and-setup.md",
+      "bytes": 4068,
+      "sha256": "11d3b637bb4824926477d04c93b593dc9f4d1fe134c4f2e0ae73a27551785032"
+    },
+    {
+      "path": "docs/data/ml-dependency-check-2026-11-18.json",
+      "bytes": 1071,
+      "sha256": "4d864abca08393d433f11e47d4b304e74997b299520e8746d8ea34bcb7a142ec"
+    },
+    {
+      "path": "docs/data/pilot-contributor-brief.md",
+      "bytes": 5405,
+      "sha256": "14fa9f1610f315b707f6f1728b6b0d9e5aeb0fbd5f50495d9bd6069479e95be9"
+    },
+    {
+      "path": "docs/data/pilot-execution-checklist.md",
+      "bytes": 6980,
+      "sha256": "9b7b089d61f90d4124373bdf94135d2e807143f9eaa4a68837b9c11aa0a06132"
+    },
+    {
+      "path": "docs/data/popsign-access-check-2026-11-17.json",
+      "bytes": 1170,
+      "sha256": "df0fd38704249f6432eef0a21e7ec866a9c79c8d1916fb48a004772d7d54376e"
+    },
+    {
+      "path": "docs/data/popsign-download-walkthrough.md",
+      "bytes": 5179,
+      "sha256": "d8dd5055b2d2d06abf3882549b4477843fc8025846bbc3d2e35c8686d82180d7"
+    },
+    {
+      "path": "docs/data/popsign-sample-acquisition-2026-11-18.json",
+      "bytes": 1255,
+      "sha256": "c930d13c5376feeaeb50a1e43c961e66e6bfcf32548cd040b921d198cdad42c3"
+    },
+    {
+      "path": "docs/data/popsign-training-subset-2026-11-21.json",
+      "bytes": 1739,
+      "sha256": "562d173615069f3e8f553776b66178ac62ff62ce729881f0c6b5979e3a41c501"
+    },
+    {
+      "path": "docs/data/pose-adapter-and-local-training.md",
+      "bytes": 4748,
+      "sha256": "5647ec040fe391da960f1eec0b976cb2e8caa524070b518c9071213a57d89867"
+    },
+    {
+      "path": "docs/data/pose-numerical-parity-2026-11-18.json",
+      "bytes": 262,
+      "sha256": "f2ef68d384e3ee68c73b820dac7c0b485debc0c1676d5610b09341a80bb692fa"
+    },
+    {
+      "path": "docs/data/preprocessing-readiness.md",
+      "bytes": 5249,
+      "sha256": "90b174de16f60e2279800069a559d8fe730b8b036a6eef921a40a261b18777e4"
+    },
+    {
+      "path": "docs/data/small-adapter-training-2026-11-18.json",
+      "bytes": 1973,
+      "sha256": "a626a13bea07d01b05f2b4e7c4994752de4cbaaa1c92f7a47dffe2ced112810b"
+    },
+    {
+      "path": "docs/data/source-video-review-2026-11-19.json",
+      "bytes": 1750,
+      "sha256": "f3cdf34696b34e93bf3c7e551b597cfa9f722bff17f23471d46e0ab9850588ac"
+    },
+    {
+      "path": "docs/data/source-video-review.md",
+      "bytes": 3877,
+      "sha256": "54bf6cc6dfa80a85998091e65ba399f0933f9734770f3472f1a4e72660e1791a"
+    },
+    {
+      "path": "docs/data/training-loader-check-2026-11-18.json",
+      "bytes": 1223,
+      "sha256": "ecbec30b592471977fbc52578a2470886beb908378ceeceb7473aaf25fdec53e"
+    },
+    {
+      "path": "docs/data/training-loader.md",
+      "bytes": 4556,
+      "sha256": "836b8996dd1f97ffe93995df30b1cf25fdd6b31752426b5f149335a3bf0a9354"
+    },
+    {
+      "path": "docs/data/training-preparation-2026-11-18.json",
+      "bytes": 1757,
+      "sha256": "c464afad9e1aaef6ae7a38f9d15dcedf4c3cf3755aa4cd43f1240e7782013278"
+    },
+    {
+      "path": "docs/data/training-preparation.md",
+      "bytes": 10697,
+      "sha256": "f003f9c21aa5d8b9ef355dabed8147dc32c2055ac5a987d8bd771ecdd1b165fa"
+    },
+    {
+      "path": "docs/data/unisign-checkpoint-check-2026-11-18.json",
+      "bytes": 203,
+      "sha256": "8d0e0e3ebb6b0f5e67f3fa5244e43780a3aada317cef56292a64c87750665ef3"
+    },
+    {
+      "path": "docs/data/unisign-model-load-2026-11-18.json",
+      "bytes": 241,
+      "sha256": "8b58203b2179b2cbafbb1b7909e10763cf59a37022a5f8caf2bba0d67b31027e"
+    },
+    {
+      "path": "docs/decisions.md",
+      "bytes": 2351,
+      "sha256": "1bcb71dc0b09fa903c8905114643b90cdec684e75a629c96e611380cfebcfadf"
+    },
+    {
+      "path": "docs/delivery-plan.md",
+      "bytes": 15144,
+      "sha256": "6c0cf7f98355b1376a38c306ed16a857bc8db8a5770610f39bf68d1d0cb2f7b3"
+    },
+    {
+      "path": "docs/engine.md",
+      "bytes": 8245,
+      "sha256": "bb3d489243dab7e1c402fe662f05daada6e5f8408adf5f530c6b29968d275412"
+    },
+    {
+      "path": "docs/infrastructure.md",
+      "bytes": 7515,
+      "sha256": "b3bd28cbde56379d3a62864600a9aa817a4f59c93e8ee7eabf4b4a584b4f82eb"
+    },
+    {
+      "path": "docs/interpreter-experiment.md",
+      "bytes": 5114,
+      "sha256": "17ae7dc7f6663c30c035dde1becdd364ba5cb86034a8f61bd68c0badd7a6d0d1"
+    },
+    {
+      "path": "docs/local-demo.md",
+      "bytes": 9241,
+      "sha256": "7811e2696c86bba8dc04571c0dd86932f11440b4a2c9adb2f4c9e59db194b10a"
+    },
+    {
+      "path": "docs/model-options.md",
+      "bytes": 4564,
+      "sha256": "89ea1483f2580eeb635580e390a496f57f69556411b9e14c68efa3ef53b7170b"
+    },
+    {
+      "path": "docs/mvp-acceptance.md",
+      "bytes": 7344,
+      "sha256": "832714376b185cc60c99380300e369ec6b8a23a569a943250335a8c8f82f0f05"
+    },
+    {
+      "path": "docs/neosignis-system-architecture-and-delivery-plan.md",
+      "bytes": 38113,
+      "sha256": "9f1003f31f1cdd0fadc0d4110024332cc1e26d906fdd5c085f1dc1a7badec961"
+    },
+    {
+      "path": "docs/operations.md",
+      "bytes": 4834,
+      "sha256": "b293a7e6992c270629f84d6f8c119fea4c105c27906c3b40eae47139bc67f117"
+    },
+    {
+      "path": "docs/recognition-model-decision.md",
+      "bytes": 4658,
+      "sha256": "d8336a6dafddcfcc6001b6c9ff3c19825a14c4962b58abac11389ad047294c6b"
+    },
+    {
+      "path": "docs/requirements.md",
+      "bytes": 6849,
+      "sha256": "dd8abd0f4aeb708f8affdec96d9657468ee6611b3ba08d7bd930c86cb51a3dac"
+    },
+    {
+      "path": "docs/research/2026-11-15-engine-and-data-plan.md",
+      "bytes": 27963,
+      "sha256": "66572689d9313c838e0100f843de359d3a73789af380d20e69d47fa6371fbc58"
+    },
+    {
+      "path": "docs/reviews/2026-11-16-architecture-plan-review.md",
+      "bytes": 15540,
+      "sha256": "5099da3629584943f941d6126f247c152f897f2d24eb9b1aad09d2e29affa158"
+    },
+    {
+      "path": "docs/reviews/2026-11-16-architecture-review-evidence.json",
+      "bytes": 2431,
+      "sha256": "e60eede6d9685464e6b09b24316cfe602d2a389573b027fefc24507500100986"
+    },
+    {
+      "path": "docs/security.md",
+      "bytes": 6708,
+      "sha256": "74227796d79fa4acdc515f42a760fdf615ba997659037d952e4c20065641ef99"
+    },
+    {
+      "path": "docs/status.md",
+      "bytes": 18826,
+      "sha256": "bcaf0144beff868b21b9855ba229ee73a22f106f8cf597a16f907e42a2ee4d22"
+    },
+    {
+      "path": "docs/validation.md",
+      "bytes": 23854,
+      "sha256": "f5a6b797e8a71eebef7a65d2c6e367f4a1816c7325de5e89e7aae93b31c3eff7"
+    },
+    {
+      "path": "infra/bootstrap/.terraform.lock.hcl",
+      "bytes": 1481,
+      "sha256": "c922a7a14b59bea88f387566b3e3632bd73cb1132b50e9dbbd8b556011e02054"
+    },
+    {
+      "path": "infra/bootstrap/main.tf",
+      "bytes": 1917,
+      "sha256": "73f8f4b243cadf31bbef322814c334531d4a9c3e2fd8f05f7a85019ddd28a3e0"
+    },
+    {
+      "path": "infra/bootstrap/terraform.tfvars.example",
+      "bytes": 96,
+      "sha256": "90403ce09efe02412becfb88987ffa0bb0e7d3590e3db314fa966d551c768a7d"
+    },
+    {
+      "path": "infra/environments/datasets/.terraform.lock.hcl",
+      "bytes": 1481,
+      "sha256": "c922a7a14b59bea88f387566b3e3632bd73cb1132b50e9dbbd8b556011e02054"
+    },
+    {
+      "path": "infra/environments/datasets/backend.hcl.example",
+      "bytes": 233,
+      "sha256": "137ed4970ba19e74b63cd961b419b5c7dc88ac4a426e65a08fd3c52ff811e388"
+    },
+    {
+      "path": "infra/environments/datasets/main.tf",
+      "bytes": 6419,
+      "sha256": "6f2ee11b7a0383789a9f90e408275b238a88e6944fb58c028f1116cb8b90745a"
+    },
+    {
+      "path": "infra/environments/datasets/outputs.tf",
+      "bytes": 391,
+      "sha256": "f2c9d0245c315e5ee0ba6fdf4c342eda27a306a4d53f0ec0b277c75aa13a81b6"
+    },
+    {
+      "path": "infra/environments/datasets/terraform.tfvars.example",
+      "bytes": 210,
+      "sha256": "15b0476f6a3f9d377cd531a9467b15b1d61ec008688fb1f54b4528c1be17b4e7"
+    },
+    {
+      "path": "infra/environments/datasets/tests/storage.tftest.hcl",
+      "bytes": 4782,
+      "sha256": "1b18c589eee06d7f8588ece0440b2aeb55d0ca28c023e8324a7a2192a530b6a8"
+    },
+    {
+      "path": "infra/environments/datasets/variables.tf",
+      "bytes": 1081,
+      "sha256": "542b384d4747ee2502047a45ae65e99b7f35a471b4dafdb10e1a4bdcc6fcfb4d"
+    },
+    {
+      "path": "infra/environments/datasets/versions.tf",
+      "bytes": 427,
+      "sha256": "9152031391b2f5287a8972e9c47c35f3f34af262190ab08e2ef4abf0abbeb9c0"
+    },
+    {
+      "path": "infra/environments/dev/.terraform.lock.hcl",
+      "bytes": 1481,
+      "sha256": "c922a7a14b59bea88f387566b3e3632bd73cb1132b50e9dbbd8b556011e02054"
+    },
+    {
+      "path": "infra/environments/dev/backend.hcl.example",
+      "bytes": 220,
+      "sha256": "92d75e0390ef4d70a9426505c7c72ad28a378db6224f0441f4452a74d00b1ac3"
+    },
+    {
+      "path": "infra/environments/dev/main.tf",
+      "bytes": 4026,
+      "sha256": "130c39c1d9076663f97abb502562d4f107ec2274ecd9412aa840803e2ae62517"
+    },
+    {
+      "path": "infra/environments/dev/outputs.tf",
+      "bytes": 653,
+      "sha256": "8d96c42d3991f794d3d79555ce33552b8a5d032cff204620a22516b564bec683"
+    },
+    {
+      "path": "infra/environments/dev/terraform.tfvars.example",
+      "bytes": 862,
+      "sha256": "610b8ee1b7df0e3ada2b7e69083e1a029ff1ac96eb0f6737515d74d243fd6598"
+    },
+    {
+      "path": "infra/environments/dev/tests/foundation.tftest.hcl",
+      "bytes": 3145,
+      "sha256": "a1f9228bdfcdc6050154cd2871b8eb74b4c70d2373a41a789f933a85eb448262"
+    },
+    {
+      "path": "infra/environments/dev/variables.tf",
+      "bytes": 2749,
+      "sha256": "ab1bf7ec246eb70cfa274d38acd1a35b296f7853b8958037ef5344956167a869"
+    },
+    {
+      "path": "infra/environments/dev/versions.tf",
+      "bytes": 425,
+      "sha256": "91092fd1973ddb3e3d97b60a96806485514542396ad959bc5caf6c1989fcf0d9"
+    },
+    {
+      "path": "infra/modules/api/main.tf",
+      "bytes": 4848,
+      "sha256": "61cb3762c06784202cbe5b100119bfe8b43ecc5a47360e944b89718561c53729"
+    },
+    {
+      "path": "infra/modules/database/main.tf",
+      "bytes": 1878,
+      "sha256": "cabf45794a08482dd87ac571ee987694a13e140f8bc2bc06725563adf310df1c"
+    },
+    {
+      "path": "infra/modules/gpu/main.tf",
+      "bytes": 7585,
+      "sha256": "ef0719dc8ffe230446e55e4bd8f54406ce938b086d0dc4630546fa9654b419af"
+    },
+    {
+      "path": "infra/modules/identity/main.tf",
+      "bytes": 2112,
+      "sha256": "96921c321531fcf84886393c3131a785a3a3bc07daffa6cb2ed2ca4005795be3"
+    },
+    {
+      "path": "infra/modules/network/main.tf",
+      "bytes": 4924,
+      "sha256": "9b252118f6f74eca2fae7dcb0f5b571ca75027c21adcac3b62e3fc6c1a16db52"
+    },
+    {
+      "path": "infra/modules/registry/main.tf",
+      "bytes": 546,
+      "sha256": "2a05f017cf4f5370dccbe75a47ff27e6269a4aaf1e90c35e9fd8f1b95a950960"
+    },
+    {
+      "path": "infra/modules/storage/main.tf",
+      "bytes": 2182,
+      "sha256": "4df055ddaf047dfbf88ed2bfc1b93b09a6c25a67c236e0c1354301b2f9a1a740"
+    },
+    {
+      "path": "infra/policies/github-publish-permissions.json.example",
+      "bytes": 521,
+      "sha256": "1d5a198d7847f4dbb290cc57f374b9450a9ee10f0e6ba293fed876d2d61207e1"
+    },
+    {
+      "path": "infra/policies/github-publish-trust.json.example",
+      "bytes": 434,
+      "sha256": "7a4c8984a99e85be059a6c28677e108851ee211d5571b728781e3d27a97a1f1f"
+    },
+    {
+      "path": "ml/data/everyday-meanings.draft.json",
+      "bytes": 3953,
+      "sha256": "b5fb0aa8fd49d811aa3aa0e1140f03587915a10d9574653dba7ac599c51c1ec3"
+    },
+    {
+      "path": "ml/data/source-register.json",
+      "bytes": 13056,
+      "sha256": "24fa3da4684681538569920c6c1c95fa6cb4cfa9de9ef5019507d1e62455f42f"
+    },
+    {
+      "path": "ml/evaluation/acceptance.example.json",
+      "bytes": 1399,
+      "sha256": "ac5da6271ecc4f348e3ac61aa5e2a13a624b473ec12af58cca4f9b693b4cd260"
+    },
+    {
+      "path": "ml/evaluation/how2sign-holdout-v1.lock.json",
+      "bytes": 4636,
+      "sha256": "25e492dcc48fb961f383ceabf0b60faafb3b03c5a0d9127ce71c7b255965158c"
+    },
+    {
+      "path": "ml/evaluation/how2sign-holdout-v1.policy.json",
+      "bytes": 1048,
+      "sha256": "3dd36bccc98aaf2983f15435e157cb52c9c95e5c5082014cf5383f305722a6d8"
+    },
+    {
+      "path": "ml/evaluation/weekly-demo-2026-11-23.remote-v2.results.example.json",
+      "bytes": 3128,
+      "sha256": "e311580a66838011fac46d232031a934ace9c9187a3900cc25d8a1bca82fe0aa"
+    },
+    {
+      "path": "ml/evaluation/weekly-demo-2026-11-23.remote-v2.scope.json",
+      "bytes": 20269,
+      "sha256": "88ce4d0dd804b1e299c7883187f7dbe17b21ba73fc89aeb5d2e2490cf0b2c9ce"
+    },
+    {
+      "path": "ml/evaluation/weekly-demo-2026-11-23.results.example.json",
+      "bytes": 3688,
+      "sha256": "fb4d05252fa1b3d829dfeafbfd49aee2a045373c7dc21127ac176d61d629be86"
+    },
+    {
+      "path": "ml/evaluation/weekly-demo-2026-11-23.scope.json",
+      "bytes": 11323,
+      "sha256": "22238869370842259f77b1a4cc9ce296593288ae85d44db343603c57637d5548"
+    },
+    {
+      "path": "ml/languages/asl.json",
+      "bytes": 242,
+      "sha256": "bc4dbc27e760c7369434b493278ca932a09939ae60d1bc9e8f883313a17cd799"
+    },
+    {
+      "path": "ml/languages/nsl.json",
+      "bytes": 259,
+      "sha256": "55dd0c1ecd2233a2b43ef76340df7b2eec2dbb1965281858dbe5cef1d4f4280e"
+    },
+    {
+      "path": "ml/model-manifest.schema.json",
+      "bytes": 1605,
+      "sha256": "2b57efbbe7b67707a14eb3cf7b157281804d9d9bc638acbe66849d5717eee469"
+    },
+    {
+      "path": "ml/popsign-recognition-selection.json",
+      "bytes": 2103,
+      "sha256": "891f8a82e165d74e27331fe1f8fdabbc64512442e7a0f631f39698ebc8a0ebdf"
+    },
+    {
+      "path": "ml/recognition-selection.json",
+      "bytes": 4515,
+      "sha256": "a2b903381230b752db21511878281eb2334547db115dcae263d7497449d0c3f1"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 414,
+      "sha256": "985567e8db39e57633608f38631b3be42c81c40776993a5fc3da4642c71a6aab"
+    },
+    {
+      "path": "requirements-data.txt",
+      "bytes": 103,
+      "sha256": "8a14aafd518ab3f4ba91b626d5bfee38b94cfa61b6daebf40587df98b824e162"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "bytes": 34,
+      "sha256": "934fbb549ab3209320a68f549631f92ffa7dcd1372d15620c148eb5f55bd7735"
+    },
+    {
+      "path": "requirements-interpreter.txt",
+      "bytes": 115,
+      "sha256": "18f145a4bfb820a36ae3a09506b093a81aaac4162f57aa4763adf0019e252dc5"
+    },
+    {
+      "path": "requirements-ml-macos.lock.txt",
+      "bytes": 757,
+      "sha256": "a2e06a8ebfbf893dc161c480aadad213de7ad56a67bef0a4c8063332acc9dcc0"
+    },
+    {
+      "path": "requirements-ml-macos.txt",
+      "bytes": 420,
+      "sha256": "38ef5a75dbeb9cc37bca36fcb7a62e18613f66631d239eb7da1b66cd2a4d84fe"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 72,
+      "sha256": "c2296cd2a172bef2fdf7d440189bdd1bb197b4cbe3e63a2b4dfb371645412539"
+    },
+    {
+      "path": "scripts/check_repository.py",
+      "bytes": 1423,
+      "sha256": "434be91c71dcdfa0a099b0c0c541814bba7a95260ec9bab1983abbed9b41c3d7"
+    },
+    {
+      "path": "scripts/data/check_mac_training.py",
+      "bytes": 2476,
+      "sha256": "2c8b7ec9132f17add4561a8cade9f7f4d783a1b153804c4c253f060bce4d05de"
+    },
+    {
+      "path": "scripts/data/check_pose_parity.py",
+      "bytes": 2882,
+      "sha256": "79ca8034c8f1689c95e119c773d0838e9f7a32fbd2a6e738fa2fbc6c365d8c45"
+    },
+    {
+      "path": "scripts/data/check_prepared_training.py",
+      "bytes": 5370,
+      "sha256": "2bb1e93dcdbca3f28d5a4e4027ab51fc2ad044d073bdc249d0d1ae32bebfe0a3"
+    },
+    {
+      "path": "scripts/data/check_training_loader.py",
+      "bytes": 2420,
+      "sha256": "78cecd567ea8b9a0e7f46b26bff82ec17b343f8c0ddba9201d64f5f4d3efcc97"
+    },
+    {
+      "path": "scripts/data/download_popsign_subset.py",
+      "bytes": 14287,
+      "sha256": "e66c858282a731702effa6df5440d26871c10cfef89d8a2acd0a5dac8ee51e8a"
+    },
+    {
+      "path": "scripts/data/download_pose_assets.py",
+      "bytes": 2499,
+      "sha256": "aff59cbdbfe2dcc74f6eb8db4801e9f4e4ed0da5a5fc77a2829be46deb15b771"
+    },
+    {
+      "path": "scripts/data/download_unisign_assets.py",
+      "bytes": 5405,
+      "sha256": "36a8bce19a8963d03b5eeab2606baddd177ffeddf51ea23c7adb4e2d58577a42"
+    },
+    {
+      "path": "scripts/data/evaluate_asl_adapter.py",
+      "bytes": 3195,
+      "sha256": "db4e758f39ce4eb7c948cac9300debe4138c452c0a79c9a1edbe1c83900ba904"
+    },
+    {
+      "path": "scripts/data/freeze_evaluation_set.py",
+      "bytes": 15815,
+      "sha256": "5c4596aecdc775a3f7b3b0fc449f39b4e24fa4ee341b4732e606c6f64afaf0ca"
+    },
+    {
+      "path": "scripts/data/inspect_source_archive.py",
+      "bytes": 9687,
+      "sha256": "33850514f6ffbe11aa7fbd76a6ba035eb94b7977d09fc4f63702e0c8fbe35c1e"
+    },
+    {
+      "path": "scripts/data/prepare_alignment_review.py",
+      "bytes": 21964,
+      "sha256": "c036603c31f5c9908ea8b06f28bf630e377c6e210d2cdb548e1e04b8549be494"
+    },
+    {
+      "path": "scripts/data/prepare_training_pilot.py",
+      "bytes": 11181,
+      "sha256": "b109479174c41a93c553336124cc03bc0a2ee50aca4ca749eeb5146f7d6356a3"
+    },
+    {
+      "path": "scripts/data/prepare_validation_pilot.py",
+      "bytes": 5424,
+      "sha256": "0244072008087b3b67b63b93d96464a41125084c43a0222cd14b9a47dd79e94c"
+    },
+    {
+      "path": "scripts/data/probe_how2sign.py",
+      "bytes": 9548,
+      "sha256": "680486f02db2bd3623fcf76407adde93bdb45fae5a7b5eda66a048fb90895caf"
+    },
+    {
+      "path": "scripts/data/run_asl_baseline.py",
+      "bytes": 4392,
+      "sha256": "d3edcc2e2b2bc493a731053e0bdbc86609048f45bc554f60ee5ffe63bcf22256"
+    },
+    {
+      "path": "scripts/data/train_asl_adapter.py",
+      "bytes": 10384,
+      "sha256": "b34a74c265468fbf499df3b69ff6f758f5a2c70311e9492a9846c51a6397da25"
+    },
+    {
+      "path": "scripts/data/train_popsign_pilot.py",
+      "bytes": 7586,
+      "sha256": "be1b22dbe283b1630d3994757041140cdabf650a5bcb5cb9b33ececc71e6cdbe"
+    },
+    {
+      "path": "scripts/data/validate_capture.py",
+      "bytes": 5139,
+      "sha256": "98cf2c751f335f4690012a97e5d36ad60beb81ebf75d5e67fcf7e2b14627b61a"
+    },
+    {
+      "path": "scripts/export_openapi.py",
+      "bytes": 552,
+      "sha256": "9db033287a5dde13fa0491f778ba4ca51d1f96fc7b23efc7aa903d2b71eedbdb"
+    },
+    {
+      "path": "scripts/run_interpreter.py",
+      "bytes": 1429,
+      "sha256": "4b36ab625a5fbc156b23fed54f3dc97d1b9a9f0744a5de62fc433253a46e62b7"
+    },
+    {
+      "path": "scripts/run_local_demo.py",
+      "bytes": 10153,
+      "sha256": "974204889abc2855ba3024c25c169ba421de332c2455742ceb7db2a12831d588"
+    },
+    {
+      "path": "scripts/setup_ml_macos.sh",
+      "bytes": 429,
+      "sha256": "74250488c7755bbcf033d12f7490d9700236f495f4b6c61df0daad48b50c72bb"
+    },
+    {
+      "path": "scripts/smoke_compose.py",
+      "bytes": 3438,
+      "sha256": "05fad8e496d0ffa311785799bddfbb6417273d22575df80815496d1d1fe61f20"
+    },
+    {
+      "path": "scripts/smoke_local.py",
+      "bytes": 3217,
+      "sha256": "dbfc1bccc4f623bdfd49596e39d5e4d90076eecb5c74376be4bdb060df067153"
+    },
+    {
+      "path": "src/neosignis/__init__.py",
+      "bytes": 74,
+      "sha256": "60d47b1d53abec464ac68c2e2dfe7d7acdc30cffa511c4cf95d6af0c617d26cf"
+    },
+    {
+      "path": "src/neosignis/api.py",
+      "bytes": 4947,
+      "sha256": "6379dd81c4900089e98f6ff50dcef3821baba6886acbcccd0ef149b1ed0a88f9"
+    },
+    {
+      "path": "src/neosignis/auth.py",
+      "bytes": 3617,
+      "sha256": "d80e581edbdbad19c8be5229c5b84a5efb89b74f08d5177b7ea2095dc13b4b47"
+    },
+    {
+      "path": "src/neosignis/contracts.py",
+      "bytes": 5300,
+      "sha256": "89fd153f0a8834a8c3f38068dd1689a3b3fb161e58f484aed4ebeb084080d63b"
+    },
+    {
+      "path": "src/neosignis/experiment.py",
+      "bytes": 7341,
+      "sha256": "8047c84f3ee9f5bb51cd0d16a0ec0e8bd665c8ee713bdd3c4d89619dd1a8a209"
+    },
+    {
+      "path": "src/neosignis/http_common.py",
+      "bytes": 2246,
+      "sha256": "8b78a8032d1611aea16518f39cfb2fa02716ac7fa528d4101acce7550cd43549"
+    },
+    {
+      "path": "src/neosignis/providers.py",
+      "bytes": 1721,
+      "sha256": "da1cb6dacf3d4e6894e3065819c98cc1ec3117c1a237d74476ec5d3b6f1680dd"
+    },
+    {
+      "path": "src/neosignis/training/__init__.py",
+      "bytes": 82,
+      "sha256": "a1f00d1248d72c2c91bf40780f057835ce7b4e1f4f747f0edcf18f13bd2cc30f"
+    },
+    {
+      "path": "src/neosignis/training/activity.py",
+      "bytes": 3443,
+      "sha256": "55d908da3a1443dfe8cfdc544cf99a3b7a0dab8c7977cd348da330c0ca38ee7c"
+    },
+    {
+      "path": "src/neosignis/training/adapter.py",
+      "bytes": 7150,
+      "sha256": "2018a55f15c9b31606a0ab407961d1cc3250ca31bed87a6403debfa115787bd4"
+    },
+    {
+      "path": "src/neosignis/training/alignment.py",
+      "bytes": 9732,
+      "sha256": "c17656fff1ca6ffb3e2d87a9dedb942a95e977a3a386522acb4c720b33549bef"
+    },
+    {
+      "path": "src/neosignis/training/browser_backend.py",
+      "bytes": 4117,
+      "sha256": "ffbb790bfeb1edb9c6e49473c5ee053880922b56bc12a8773d674f94900c43ee"
+    },
+    {
+      "path": "src/neosignis/training/checkpoint.py",
+      "bytes": 2378,
+      "sha256": "3dfaad29d1bcfcce73a07e1f74f849d408e510f4d8529690e5985c7bbffe4187"
+    },
+    {
+      "path": "src/neosignis/training/evaluation.py",
+      "bytes": 10892,
+      "sha256": "9f47ed87627f5b9602c8dd94d1ba2a706cea3651e4648067ef2b8a0799ef0ab4"
+    },
+    {
+      "path": "src/neosignis/training/how2sign.py",
+      "bytes": 9372,
+      "sha256": "d9325bca99c7001b36d4e2431ed5a12657a2d0b14d087b10a50db1e278183a1a"
+    },
+    {
+      "path": "src/neosignis/training/popsign_model.py",
+      "bytes": 8988,
+      "sha256": "34c6346f3396fc9fcf670983787be9c1f8e349a71baacfccdaea88fd0dea6bf4"
+    },
+    {
+      "path": "src/neosignis/training/pose.py",
+      "bytes": 7830,
+      "sha256": "9807728013a50e74bfd332d6d42a9f83483bfc375eacaaa2f92b21d89fc8654a"
+    },
+    {
+      "path": "src/neosignis/training/prepared.py",
+      "bytes": 11751,
+      "sha256": "9ba0e675139292e74803ca24c0a80c59e72813e37e1236542b0600531ab044b6"
+    },
+    {
+      "path": "src/neosignis/training/remote_zip.py",
+      "bytes": 4331,
+      "sha256": "7fd5792a80f6a64411a33df0d0fdaa91b9bdf5c0e241c3a98208363929038138"
+    },
+    {
+      "path": "src/neosignis/training/unisign_runtime.py",
+      "bytes": 6385,
+      "sha256": "a426e3a89a39dddac8f32074a94691c387da859466abcec8507b35ad5f0fe354"
+    },
+    {
+      "path": "src/neosignis/training/utterances.py",
+      "bytes": 7284,
+      "sha256": "f7377db29dc5babb18f258af65ea2bb300d64bb192163d36a1b78fd3654f65d4"
+    },
+    {
+      "path": "src/neosignis/worker.py",
+      "bytes": 4067,
+      "sha256": "1fa5899e5feb8cf31c07d79a00e0c13c26a5a4deb1bf204a02edb6f96b22f2e1"
+    },
+    {
+      "path": "tests/database_isolation.sql",
+      "bytes": 1365,
+      "sha256": "8a84998b793160ad49bff48f2137f5eff07de96eed0e2458f14070f8a9fc7a51"
+    },
+    {
+      "path": "tests/test_auth.py",
+      "bytes": 2513,
+      "sha256": "3d77a0eaf9d58007562805dade4fb20eb6eef32de2a4da1ac234a0b42d3fdbb9"
+    },
+    {
+      "path": "tests/test_capture_archive.py",
+      "bytes": 2911,
+      "sha256": "c1b5be39ad57fdc17c499422953026e68e2b405cae8fc298a6dfe8aecfc56cbb"
+    },
+    {
+      "path": "tests/test_concurrency.py",
+      "bytes": 1825,
+      "sha256": "0126fb04ea591101a72dad7c2ae7c4bf28bdc1a22b163a4818437c765e9573d1"
+    },
+    {
+      "path": "tests/test_contracts.py",
+      "bytes": 2553,
+      "sha256": "fce4f886ead6a940c46baee01786e8f928526fc57ba41194bb0e6252be333403"
+    },
+    {
+      "path": "tests/test_experiment.py",
+      "bytes": 8465,
+      "sha256": "afea139866d2a77b51044df34e15119ceaf31872977ac49d27a1759c4b5a5e00"
+    },
+    {
+      "path": "tests/test_local_demo.py",
+      "bytes": 6700,
+      "sha256": "90225c2b0873a761845e67def83bf0d00f91234cf6628389841c46cffa23f88f"
+    },
+    {
+      "path": "tests/test_popsign_model.py",
+      "bytes": 6108,
+      "sha256": "5355178c8f02148326016b17267dfa647e71f5b051c161ff1ecb2c31769cf187"
+    },
+    {
+      "path": "tests/test_popsign_subset.py",
+      "bytes": 3998,
+      "sha256": "047d2cb309f61771ec979c99cc598d00a142d45706e2081239c924efe1f4f68d"
+    },
+    {
+      "path": "tests/test_services.py",
+      "bytes": 6311,
+      "sha256": "e43e9ce00813d3d329f72519ae1ad55d6441cc8a710f73330f7311c51455f78c"
+    },
+    {
+      "path": "tests/test_smoke_compose.py",
+      "bytes": 4193,
+      "sha256": "7931ab4493c2de0c7d0cf688881d31d5e528e18b3f0cce62349616609988e846"
+    },
+    {
+      "path": "tests/test_source_archive.py",
+      "bytes": 7569,
+      "sha256": "45115eca2fa30bf5c47cfe76cb8f6f112c75039f7b59207a0d795059ed3a8277"
+    },
+    {
+      "path": "tests/test_training_adapter.py",
+      "bytes": 8950,
+      "sha256": "fcd90cbc5a1df8b8c197ce92c36bb965738e897bd1de197682cec06e2a7d1bd8"
+    },
+    {
+      "path": "tests/test_training_alignment.py",
+      "bytes": 13904,
+      "sha256": "1c0b1b3401f0a11678b88ff3e0409b3bbc50c7b2abed3d87bc2e92338c5d9147"
+    },
+    {
+      "path": "tests/test_training_assets.py",
+      "bytes": 3626,
+      "sha256": "edc4c5a6c165cffdd4064dfe85aa403fc283e257d34b46a40e6ace9adbaf5388"
+    },
+    {
+      "path": "tests/test_training_evaluation.py",
+      "bytes": 11431,
+      "sha256": "e6ab3b416551fcdc70f47669ef1fae71dd0e520887635a4ff17f55de6b9db7b5"
+    },
+    {
+      "path": "tests/test_training_loader.py",
+      "bytes": 11809,
+      "sha256": "597b4c2101248ef9566deb81acc47a31da552c84dccc61404d83edeeed079b47"
+    },
+    {
+      "path": "tests/test_training_pose.py",
+      "bytes": 10673,
+      "sha256": "80244b4c94596b25926201800701f6bf987b4896b7dbb954992246429674ef98"
+    },
+    {
+      "path": "tests/test_training_preparation.py",
+      "bytes": 13880,
+      "sha256": "bcc28a9f5e9497ce6c82ef5f77633f273383eed36bdd4bb85cfbbe90f7e9d63e"
+    },
+    {
+      "path": "tests/test_training_runtime.py",
+      "bytes": 4474,
+      "sha256": "8d8f74cc76405f0e40bcd36cf7ea8e6d6b79945c1b62393c4e54e269f9a72c66"
+    },
+    {
+      "path": "tests/test_video_probe.py",
+      "bytes": 5694,
+      "sha256": "db8a2d12e0d24d9944d2938ffa47693ee9ca4044ef100f9d2ef122a93fa67de6"
+    }
+  ],
+  "initial_project_file_count": 216,
+  "initial_project_bytes": 1240970
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "neosignis.call-reference-catalog.v1",
+  "use_scope": "attributed_isolated_dataset_examples_in_experimental_private_call",
+  "labels": [
+    "hello",
+    "yes",
+    "no"
+  ],
+  "dataset_manifest_sha256": "f57085de1a4354e26b484a70496e7c1625a35522c37ccc89a9422df581ae78bb",
+  "review_basis": "ml/data/popsign-review-confirmation-2026-11-24.json",
+  "production_renderer_approved": false,
+  "commercial_avatar_or_likeness_clearance_claimed": false,
+  "sentence_translation_supported": false,
+  "assets": [
+    {
+      "id": "popsign-v1-hello-reference",
+      "label": "hello",
+      "text": "Hello.",
+      "path": "hello.mp4",
+      "sha256": "55484fe3dc3d658304673c30c1622d436fa6c959f63d5059f6539dd3ddfd508d",
+      "bytes": 6929624,
+      "source_record_id": "popsign-v1-train-hello-4fbe45945e2c4073f6be7769",
+      "source_video_sha256": "c6f032d16aefc0bc1e80ea6bcf4e672c9ac6946c5adc3c79945c2f1f42c20ca4",
+      "source_partition": "train",
+      "source_member": "hello/4a.8006-hello-2022_12_29_16_43_19.424-0.mp4",
+      "source_url": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/hello.tar",
+      "changes": "Audio removed; original video packets remuxed without re-encoding. Decoded frames and timestamps verified unchanged.",
+      "kind": "isolated_dataset_reference",
+      "attribution": "PopSign ASL v1.0 \u2014 Starner et al. (2023), Georgia Institute of Technology and Deaf Professional Arts Network. CC BY 4.0. No endorsement implied.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "data_card_url": "https://signdata.cc.gatech.edu/view/datasets/popsign_v1_0/"
+    },
+    {
+      "id": "popsign-v1-yes-reference",
+      "label": "yes",
+      "text": "Yes.",
+      "path": "yes.mp4",
+      "sha256": "8024bad5d2ce660cd07ef28a5f4090f47da41f94749dbf1cdc9b2c6190a60329",
+      "bytes": 4055580,
+      "source_record_id": "popsign-v1-train-yes-914ae34993c3dfa61f2a42f3",
+      "source_video_sha256": "825ec58bc90d8413a3f4f8f4e8da2b58bfafc0589f5feea747386f0fb24b4e0a",
+      "source_partition": "train",
+      "source_member": "yes/4a.8006-yes-2023_01_01_12_01_46.612-0.mp4",
+      "source_url": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/yes.tar",
+      "changes": "Audio removed; original video packets remuxed without re-encoding. Decoded frames and timestamps verified unchanged.",
+      "kind": "isolated_dataset_reference",
+      "attribution": "PopSign ASL v1.0 \u2014 Starner et al. (2023), Georgia Institute of Technology and Deaf Professional Arts Network. CC BY 4.0. No endorsement implied.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "data_card_url": "https://signdata.cc.gatech.edu/view/datasets/popsign_v1_0/"
+    },
+    {
+      "id": "popsign-v1-no-reference",
+      "label": "no",
+      "text": "No.",
+      "path": "no.mp4",
+      "sha256": "4ea4ab615888dc1257c7e5965aa324f25d32f70c65cab8ecf1c19cb17cb94d91",
+      "bytes": 4485771,
+      "source_record_id": "popsign-v1-train-no-666b69c43307afa252d1ee04",
+      "source_video_sha256": "8d46c49f9e13c8affe1979b8bff8b28354645a3b4876a17d46205aeeebb71d4c",
+      "source_partition": "train",
+      "source_member": "no/4a.8006-no-2022_12_19_12_47_21.049-0.mp4",
+      "source_url": "https://signdata.cc.gatech.edu/data/popsign_v1_0/game/train/no.tar",
+      "changes": "Audio removed; original video packets remuxed without re-encoding. Decoded frames and timestamps verified unchanged.",
+      "kind": "isolated_dataset_reference",
+      "attribution": "PopSign ASL v1.0 \u2014 Starner et al. (2023), Georgia Institute of Technology and Deaf Professional Arts Network. CC BY 4.0. No endorsement implied.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "data_card_url": "https://signdata.cc.gatech.edu/view/datasets/popsign_v1_0/"
+    }
+  ]
+}

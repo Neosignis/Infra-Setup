@@ -1,0 +1,309 @@
+{
+  "schema_version": "neosignis.weekly-demo-scope.v1",
+  "scope_id": "weekly-demo-2026-11-23-v1",
+  "version": 1,
+  "frozen_at_local_date": "2026-11-23",
+  "timezone": "Africa/Lagos",
+  "week": {
+    "start": "2026-11-23",
+    "end": "2026-11-29"
+  },
+  "status": "engineering_scope_frozen_language_review_and_demo_readiness_pending",
+  "authorization": "Project owner requested commencement of Step 1 of the proposed three-meaning weekly demo.",
+  "milestone": "limited_two_way_in_person_demonstration_not_full_mvp_release",
+  "full_mvp_baseline": "docs/mvp-acceptance.md",
+  "replaces_full_mvp_acceptance": false,
+  "language": "ase",
+  "interaction": "two people together in person, exchanging turns in the same browser session",
+  "directions": [
+    "sign_to_text",
+    "text_to_sign"
+  ],
+  "supported_meanings": [
+    {
+      "id": "hello",
+      "studio_meaning_id": "E01",
+      "english_display": "Hello.",
+      "linguistic_review_status": "pending_fluent_deaf_asl_review"
+    },
+    {
+      "id": "yes",
+      "studio_meaning_id": "E04",
+      "english_display": "Yes.",
+      "linguistic_review_status": "pending_fluent_deaf_asl_review"
+    },
+    {
+      "id": "no",
+      "studio_meaning_id": "E05",
+      "english_display": "No.",
+      "linguistic_review_status": "pending_fluent_deaf_asl_review"
+    }
+  ],
+  "text_input_policy": {
+    "normalization": "Trim outer whitespace; match hello, yes or no case-insensitively, with an optional final full stop.",
+    "unsupported_examples": [
+      "hi",
+      "Please repeat that",
+      "Are you ready?",
+      "hello yes"
+    ],
+    "unsupported_behavior": "Explain unsupported text and play no signing asset.",
+    "no_automatic_synonyms_or_word_stitching": true
+  },
+  "sign_input_policy": {
+    "required": "Live continuous camera with short temporal buffering and automatic activity boundaries; no manual Record/Finish per scored turn.",
+    "recognition_input": "Video or reviewed movement features only; no supplied meaning, expected answer or typed-reply label.",
+    "uncertainty": "Withhold unsupported/unclear predictions; motion alone is not proof of ASL.",
+    "stability": "One final text output per completed supported turn; suppress duplicate rolling-window results."
+  },
+  "sign_output_policy": {
+    "kind": "reviewed_recorded_signer_clip_per_complete_supported_meaning",
+    "required_evidence": [
+      "source_identity_and_sha256",
+      "documented_demo_and_product_playback_permission",
+      "fluent_deaf_asl_meaning_and_comprehensibility_review"
+    ],
+    "controls": [
+      "replay",
+      "pause",
+      "stop"
+    ],
+    "natural_speed_required": true,
+    "current_assets": [
+      {
+        "meaning_id": "hello",
+        "asset_id": null,
+        "sha256": null,
+        "permission_reference": null,
+        "review_reference": null,
+        "approved": false
+      },
+      {
+        "meaning_id": "yes",
+        "asset_id": null,
+        "sha256": null,
+        "permission_reference": null,
+        "review_reference": null,
+        "approved": false
+      },
+      {
+        "meaning_id": "no",
+        "asset_id": null,
+        "sha256": null,
+        "permission_reference": null,
+        "review_reference": null,
+        "approved": false
+      }
+    ]
+  },
+  "devices": [
+    {
+      "id": "mac-chrome",
+      "device": "Mac",
+      "browser": "Google Chrome",
+      "source": "owner confirmation",
+      "os_version": null,
+      "browser_version": null,
+      "actual_device_test_status": "not_run"
+    },
+    {
+      "id": "iphone-chrome",
+      "device": "iPhone",
+      "browser": "Google Chrome",
+      "source": "Interpreted from owner response: chrome on mac and iphone",
+      "model": null,
+      "os_version": null,
+      "browser_version": null,
+      "actual_device_test_status": "not_run"
+    }
+  ],
+  "phone_access": {
+    "secure_reachable_endpoint_required": true,
+    "status": "pending_setup",
+    "note": "The phone cannot reach the Mac using the phone own 127.0.0.1. Desktop browser emulation is not actual iPhone testing."
+  },
+  "schedule": {
+    "demo_at": null,
+    "audience": null,
+    "status": "awaiting_owner_date_time_and_audience",
+    "meeting_created": false
+  },
+  "people": {
+    "owner_asl_experience": "learning",
+    "currently_available_contributors": "owner_only",
+    "fluent_deaf_asl_reviewer": null,
+    "owner_recordings_role": "camera and interaction tests; not language ground truth without fluent review"
+  },
+  "evaluation": {
+    "current_validation_9_is_development_only": true,
+    "final_evaluation_manifest": null,
+    "final_corpus_status": "not_yet_frozen_or_acquired",
+    "split_rules": [
+      "Separate fitting, development and final evaluation by verified signer and recording/source group.",
+      "Exclude duplicates and near duplicates across partitions.",
+      "Freeze the final corpus and thresholds before final scoring; do not train or select checkpoints on it.",
+      "Retain failures, abstentions and exclusions with reasons; do not remove hard examples to pass."
+    ],
+    "thresholds_kind": "frozen_small_demo_engineering_targets_not_production_release_evidence",
+    "per_device": {
+      "supported_live_trials_min": 30,
+      "trials_per_supported_meaning_min": 10,
+      "unseen_signers_min": 2,
+      "correct_supported_fraction_min": 0.9,
+      "per_meaning_correct_fraction_min": 0.8,
+      "unsupported_trials_min": 60,
+      "unsupported_false_accept_fraction_max": 0.05,
+      "p95_sign_end_to_correct_final_text_ms_max": 2000,
+      "text_to_sign_submissions_min": 30,
+      "p95_text_submit_to_meaningful_sign_start_ms_max": 2000,
+      "supported_text_wrong_asset_count_max": 0,
+      "unsupported_text_playback_count_max": 0
+    },
+    "timing_rules": [
+      "Use client-monotonic capture/display timestamps; include capture, transport, inference and display.",
+      "For sign-to-text, report P50/P95 of correct completed outputs alongside all errors, abstentions, coverage and timeouts. Wrong text is never a successful fast output.",
+      "Text-to-sign timing ends at the first meaningful signing frame, not a spinner or poster image. Also check complete natural-speed playback.",
+      "Report cold and warm conditions, sample counts, device/browser versions and network separately."
+    ],
+    "software_tests_are_language_accuracy_evidence": false,
+    "small_sample_results_do_not_establish_broad_accuracy": true
+  },
+  "rehearsal_cases": [
+    {
+      "id": "D01",
+      "action": "Start the in-person session; allow camera access. Also test denial and retry.",
+      "expected": "Camera is controlled explicitly; denial is explained; no prediction is fabricated.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ]
+    },
+    {
+      "id": "D02",
+      "action": "A fluent participant signs hello once. No meaning is selected or sent with the video.",
+      "expected": "Actual inference displays Hello. after the completed sign; duplicate windows do not repeat it.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ]
+    },
+    {
+      "id": "D03",
+      "action": "The conversation partner types hello and submits it.",
+      "expected": "The approved hello ASL clip plays, with hands and face visible.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ]
+    },
+    {
+      "id": "D04",
+      "action": "The participant signs yes once.",
+      "expected": "Actual inference displays Yes. without a supplied answer or a previous-text shortcut.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ]
+    },
+    {
+      "id": "D05",
+      "action": "The partner types yes and submits it.",
+      "expected": "The approved yes ASL clip plays; the previous clip stops.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ]
+    },
+    {
+      "id": "D06",
+      "action": "The participant signs no once.",
+      "expected": "Actual inference displays No.; yes/no confusion counts as an error.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ]
+    },
+    {
+      "id": "D07",
+      "action": "The partner types no and submits it.",
+      "expected": "The approved no ASL clip plays completely at its natural speed.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ]
+    },
+    {
+      "id": "D08",
+      "action": "The participant performs a reviewed sign outside the three-sign vocabulary.",
+      "expected": "No supported label is invented; the interface requests clarification or explains the limited scope.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ]
+    },
+    {
+      "id": "D09",
+      "action": "Leave the camera empty, then show ordinary idle movement without a complete supported sign.",
+      "expected": "No hello/yes/no output appears solely because of movement.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ]
+    },
+    {
+      "id": "D10",
+      "action": "Type Please repeat that and submit it.",
+      "expected": "The text is marked unsupported; no guessed video or stitched word sequence plays.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ]
+    },
+    {
+      "id": "D11",
+      "action": "Replay, pause and stop each approved clip; rotate the iPhone.",
+      "expected": "Controls work; the full signing space remains readable; no horizontal overflow.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ]
+    },
+    {
+      "id": "D12",
+      "action": "Interrupt the connection, cancel processing, then recover and turn the camera off.",
+      "expected": "The interface explains the interruption, discards stale results and releases camera access.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ]
+    }
+  ],
+  "readiness": {
+    "recognition": "blocked_current_model_failed_validation",
+    "text_to_sign": "blocked_no_approved_playback_assets",
+    "live_camera_segmentation": "not_implemented",
+    "phone_access": "pending",
+    "language_review": "pending",
+    "demo_ready": false,
+    "current_model_selection": "ml/popsign-recognition-selection.json",
+    "current_validation_correct": 2,
+    "current_validation_total": 9
+  },
+  "not_in_this_demo": [
+    "general_sentence_translation",
+    "arbitrary_English_to_ASL",
+    "photorealistic_avatars",
+    "speech_recognition",
+    "NSL",
+    "native_installed_phone_app",
+    "remote_meeting_integration"
+  ],
+  "guardrails": [
+    "How2Sign/UniSign is retired from the active path; no legacy fallback.",
+    "No default retention or reuse of live camera recordings for training.",
+    "Scored signing and output assets need the required permissions and fluent review.",
+    "A failed or blocked gate remains visible; prerecorded results must not masquerade as live inference."
+  ],
+  "step_1_completion": "Engineering scope, meanings, flow, devices, test script and targets documented. This does not mean the demo has passed.",
+  "change_control": "Version scope changes and record the reason before a new evaluation. Fill scheduling/device-version metadata separately without changing the frozen vocabulary, trial policy or targets."
+}

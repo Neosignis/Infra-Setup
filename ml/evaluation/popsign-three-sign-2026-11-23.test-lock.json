@@ -1,0 +1,248 @@
+{
+  "schema_version": "neosignis.popsign-test-lock.v1",
+  "status": "reserved_no_model_evaluation",
+  "created_at": "2026-11-23T16:32:43.885768+00:00",
+  "policy": "Never use test videos/labels for fitting, tuning, checkpoint selection or qualitative demos.",
+  "reserved_records": [
+    {
+      "id": "popsign-v1-test-hello-b37707238d629169390903cf",
+      "path": "videos/test/hello/b37707238d629169390903cf.mp4",
+      "sha256": "cd34746436a6a3d565354f51b5d89936b90c481dae40a314a508bfa3f184a0a2",
+      "bytes": 2445293,
+      "label": "hello",
+      "publisher_split": "test",
+      "signer_id": "4a.8037",
+      "recording_group": "4a.8037:2023_01_26_23_17_55.552"
+    },
+    {
+      "id": "popsign-v1-test-hello-9c08474987ceb3b72cfac486",
+      "path": "videos/test/hello/9c08474987ceb3b72cfac486.mp4",
+      "sha256": "2b0f9f196d96e9e976354c78231aeca8dc26b701e634deae0539f4d92d803763",
+      "bytes": 1411328,
+      "label": "hello",
+      "publisher_split": "test",
+      "signer_id": "4a.8032",
+      "recording_group": "4a.8032:2023_01_27_13_20_15.089"
+    },
+    {
+      "id": "popsign-v1-test-hello-120111984583471f524e3189",
+      "path": "videos/test/hello/120111984583471f524e3189.mp4",
+      "sha256": "60a761235d9c5b24f09863215bf01e18c3f8f59e6b8f725004ab19332983bb15",
+      "bytes": 6292475,
+      "label": "hello",
+      "publisher_split": "test",
+      "signer_id": "4a.8035",
+      "recording_group": "4a.8035:2023_01_31_13_25_12.529"
+    },
+    {
+      "id": "popsign-v1-test-hello-931f60cba49fbaa533c9c2f2",
+      "path": "videos/test/hello/931f60cba49fbaa533c9c2f2.mp4",
+      "sha256": "c72b902e61fb6b97b5407fca80ed4d560bd9f5cd0f0dd79ab88712b3eb51e011",
+      "bytes": 1843593,
+      "label": "hello",
+      "publisher_split": "test",
+      "signer_id": "4a.8031",
+      "recording_group": "4a.8031:2023_01_25_18_45_25.698"
+    },
+    {
+      "id": "popsign-v1-test-hello-2dca3be768dc0f8dd28016d5",
+      "path": "videos/test/hello/2dca3be768dc0f8dd28016d5.mp4",
+      "sha256": "b929cd2858bf5fa6ea3aa464aa958620eb5a537d7b4b3e8e105cc94995584a85",
+      "bytes": 6016605,
+      "label": "hello",
+      "publisher_split": "test",
+      "signer_id": "4a.8033",
+      "recording_group": "4a.8033:2023_01_29_11_53_17.074"
+    },
+    {
+      "id": "popsign-v1-test-hello-c86b0888fe35b69bd0680560",
+      "path": "videos/test/hello/c86b0888fe35b69bd0680560.mp4",
+      "sha256": "753d8da0cda654b137c43a0069e0db97dde12bd3d50af214c793531f16e810ad",
+      "bytes": 1340428,
+      "label": "hello",
+      "publisher_split": "test",
+      "signer_id": "4a.8039",
+      "recording_group": "4a.8039:2023_01_25_22_52_24.960"
+    },
+    {
+      "id": "popsign-v1-test-hello-0e8cf6c37c450747302ccfd0",
+      "path": "videos/test/hello/0e8cf6c37c450747302ccfd0.mp4",
+      "sha256": "41f8c7fcbe2c0caed9c782074b4d396fe8069819f1e86b10152c6775eed1c316",
+      "bytes": 1358716,
+      "label": "hello",
+      "publisher_split": "test",
+      "signer_id": "4a.8038",
+      "recording_group": "4a.8038:2023_01_27_13_46_42.837"
+    },
+    {
+      "id": "popsign-v1-test-hello-1f95acd20b97464b8ee9a41d",
+      "path": "videos/test/hello/1f95acd20b97464b8ee9a41d.mp4",
+      "sha256": "1e38d9485de1050ae411ca0567bc3da6efbf89d3005234129d2583d944b1957e",
+      "bytes": 9298776,
+      "label": "hello",
+      "publisher_split": "test",
+      "signer_id": "4a.8036",
+      "recording_group": "4a.8036:2023_01_25_20_08_37.121"
+    },
+    {
+      "id": "popsign-v1-test-yes-4af34d5216171bab4ebece5a",
+      "path": "videos/test/yes/4af34d5216171bab4ebece5a.mp4",
+      "sha256": "5521248f9138393b8e6802664848d5aaffbbd4dc7a88fc8944f4305a946b6435",
+      "bytes": 9197385,
+      "label": "yes",
+      "publisher_split": "test",
+      "signer_id": "4a.8036",
+      "recording_group": "4a.8036:2023_01_25_20_11_43.588"
+    },
+    {
+      "id": "popsign-v1-test-yes-3237372857f738e9a30ccc52",
+      "path": "videos/test/yes/3237372857f738e9a30ccc52.mp4",
+      "sha256": "41e02d9b3a13ca11466dce2df4e848a5bf92df2c47350d49bafc577ae8632a4e",
+      "bytes": 2699149,
+      "label": "yes",
+      "publisher_split": "test",
+      "signer_id": "4a.8032",
+      "recording_group": "4a.8032:2023_01_25_22_01_37.985"
+    },
+    {
+      "id": "popsign-v1-test-yes-fc9e82d75a035fb83020fbda",
+      "path": "videos/test/yes/fc9e82d75a035fb83020fbda.mp4",
+      "sha256": "d81f3ac6105547e4896909f12be05f3aa07cba9395becc1b4160bcba60c98543",
+      "bytes": 1221270,
+      "label": "yes",
+      "publisher_split": "test",
+      "signer_id": "4a.8039",
+      "recording_group": "4a.8039:2023_01_22_13_18_14.416"
+    },
+    {
+      "id": "popsign-v1-test-yes-41628bea0337ec1070fe7a1b",
+      "path": "videos/test/yes/41628bea0337ec1070fe7a1b.mp4",
+      "sha256": "7ac87ac52fe033e7ac4a886996f372a684779c9ad3c91c3ade4b4f6495a7b348",
+      "bytes": 1612064,
+      "label": "yes",
+      "publisher_split": "test",
+      "signer_id": "4a.8037",
+      "recording_group": "4a.8037:2023_01_28_19_21_12.054"
+    },
+    {
+      "id": "popsign-v1-test-yes-e081a696d9c13bc0bf48dd1e",
+      "path": "videos/test/yes/e081a696d9c13bc0bf48dd1e.mp4",
+      "sha256": "53b39e205408282fb2e1a45f8356285587aeb1dd47c858704e0377ab944cffb7",
+      "bytes": 1456572,
+      "label": "yes",
+      "publisher_split": "test",
+      "signer_id": "4a.8038",
+      "recording_group": "4a.8038:2023_01_27_11_50_04.221"
+    },
+    {
+      "id": "popsign-v1-test-yes-86821cc7503b3a28efc58092",
+      "path": "videos/test/yes/86821cc7503b3a28efc58092.mp4",
+      "sha256": "ed9dd4c8c4f149c667b78e1797298fc934e1f108749782f2eee4900f138d8fd0",
+      "bytes": 8202626,
+      "label": "yes",
+      "publisher_split": "test",
+      "signer_id": "4a.8033",
+      "recording_group": "4a.8033:2023_01_29_12_59_55.993"
+    },
+    {
+      "id": "popsign-v1-test-yes-3942f1d23e34f73146213fe5",
+      "path": "videos/test/yes/3942f1d23e34f73146213fe5.mp4",
+      "sha256": "99f0c7756b1132d46502ed5105a83498978c921db9269029d62b470c6bcb7d5d",
+      "bytes": 10462048,
+      "label": "yes",
+      "publisher_split": "test",
+      "signer_id": "4a.8035",
+      "recording_group": "4a.8035:2023_01_26_21_00_35.397"
+    },
+    {
+      "id": "popsign-v1-test-yes-1d13a3d72162c694f5c18e25",
+      "path": "videos/test/yes/1d13a3d72162c694f5c18e25.mp4",
+      "sha256": "eb4dc527fa1dab35cfd0b74d5952c821d4d62163f5aae11cd3612a50431022e4",
+      "bytes": 1531056,
+      "label": "yes",
+      "publisher_split": "test",
+      "signer_id": "4a.8031",
+      "recording_group": "4a.8031:2023_01_25_19_16_07.404"
+    },
+    {
+      "id": "popsign-v1-test-no-e8f92e026eb3908f2ec4bad4",
+      "path": "videos/test/no/e8f92e026eb3908f2ec4bad4.mp4",
+      "sha256": "205ea35d393f734a2d40db39d81c40b7770001a96c97a4be38c8f57465627a17",
+      "bytes": 6801856,
+      "label": "no",
+      "publisher_split": "test",
+      "signer_id": "4a.8035",
+      "recording_group": "4a.8035:2023_01_31_11_00_54.385"
+    },
+    {
+      "id": "popsign-v1-test-no-5b1582f72ef9cd870d7b2326",
+      "path": "videos/test/no/5b1582f72ef9cd870d7b2326.mp4",
+      "sha256": "d7011be57c6807ad2f55ed5a7c5f2a1d81bf843387986f13143763216db21164",
+      "bytes": 7150210,
+      "label": "no",
+      "publisher_split": "test",
+      "signer_id": "4a.8036",
+      "recording_group": "4a.8036:2023_01_23_17_31_07.279"
+    },
+    {
+      "id": "popsign-v1-test-no-0fc91b48b6aadd14872b64ab",
+      "path": "videos/test/no/0fc91b48b6aadd14872b64ab.mp4",
+      "sha256": "0e1a76f689fe82e2790d1ad6994cd9aa92a00d3a47adb4d9f21889ec75f2e8ee",
+      "bytes": 2798167,
+      "label": "no",
+      "publisher_split": "test",
+      "signer_id": "4a.8032",
+      "recording_group": "4a.8032:2023_01_23_21_15_58.019"
+    },
+    {
+      "id": "popsign-v1-test-no-75b47341e1f3d0270cdd1522",
+      "path": "videos/test/no/75b47341e1f3d0270cdd1522.mp4",
+      "sha256": "998bec8efa4396b08148f5d1087d92effa783811a8f85457daf2c207902f0899",
+      "bytes": 1016503,
+      "label": "no",
+      "publisher_split": "test",
+      "signer_id": "4a.8039",
+      "recording_group": "4a.8039:2023_01_23_10_53_34.048"
+    },
+    {
+      "id": "popsign-v1-test-no-1787c9b014876145d1832188",
+      "path": "videos/test/no/1787c9b014876145d1832188.mp4",
+      "sha256": "d42ca52b28c9fb39aa58b51862af2fa9d4d45f2e51e23cf5b7313e852036b3b5",
+      "bytes": 1400748,
+      "label": "no",
+      "publisher_split": "test",
+      "signer_id": "4a.8037",
+      "recording_group": "4a.8037:2023_01_28_14_22_52.117"
+    },
+    {
+      "id": "popsign-v1-test-no-f64d078806b004f43d46eb81",
+      "path": "videos/test/no/f64d078806b004f43d46eb81.mp4",
+      "sha256": "d19a99242c4ba11e0012507ac5fe3035c499dccb73ac6ae97212834ed7a8bb5d",
+      "bytes": 1930970,
+      "label": "no",
+      "publisher_split": "test",
+      "signer_id": "4a.8038",
+      "recording_group": "4a.8038:2023_01_25_16_46_10.780"
+    },
+    {
+      "id": "popsign-v1-test-no-43c97195e5c28be8dddfef8e",
+      "path": "videos/test/no/43c97195e5c28be8dddfef8e.mp4",
+      "sha256": "7cbefa2e1099640e8e8307dfceba50edcf1aae0f463ae4633601ed3df780017b",
+      "bytes": 1442174,
+      "label": "no",
+      "publisher_split": "test",
+      "signer_id": "4a.8031",
+      "recording_group": "4a.8031:2023_01_25_14_03_19.180"
+    },
+    {
+      "id": "popsign-v1-test-no-2a68f6c78860269687f02e10",
+      "path": "videos/test/no/2a68f6c78860269687f02e10.mp4",
+      "sha256": "622bf54945407a3debbb7e8c732545ed7c771f02d510165ba5a52b8f50bb71a6",
+      "bytes": 6206151,
+      "label": "no",
+      "publisher_split": "test",
+      "signer_id": "4a.8033",
+      "recording_group": "4a.8033:2023_01_29_00_08_53.493"
+    }
+  ]
+}

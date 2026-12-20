@@ -1,0 +1,56 @@
+{
+  "schema_version": "neosignis.cloud-migration-summary.v1",
+  "date": "2026-11-26",
+  "status": "complete_verified_offloaded_with_authorized_exclusions",
+  "bucket": "neosignis-datasets-324793866495-us-east-1",
+  "region": "us-east-1",
+  "profile": "neosignis-login",
+  "manifest_sha256": "4d7ce0eb1635aeb37155cec525a1fa1c44389bab9aec393c128ca351231b54d2",
+  "manifest_key": "snapshots/cloud-migration-2026-11-26/4d7ce0eb1635aeb37155cec525a1fa1c44389bab9aec393c128ca351231b54d2/manifest.json",
+  "completion_key": "snapshots/cloud-migration-2026-11-26/4d7ce0eb1635aeb37155cec525a1fa1c44389bab9aec393c128ca351231b54d2/completion-with-exclusions.json",
+  "verified_unique_objects": 1068,
+  "verified_unique_bytes": 6437831481,
+  "local_binary_files_removed": 1176,
+  "local_dataset_binaries_remaining_in_scope": 0,
+  "free_disk_bytes_at_completion": 11223040000,
+  "estimated_storage_USD_month_before_credits_tax_requests": "0.1379010491659864783287048340",
+  "storage_rate_USD_GB_month": "0.023",
+  "storage_rate_source": "https://aws.amazon.com/s3/pricing/",
+  "excluded_objects": [
+    {
+      "key": "datasets/research-retired/objects/sha256/6c/6cb48170131fdb7fc64d40381a3c4be41112ba4454444170f5a31af2227b6d36",
+      "sha256": "6cb48170131fdb7fc64d40381a3c4be41112ba4454444170f5a31af2227b6d36",
+      "bytes": 1778074855,
+      "path": "/Users/user/Downloads/val_rgb_front_clips.zip",
+      "reason": "User intentionally deleted the retired How2Sign ZIP; not required by the current PopSign training path; no cloud copy exists."
+    }
+  ],
+  "excluded_external_drive": "ASL Citizen external drive not connected; not inventoried or uploaded",
+  "local_metadata_retained": true,
+  "active_demo_checkpoints_and_reference_assets_retained": true,
+  "prior_test_lock_and_checkpoint_hashes_unchanged": true,
+  "test_video_decoding_training_or_model_evaluation_performed": false,
+  "ec2_sagemaker_or_paid_compute_created": false,
+  "cloudshell_used_by_user_for_final_object_verification": true,
+  "cloudshell_new_source_bytes_downloaded": 0,
+  "security": {
+    "block_public_access": true,
+    "bucket_owner_enforced": true,
+    "encryption": "SSE-S3 AES256",
+    "https_only": true,
+    "versioning": true,
+    "completed_object_expiration": null
+  },
+  "verification": "S3 size/encryption/version plus server-validated full SHA256 or per-part/composite SHA256 tied to the original complete-file SHA256; restore test passed",
+  "tests": "Nine local migration tests and five CloudShell source-resume tests passed; live single-part and multipart upload/verify/offload/restore passed",
+  "real_training_clip_restore_verification": {
+    "status": "real_training_clip_restore_passed",
+    "scope": "popsign-vocabulary-15-2026-11-25",
+    "key": "datasets/popsign-v1/objects/sha256/27/27fa6152515de53a431ac83df0f5a33043712f1711050a305a6e09fe119deb1c",
+    "sha256": "27fa6152515de53a431ac83df0f5a33043712f1711050a305a6e09fe119deb1c",
+    "bytes": 7743433,
+    "version_id": "UjYmrsRhsM4jH59x6xy3lTya1mtbsqno",
+    "test_or_holdout_video_used": false,
+    "decoded_or_used_for_training": false
+  }
+}

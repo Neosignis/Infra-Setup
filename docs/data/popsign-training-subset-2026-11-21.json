@@ -1,0 +1,41 @@
+{
+  "schema_version": "neosignis.popsign-subset-acquisition.v1",
+  "acquired_at": "2026-11-21",
+  "dataset": "popsign_v1_0",
+  "category": "game",
+  "labels": [
+    "hello",
+    "yes",
+    "no"
+  ],
+  "published_license": "CC BY 4.0",
+  "publisher_data_card": "https://signdata.cc.gatech.edu/view/datasets/popsign_v1_0/",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "local_directory": "data/local/popsign-training-pilot-2026-11-21",
+  "manifest_sha256": "5fd33621211515f538dd5c8b2862cb5787017858b2c685093eeeb770b20358f9",
+  "training_clips": 36,
+  "validation_clips": 9,
+  "original_video_bytes": 254307284,
+  "http_transfer_bytes": 254333434,
+  "http_transfer_cap_bytes": 536870912,
+  "original_video_frames": 4740,
+  "source_archives": 6,
+  "checks": {
+    "local_sha256_verified": true,
+    "all_selected_videos_fully_decoded": true,
+    "original_publisher_splits_preserved": true,
+    "exact_train_validation_duplicates": 0,
+    "whole_archive_hashes_verified": false,
+    "signer_disjointness_verified": false,
+    "linguistic_review_completed": false
+  },
+  "scope": "Small archive-order isolated-sign acquisition pilot; not representative training coverage or sentence translation.",
+  "complete_dataset_downloaded": false,
+  "model_trained": false,
+  "uploaded_to_aws": false,
+  "source_videos_reencoded": false,
+  "public_signer_playback_rights_verified": false,
+  "attribution_and_license_snapshots": "data/local/popsign-training-pilot-2026-11-21/provenance",
+  "verification_command": "PYTHONPATH=src:.venv/lib/python3.12/site-packages .venv-ml/bin/python scripts/data/download_popsign_subset.py --output data/local/popsign-training-pilot-2026-11-21 --verify --decode",
+  "automated_tests_passed": 216
+}

@@ -1,0 +1,182 @@
+{
+  "schema": "neosignis.proprietary-asl-collection.v1",
+  "version": "pilot-v1",
+  "language": "ase",
+  "prompt_review": "draft_pending_reviewer",
+  "letters": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  "words": [
+    {
+      "id": "W01",
+      "prompt": "meet",
+      "meaning": "Get together with another person."
+    },
+    {
+      "id": "W02",
+      "prompt": "tomorrow",
+      "meaning": "The day after today."
+    },
+    {
+      "id": "W03",
+      "prompt": "Friday",
+      "meaning": "The day of the week."
+    },
+    {
+      "id": "W04",
+      "prompt": "again",
+      "meaning": "Repeat or do something one more time."
+    },
+    {
+      "id": "W05",
+      "prompt": "cancel",
+      "meaning": "Call off a planned meeting."
+    },
+    {
+      "id": "W06",
+      "prompt": "yes",
+      "meaning": "Affirmative response."
+    },
+    {
+      "id": "W07",
+      "prompt": "no",
+      "meaning": "Negative response."
+    },
+    {
+      "id": "W08",
+      "prompt": "wait",
+      "meaning": "Pause before continuing."
+    },
+    {
+      "id": "W09",
+      "prompt": "when",
+      "meaning": "Ask about a day or time."
+    },
+    {
+      "id": "W10",
+      "prompt": "time",
+      "meaning": "Time of day in a scheduling context."
+    },
+    {
+      "id": "W11",
+      "prompt": "change",
+      "meaning": "Make a different plan or arrangement."
+    },
+    {
+      "id": "W12",
+      "prompt": "later",
+      "meaning": "At a later time."
+    }
+  ],
+  "utterances": [
+    {
+      "id": "P01",
+      "prompt": "Can we meet tomorrow?",
+      "meaning": "Ask whether you can meet tomorrow."
+    },
+    {
+      "id": "P02",
+      "prompt": "Yes. Can we meet at 2 p.m.?",
+      "meaning": "Agree to meet and propose 2 p.m. as a question."
+    },
+    {
+      "id": "P03",
+      "prompt": "I can’t meet at 2 p.m.",
+      "meaning": "Reject 2 p.m. because you are unavailable."
+    },
+    {
+      "id": "P04",
+      "prompt": "How about 3 p.m.?",
+      "meaning": "Offer 3 p.m. as an alternative."
+    },
+    {
+      "id": "P05",
+      "prompt": "3 p.m. works for me.",
+      "meaning": "Accept 3 p.m."
+    },
+    {
+      "id": "P06",
+      "prompt": "See you tomorrow at 3 p.m.",
+      "meaning": "Confirm both tomorrow and 3 p.m."
+    },
+    {
+      "id": "P07",
+      "prompt": "Can we meet on Friday instead?",
+      "meaning": "Ask to change the day to Friday."
+    },
+    {
+      "id": "P08",
+      "prompt": "Could we meet at 4 p.m.?",
+      "meaning": "Ask about meeting at 4 p.m."
+    },
+    {
+      "id": "P09",
+      "prompt": "Yes, 4 p.m. works for me.",
+      "meaning": "Accept 4 p.m."
+    },
+    {
+      "id": "P10",
+      "prompt": "Did you mean 3 p.m. or 4 p.m.?",
+      "meaning": "Ask which of two times the other person meant."
+    },
+    {
+      "id": "P11",
+      "prompt": "Could you say that again?",
+      "meaning": "Ask the other person to repeat their last message."
+    },
+    {
+      "id": "P12",
+      "prompt": "I need to cancel our meeting.",
+      "meaning": "Cancel the planned meeting."
+    }
+  ],
+  "negatives": [
+    {
+      "id": "N01",
+      "prompt": "Wait without signing.",
+      "meaning": "Idle. No signed message."
+    },
+    {
+      "id": "N02",
+      "prompt": "Reach for an object or adjust your glasses.",
+      "meaning": "Ordinary movement without an intended signed message."
+    },
+    {
+      "id": "N03",
+      "prompt": "Sign another clear message outside this list.",
+      "meaning": "Unsupported meaning. Record what the person actually signed."
+    }
+  ],
+  "splits": {
+    "train": {
+      "signers": 12,
+      "letter": 4,
+      "word": 6,
+      "utterance": 8,
+      "negative": 8
+    },
+    "development": {
+      "signers": 4,
+      "letter": 2,
+      "word": 4,
+      "utterance": 4,
+      "negative": 15
+    },
+    "test": {
+      "signers": 6,
+      "letter": 2,
+      "word": 4,
+      "utterance": 4,
+      "negative": 20
+    }
+  },
+  "pilot": {
+    "signers": 4,
+    "letter": 1,
+    "word": 2,
+    "utterance": 2,
+    "negative": 6
+  },
+  "playback": {
+    "takes_per_prompt": 2,
+    "target_per_prompt": 1
+  }
+}

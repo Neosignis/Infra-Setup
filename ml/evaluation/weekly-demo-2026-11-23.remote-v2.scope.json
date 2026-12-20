@@ -1,0 +1,457 @@
+{
+  "schema_version": "neosignis.weekly-demo-scope.v1",
+  "scope_id": "weekly-demo-2026-11-23-remote-v2",
+  "version": 2,
+  "frozen_at_local_date": "2026-11-23",
+  "timezone": "Africa/Lagos",
+  "week": {
+    "start": "2026-11-23",
+    "end": "2026-11-29"
+  },
+  "status": "remote_call_scope_corrected_language_and_call_readiness_pending",
+  "authorization": "Founder clarified on 23 November 2026: two people in different locations connect through a platform call with real-time sign-to-text and text-to-sign.",
+  "milestone": "native_two_participant_remote_call_with_two_way_asl_assistance",
+  "full_mvp_baseline": "docs/mvp-acceptance.md",
+  "replaces_full_mvp_acceptance": false,
+  "language": "ase",
+  "interaction": "Two participants in different locations, each with a separate browser session, join the same Neosignis call room and converse across the network.",
+  "directions": [
+    "sign_to_text",
+    "text_to_sign"
+  ],
+  "supported_meanings": [
+    {
+      "id": "hello",
+      "studio_meaning_id": "E01",
+      "english_display": "Hello.",
+      "linguistic_review_status": "pending_fluent_deaf_asl_review"
+    },
+    {
+      "id": "yes",
+      "studio_meaning_id": "E04",
+      "english_display": "Yes.",
+      "linguistic_review_status": "pending_fluent_deaf_asl_review"
+    },
+    {
+      "id": "no",
+      "studio_meaning_id": "E05",
+      "english_display": "No.",
+      "linguistic_review_status": "pending_fluent_deaf_asl_review"
+    }
+  ],
+  "text_input_policy": {
+    "normalization": "Trim outer whitespace; match hello, yes or no case-insensitively, with an optional final full stop.",
+    "unsupported_examples": [
+      "hi",
+      "Please repeat that",
+      "Are you ready?",
+      "hello yes"
+    ],
+    "unsupported_behavior": "Explain unsupported text and play no signing asset.",
+    "no_automatic_synonyms_or_word_stitching": true
+  },
+  "sign_input_policy": {
+    "required": "Continuous camera at the signing participant, temporal buffering and automatic activity boundaries; final text must reach the other participant without manual clip export or per-turn Record/Finish.",
+    "recognition_input": "Only camera media or approved derived movement features; expected meanings and typed replies cannot supply the recognition answer.",
+    "uncertainty": "Withhold unsupported/unclear predictions; motion alone is not proof of ASL.",
+    "stability": "One final text output per completed supported turn; suppress duplicate rolling-window results.",
+    "remote_delivery": "Bind recognized text to room, participant, stream epoch, turn and sequence IDs; both sides see attributed final text and clarification state."
+  },
+  "sign_output_policy": {
+    "kind": "reviewed_recorded_signer_clip_per_complete_supported_meaning",
+    "required_evidence": [
+      "source_identity_and_sha256",
+      "documented_demo_and_product_playback_permission",
+      "fluent_deaf_asl_meaning_and_comprehensibility_review"
+    ],
+    "controls": [
+      "replay",
+      "pause",
+      "stop"
+    ],
+    "natural_speed_required": true,
+    "current_assets": [
+      {
+        "meaning_id": "hello",
+        "asset_id": null,
+        "sha256": null,
+        "permission_reference": null,
+        "review_reference": null,
+        "approved": false
+      },
+      {
+        "meaning_id": "yes",
+        "asset_id": null,
+        "sha256": null,
+        "permission_reference": null,
+        "review_reference": null,
+        "approved": false
+      },
+      {
+        "meaning_id": "no",
+        "asset_id": null,
+        "sha256": null,
+        "permission_reference": null,
+        "review_reference": null,
+        "approved": false
+      }
+    ],
+    "remote_delivery": "Typed text drives approved asset selection delivered to the intended remote participant; the remote player renders the approved clip. A local-only preview does not pass."
+  },
+  "devices": [
+    {
+      "id": "mac-chrome",
+      "device": "Mac",
+      "browser": "Google Chrome",
+      "source": "owner confirmation",
+      "os_version": null,
+      "browser_version": null,
+      "actual_device_test_status": "not_run"
+    },
+    {
+      "id": "iphone-chrome",
+      "device": "iPhone",
+      "browser": "Google Chrome",
+      "source": "Interpreted from owner response: chrome on mac and iphone",
+      "model": null,
+      "os_version": null,
+      "browser_version": null,
+      "actual_device_test_status": "not_run"
+    }
+  ],
+  "phone_access": {
+    "secure_reachable_endpoint_required": true,
+    "status": "pending_remote_https_and_call_setup",
+    "note": "Both participants need the reachable deployed HTTPS call. Two tabs or two devices on one local-only service do not establish cross-location call capability."
+  },
+  "schedule": {
+    "demo_at": null,
+    "audience": null,
+    "status": "awaiting_owner_date_time_and_audience",
+    "meeting_created": false
+  },
+  "people": {
+    "owner_asl_experience": "learning",
+    "currently_available_contributors": "owner_only",
+    "fluent_deaf_asl_reviewer": null,
+    "owner_recordings_role": "camera and interaction tests; not language ground truth without fluent review"
+  },
+  "evaluation": {
+    "current_validation_9_is_development_only": true,
+    "final_evaluation_manifest": null,
+    "final_corpus_status": "not_yet_frozen_or_acquired",
+    "split_rules": [
+      "Separate fitting, development and final evaluation by verified signer and recording/source group.",
+      "Exclude duplicates and near duplicates across partitions.",
+      "Freeze the final corpus and thresholds before final scoring; do not train or select checkpoints on it.",
+      "Retain failures, abstentions and exclusions with reasons; do not remove hard examples to pass."
+    ],
+    "thresholds_kind": "frozen_small_demo_engineering_targets_not_production_release_evidence",
+    "per_device": {
+      "supported_live_trials_min": 30,
+      "trials_per_supported_meaning_min": 10,
+      "unseen_signers_min": 2,
+      "correct_supported_fraction_min": 0.9,
+      "per_meaning_correct_fraction_min": 0.8,
+      "unsupported_trials_min": 60,
+      "unsupported_false_accept_fraction_max": 0.05,
+      "p95_sign_end_to_correct_final_text_ms_max": 2000,
+      "text_to_sign_submissions_min": 30,
+      "p95_text_submit_to_meaningful_sign_start_ms_max": 2000,
+      "supported_text_wrong_asset_count_max": 0,
+      "unsupported_text_playback_count_max": 0
+    },
+    "timing_rules": [
+      "Measure signing completion at the sending participant to correct final English visible at the remote participant; include capture, transport, inference, event delivery and display.",
+      "Measure typed-text submission at the sending participant to the first meaningful ASL frame visible at the remote recipient; check complete natural-speed playback too.",
+      "Do not subtract unrelated performance.now() clocks from different devices. Use a documented cross-endpoint clock-offset/uncertainty method or a synchronized test harness; retain endpoint timing evidence.",
+      "Report P50/P95 correct completed outputs together with all errors, abstentions, timeouts, coverage and sample counts; wrong text is never a fast success.",
+      "Record both device/browser versions, sender/receiver roles, locations, networks, direct/relayed media path, reconnect events, and cold/warm conditions separately."
+    ],
+    "software_tests_are_language_accuracy_evidence": false,
+    "small_sample_results_do_not_establish_broad_accuracy": true,
+    "session_topology": {
+      "participants": 2,
+      "separate_browser_sessions": true,
+      "different_locations": true,
+      "separate_internet_connections": true,
+      "required_directions": [
+        "mac_signer_to_iphone_reader_and_iphone_typer_to_mac_sign_output",
+        "iphone_signer_to_mac_reader_and_mac_typer_to_iphone_sign_output"
+      ],
+      "roles_swappable": true,
+      "local_output_only_does_not_pass": true,
+      "forced_turn_relay_case_required": true
+    },
+    "call_acceptance": {
+      "separate_participants_join_same_room": true,
+      "remote_video_both_directions": true,
+      "remote_text_and_sign_output_both_directions": true,
+      "third_participant_rejected": true,
+      "room_isolation_passed": true,
+      "stale_events_after_rejoin_or_end_rejected": true,
+      "signer_space_readable": true,
+      "visual_connection_and_error_states": true,
+      "relay_connectivity_test_passed": true,
+      "no_unconsented_recording": true,
+      "all_status": "not_run"
+    },
+    "applies_to": "Initial three-sign smoke plus call mechanics; reviewed conversational-utterance scope and evaluation must be defined separately before claiming a conversation-ready demo."
+  },
+  "rehearsal_cases": [
+    {
+      "id": "R01",
+      "action": "Participant A creates a Neosignis room and shares its protected invite; B joins from a different location/network.",
+      "expected": "Two separate authorized participant sessions connect and show visual join state; no shared-browser shortcut.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ],
+      "execution": "paired_remote_sessions_both_role_assignments"
+    },
+    {
+      "id": "R02",
+      "action": "A on Mac and B on iPhone enable cameras; test denied permission, retry and optional microphone mute.",
+      "expected": "Each sees the other participant live; camera and microphone controls are independent and accessible.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ],
+      "execution": "paired_remote_sessions_both_role_assignments"
+    },
+    {
+      "id": "R03",
+      "action": "A signs hello, yes and no as separate completed turns without selecting a meaning.",
+      "expected": "B receives actual attributed English outputs with no hidden answer input or duplicate rolling-window messages.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ],
+      "execution": "paired_remote_sessions_both_role_assignments"
+    },
+    {
+      "id": "R04",
+      "action": "B types hello, yes and no as separate replies.",
+      "expected": "A receives the text and matching approved ASL clips; playback reaches the remote recipient.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ],
+      "execution": "paired_remote_sessions_both_role_assignments"
+    },
+    {
+      "id": "R05",
+      "action": "Swap signer/typer roles between Mac and iPhone and repeat R03\u2013R04.",
+      "expected": "Both recognition and sign playback function in the reverse endpoint direction.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ],
+      "execution": "paired_remote_sessions_both_role_assignments"
+    },
+    {
+      "id": "R06",
+      "action": "A performs reviewed unsupported signing; repeat with empty camera and ordinary idle movement.",
+      "expected": "B sees clarification/limited-scope state as appropriate; no fabricated supported label.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ],
+      "execution": "paired_remote_sessions_both_role_assignments"
+    },
+    {
+      "id": "R07",
+      "action": "B submits Please repeat that while that phrase has no approved output in the initial smoke vocabulary.",
+      "expected": "The room displays unsupported-text state without guessed or stitched signing; reviewed conversation vocabulary is a separate pending expansion.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ],
+      "execution": "paired_remote_sessions_both_role_assignments"
+    },
+    {
+      "id": "R08",
+      "action": "Remote recipient replays, pauses and stops signing output; rotate the iPhone.",
+      "expected": "Remote video and signing output remain readable, including hands and face, with usable controls.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ],
+      "execution": "paired_remote_sessions_both_role_assignments"
+    },
+    {
+      "id": "R09",
+      "action": "Interrupt one endpoint network, reconnect, and repeat a turn.",
+      "expected": "Both peers see connection state; the new stream epoch rejects stale captions and queued signing.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ],
+      "execution": "paired_remote_sessions_both_role_assignments"
+    },
+    {
+      "id": "R10",
+      "action": "End the call during processing or playback.",
+      "expected": "Media is released, inference/event delivery is stopped or discarded, and no later output is delivered to the ended session.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ],
+      "execution": "paired_remote_sessions_both_role_assignments"
+    },
+    {
+      "id": "R11",
+      "action": "Try an expired/unauthorized invitation and a third participant.",
+      "expected": "Access is rejected without exposing room media, transcript or ASL events.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ],
+      "execution": "paired_remote_sessions_both_role_assignments"
+    },
+    {
+      "id": "R12",
+      "action": "Open a different room while the first room is active.",
+      "expected": "Media, text and ASL outputs do not cross rooms or recipient identities.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ],
+      "execution": "paired_remote_sessions_both_role_assignments"
+    },
+    {
+      "id": "R13",
+      "action": "Exercise direct and forced TURN-relayed paths using separate internet connections.",
+      "expected": "Remote call works through the tested relay path; the actual path and quality/latency are reported.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ],
+      "execution": "paired_remote_sessions_both_role_assignments"
+    },
+    {
+      "id": "R14",
+      "action": "Use the frozen supported/unsupported trials, then approved complete conversation exchanges when available.",
+      "expected": "Accuracy and remote-recipient latency are measured honestly; the three-sign smoke is not reported as full conversation acceptance.",
+      "required_devices": [
+        "mac-chrome",
+        "iphone-chrome"
+      ],
+      "execution": "paired_remote_sessions_both_role_assignments"
+    }
+  ],
+  "readiness": {
+    "recognition": "blocked_current_model_failed_validation",
+    "text_to_sign": "blocked_no_approved_playback_assets",
+    "live_camera_segmentation": "not_implemented",
+    "phone_access": "pending_reachable_https_call",
+    "language_review": "pending",
+    "demo_ready": false,
+    "current_model_selection": "ml/popsign-recognition-selection.json",
+    "current_validation_correct": 2,
+    "current_validation_total": 9,
+    "call_rooms": "not_implemented",
+    "remote_media": "not_implemented",
+    "signaling": "not_implemented",
+    "turn_relay": "not_configured_or_tested",
+    "remote_text_and_asl_delivery": "not_implemented",
+    "reviewed_conversation_scope": "pending",
+    "three_sign_smoke_ready": false,
+    "conversation_demo_ready": false
+  },
+  "not_in_this_demo": [
+    "unrestricted_translation_claims",
+    "photorealistic_avatars",
+    "speech_recognition",
+    "NSL",
+    "native_installed_phone_app",
+    "third_party_zoom_meet_teams_plugins"
+  ],
+  "guardrails": [
+    "How2Sign/UniSign is retired from the active path; no legacy fallback.",
+    "No default retention or reuse of live camera recordings for training.",
+    "Scored signing and output assets need the required permissions and fluent review.",
+    "A failed or blocked gate remains visible; prerecorded results must not masquerade as live inference.",
+    "Remote calling is a core requirement, not deferred as an external meeting-platform integration.",
+    "A live video call alone does not demonstrate sign translation; camera preview, typed chat, language inference and sign playback need distinct evidence."
+  ],
+  "step_1_completion": "Corrected remote-call requirements, participant flow, devices, initial smoke vocabulary, tests and network/latency criteria documented. Call and conversational-ASL implementation remain pending.",
+  "change_control": "Version scope changes and record the reason before a new evaluation. Fill scheduling/device-version metadata separately without changing the frozen vocabulary, trial policy or targets.",
+  "supersedes": {
+    "scope_id": "weekly-demo-2026-11-23-v1",
+    "path": "ml/evaluation/weekly-demo-2026-11-23.scope.json",
+    "sha256": "22238869370842259f77b1a4cc9ce296593288ae85d44db343603c57637d5548",
+    "reason": "The shared-device in-person assumption was incorrect; the demo requires a remote call."
+  },
+  "call": {
+    "type": "first_party_neosignis_two_participant_browser_call",
+    "experience_reference": [
+      "Google Meet",
+      "Zoom"
+    ],
+    "third_party_meeting_plugin_required": false,
+    "room_capacity": 2,
+    "separate_participant_sessions_required": true,
+    "flow": [
+      "Create room and receive a protected invite link.",
+      "Second participant joins the same room from another location.",
+      "Both see remote video and local preview; microphone use is optional.",
+      "One participant signs; the other receives attributed English text.",
+      "The partner types English; the signer receives text and the matching approved ASL output.",
+      "Repeat turns, recover from connection interruptions, and end the call cleanly."
+    ],
+    "required_capabilities": [
+      "room_creation_and_join",
+      "bounded_invitation_or_short_lived_room_credentials",
+      "remote_camera_media",
+      "optional_audio_and_mute_controls",
+      "participant_join_leave_status",
+      "scoped_text_and_asl_event_delivery",
+      "reconnect_with_new_stream_epoch",
+      "end_call_and_release_media",
+      "room_isolation"
+    ],
+    "transport_plan": {
+      "media": "WebRTC",
+      "signaling": "Required server-side room and connection negotiation; not implemented.",
+      "nat_traversal": "STUN/ICE and a tested authenticated TURN relay path for separate networks.",
+      "room_provider": null,
+      "hosting": null,
+      "relay_provider": null,
+      "deployed_https_url": null,
+      "paid_resources_started": false
+    },
+    "accessibility": [
+      "Typed text remains visible to both participants.",
+      "Call and connection state have visual indicators.",
+      "ASL text carries participant identity and turn ID.",
+      "Keep signing output and remote hands/face readable without overlapping essential motion.",
+      "Use hearing status as no fixed role: either participant may sign or type; microphone is not required."
+    ],
+    "privacy": [
+      "Explain remote camera/audio and inference processing before joining.",
+      "No automatic call recording or training-data retention.",
+      "Peer messages and ASL events are authorized to one room and participant epoch.",
+      "Do not claim end-to-end encryption beyond the properties actually implemented and verified."
+    ]
+  },
+  "supported_meanings_role": "Initial engine smoke-test vocabulary only; three isolated signs do not establish the requested conversational translation demo.",
+  "conversation_scope": {
+    "target": "Supported reviewed short ASL/English exchanges inside the remote call.",
+    "reviewed_phrase_set": null,
+    "status": "pending_fluent_asl_scope_and_data_review",
+    "three_sign_smoke_is_full_conversation_acceptance": false,
+    "note": "The broader conversation goal is retained; do not claim that hello/yes/no completes it."
+  },
+  "next_work": [
+    "Implement first-party two-participant rooms and remote media with a reachable HTTPS test endpoint and relay path.",
+    "Build room-scoped typed text, visual connection states, attribution and reconnect handling.",
+    "In parallel expand licensed recognition data/features and obtain reviewed ASL conversation/output assets.",
+    "Integrate actual recognition and remote signing playback, then test both endpoint role assignments across locations."
+  ],
+  "references": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Connectivity",
+    "https://webrtc.org/getting-started/turn-server",
+    "https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia"
+  ]
+}

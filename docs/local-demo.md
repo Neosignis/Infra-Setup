@@ -1,6 +1,8 @@
-# First local camera release
+# Contributor Studio: local dataset capture
 
-This release makes the browser capture/evaluation path usable without AWS, Docker, signup or a trained model. It is not a foundation model or a working interpreter. ASL is first; NSL remains a separate language pack and release gate. Zoom and signup follow engine validation.
+**Scope correction, 23 November 2026:** the required demo is a two-person remote call on Neosignis. This guide starts local capture and recognition components; it does not start a remote call. See the [corrected delivery plan](delivery-plan.md).
+
+This guide covers the dataset capture screen at `http://127.0.0.1:5173/#studio`. The default screen is now the separate [Interpreter experiment](interpreter-experiment.md). Studio needs no model, AWS, Docker or signup. ASL is first; NSL remains a separate language pack and release gate.
 
 ## Install and start
 
@@ -17,6 +19,22 @@ npm --prefix apps/workbench ci
 
 Open `http://127.0.0.1:5173`. Leave the terminal open; Ctrl+C stops the services. Add `--open` to ask the launcher to open your default browser. The launcher uses loopback ports 5173 (web), 8000 (API) and 8001 (worker), with a fresh in-memory development token. It ignores any ambient engine provider configuration. No AWS credentials or `.env` edits are required.
 
+Once installed, start the complete local experiment from the repository root:
+
+```sh
+.venv/bin/python scripts/run_local_demo.py --with-interpreter --open
+```
+
+The active model path is the PopSign three-sign pilot (hello/yes/no). Its first validation result failed, so recognition is disabled; camera capture still works. How2Sign/UniSign is retired from this path. This starts the web app, API, worker and experimental model service. If a compatible model service is already running on port 8002 for this web origin, the launcher reuses it and leaves it running on exit. Model dependencies/assets must already be installed; this command does not download them.
+
+### If startup fails
+
+- Wait for the printed **Neosignis camera workbench** URL. Startup prints each service's progress and allows up to 90 seconds per service. A slow first start can use `--startup-timeout 180`.
+- **Port already in use:** another process owns that port. Use the existing workbench if it is healthy, or press Ctrl+C in its original terminal before restarting. Starting a second launcher does not replace the first one.
+- **Service exited / timed out:** the error names the startup stage. Copy the preceding service error together with the final launcher error for diagnosis. The launcher cleans up the services it started.
+- **`ETIMEDOUT ... read` while loading JavaScript:** on this Mac, some installed dependencies were offloaded (`dataless`) files. Stop the launcher, run `npm --prefix apps/workbench ci --prefer-offline --no-audit --no-fund` to restore the locked dependencies, then restart. Keep the checkout and its environments available locally rather than as storage placeholders.
+- Keep the terminal running while using the app. Closing it can stop the services; `--open` opens the browser but does not install a background service.
+
 If these ports are occupied, stop your previous run or select three different ports:
 
 ```sh
@@ -27,7 +45,7 @@ Use the printed URL. Camera access needs localhost/loopback or HTTPS; opening th
 
 ## Review this build
 
-1. Open the app. **Local API: Connected** and **ASL recognition: Not installed** should appear. Worker readiness 503 is expected while no model is installed.
+1. Open **Contributor Studio**. **Local API: Connected** and **ASL recognition: Use Interpreter experiment** should appear. Worker readiness 503 remains expected: the experimental video service is separate from this approved-provider API.
 2. Enable the camera and allow browser/operating-system permission. The preview should move; face, upper body and both hands should fit. No microphone is requested. Framing is a visual guide, not an automated check.
 3. **Start recording** is directly below the preview. If setup is incomplete, selecting it explains the missing item and focuses that field; it does not begin recording. Enter a pseudonymous signer code and a reference to the separate recording permission record. A self-test may use `self-001` / `self-test-001` after your own explicit agreement. Do not type names or contact information. A checkbox is not a license, model approval or training permission.
 4. Choose a proposed meaning, start recording, sign naturally and finish. Automatic stop is just before ten seconds; delayed/background-tab recordings longer than the limit are rejected. These English labels are meanings for ASL review, not signing instructions. If you are not fluent, test camera mechanics only and do not treat your recording as ASL ground truth.

@@ -1,0 +1,33 @@
+{
+  "schema_version": "neosignis.popsign-training-growth-plan.v1",
+  "date": "2026-11-25",
+  "authorization": "User: commence with the first recommendation (expand PopSign training, preserve separate evaluation sets)",
+  "dataset": "popsign_v1_0",
+  "category": "game",
+  "labels": [
+    "hello",
+    "yes",
+    "no"
+  ],
+  "parent_directory": "data/local/popsign-expanded-2026-11-23",
+  "parent_manifest_sha256": "f57085de1a4354e26b484a70496e7c1625a35522c37ccc89a9422df581ae78bb",
+  "output_directory": "data/local/popsign-expanded-2026-11-25",
+  "training_clips_before": 93,
+  "target_train_per_participant_per_label": 5,
+  "target_training_clips": 465,
+  "fallback": "Use the largest complete balanced tier from 2 to 5 if eligibility or byte caps prevent five; do not silently leave participant/label groups incomplete.",
+  "validation_clips_unchanged": 24,
+  "test_reservations_unchanged": 24,
+  "test_lock_sha256": "730871780c92b0d320a3d0fe359d4283faecd33534fd320156f1e67df8f0708b",
+  "test_video_files_to_open_copy_or_download": 0,
+  "max_new_video_bytes": 2147483648,
+  "max_reserved_transfer_bytes": 3221225472,
+  "minimum_free_bytes": 8589934592,
+  "max_downloaded_clip_bytes": 16777216,
+  "selection_seed": "neosignis-popsign-repetitions-2026-11-25",
+  "selection": "Keep parent fitting records; choose additional distinct recording groups per participant/label by deterministic hash ordering. Preserve publisher partitions.",
+  "training_or_model_promotion_authorized_by_this_step": false,
+  "new_clips_semantic_and_framing_review": "pending; previous user confirmation applies only to the earlier pinned manifest",
+  "script": "scripts/data/grow_popsign_training.py",
+  "quality_script": "scripts/data/check_popsign_quality.py --fitting-only"
+}

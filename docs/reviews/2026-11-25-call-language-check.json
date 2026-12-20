@@ -1,0 +1,73 @@
+{
+  "schema_version": "neosignis.call-language-integration-check.v1",
+  "completed_at": "2026-11-25",
+  "scope": [
+    "hello",
+    "yes",
+    "no"
+  ],
+  "recognition_mode": "opt_in_buffered_unverified_sender_confirmed",
+  "text_to_sign_mode": "attributed_isolated_training_reference_lookup",
+  "sentence_translation_supported": false,
+  "quality_validated": false,
+  "production_renderer_approved": false,
+  "validation_correct": 6,
+  "validation_examples": 24,
+  "test_examples_used": 0,
+  "python_tests_passed": 242,
+  "frontend_tests_passed": 48,
+  "browser_regressions_passed": 12,
+  "browser_language_call_suite_passed": 2,
+  "browser_recognition_fixture_used": true,
+  "actual_checkpoint_route_checks": "data/local/calls/language-wiring-check.json",
+  "reference_verification": "data/local/call-language/verification.json",
+  "local_live_check": {
+    "schema_version": "neosignis.public-call-language-check.v1",
+    "url": "http://127.0.0.1:8017/#call",
+    "test_examples_used": 0,
+    "purpose": "public transport and training-reference wiring, not independent accuracy evaluation",
+    "passed": true,
+    "checked_at_unix": 1795565763.3316321,
+    "checks": {
+      "health": 200,
+      "page": 200,
+      "private_paths": {
+        "/engine/v1/capabilities": 404,
+        "/research/status": 404,
+        "/data/local/call-language/hello.mp4": 404,
+        "/docs": 404
+      },
+      "anonymous_reference": 404,
+      "reference_sha256_matches": true,
+      "unsupported_sentence": 422,
+      "real_model_result": {
+        "disposition": "needs_review",
+        "reason": "uncalibrated_model",
+        "candidate_text": "Hello.",
+        "translated_text": null,
+        "confidence": null,
+        "quality_validated": false,
+        "segments": [],
+        "elapsed_s": 19.682,
+        "demo_preview": true,
+        "validation_correct": 6,
+        "validation_examples": 24
+      }
+    }
+  },
+  "remote_public_deployment_verified": false,
+  "remote_blocker": "Quick Tunnel addresses were revoked/failed DNS; one single video transfer was interrupted. Local references now use bounded authenticated ranges.",
+  "source_sha256": {
+    "src/neosignis/calls.py": "eafecc4aa26d6cb65fde134c974dfa80cb887f120a958c4cb2248addca0516bd",
+    "src/neosignis/call_language.py": "5150f71168cef1bd338fec5519ee7c1c87939faa7528ca749ef2899073337a5d",
+    "src/neosignis/training/popsign_model.py": "20add63f8972363c972df6b6ff8c40e4fa1dd8179429e951979abd81c8553598",
+    "apps/workbench/src/call-client.ts": "1e0b574da42a13bcead2649c2a97347e00269cfb5bdaed6702b5f22e1947e548",
+    "apps/workbench/src/call-language.ts": "42d0bf7091675cbfb5890877dc529161e5fe30b2ed3220faae18f56f295ab5e1",
+    "apps/workbench/src/CallRoom.tsx": "0853e64144e1a30fc98e7eba2aa6a0719aea62cc14577e51992240f5204de361",
+    "apps/workbench/src/CallLanguagePanel.tsx": "c0fd7d950c424d050ad4dfd71a5587fb15ef04a7fd367dbb3ba859623713dfb5",
+    "scripts/run_call_demo.py": "1d31f590cd43ebc17f5a8e0fd0cc1649c515a74b2dfc91fcd7ae4917ae6138df",
+    "scripts/data/prepare_call_references.py": "d16eb860a7c0077016a69aee5af207cdf99f51f7fa4a7e4dfe2f9a52b4d2e1a8",
+    "scripts/check_call_demo.py": "eb269e399725011ea6d3b375c26689a28c5b174cb63c17b7c4a743388bc2b6f5",
+    "ml/data/popsign-call-reference-catalog-2026-11-24.json": "a75175bc98a991c7543ae10873d41217421a3db07c7eaef3f52c3f6f697cb94a"
+  }
+}

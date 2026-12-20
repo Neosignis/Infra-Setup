@@ -1,4 +1,6 @@
 .venv/
+.venv-data/
+.venv-ml/
 __pycache__/
 *.py[cod]
 .env
@@ -24,11 +26,14 @@ crash.log
 *.blend
 *.sqlite*
 node_modules/
+node_modules
+apps/workbench/dist-call/
 dist/
 build/
 *.egg-info/
 .DS_Store
 validation-logs/
+/output/
 data/local/
 *.webm
 *.mkv
