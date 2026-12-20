@@ -1,6 +1,6 @@
 # Two-person call demo
 
-24 November 2026. The call foundation supports two browser sessions with live video/audio and bidirectional typed messages. An optional language-enabled mode connects buffered, unverified hello/yes/no recognition and attributed reference-video playback at both peers. It does not provide continuous signing or sentence translation.
+Video Call is the workbench’s main screen. It supports shared video, audio and typed messages. During a call, participants can record a single ASL letter and review the model’s suggestion before sharing it.
 
 ## Use the temporary HTTPS demo
 
@@ -20,7 +20,7 @@ The call link has two seats, a one-hour expiry and no account signup. Someone ho
 .venv/bin/python scripts/run_call_demo.py --with-language
 ```
 
-This builds a call-only frontend in `apps/workbench/dist-call/`, starts a separate loopback server on port 8004 and opens a temporary Cloudflare HTTPS tunnel. It does not expose Vite's development proxy, `/engine`, `/research`, dataset directories, model weights or API docs. With `--with-language`, authenticated room members can fetch exactly three whitelisted, hash-checked reference videos and submit bounded opt-in sign previews. Without the flag the server exposes call transport only. Creating a room does not grant access to any of those services. Use `--skip-build` only when the call-only build already matches source, and `--lifetime-minutes N` for a different duration from 1 to 180 minutes.
+The launcher builds the call-only frontend, starts an isolated server on loopback port 8004 and opens a temporary HTTPS tunnel. The hosted page serves calls and their authenticated language routes. The development workbench, dataset folders and model weights stay local. Use `--with-language` to load the proprietary checkpoint and any approved playback catalog. The ML environment and API dependencies must be installed.
 
 The workspace-local `cloudflared` client is under `data/local/tools/cloudflared/`, version 2026.11.2. Its archive SHA256 was checked against the [official release](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) before execution. Installation receipt: `data/local/tools/cloudflared/verified.json`. The launcher also accepts an already installed official `cloudflared` executable on PATH. It disables automatic updates for this temporary run and uses no account credentials. See [Cloudflare Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) for the development-tunnel service.
 
@@ -58,20 +58,13 @@ npm --prefix apps/workbench run test:calls
 
 `PLAYWRIGHT_CHROMIUM_EXECUTABLE` may point to an installed Chrome executable. The isolated call suite uses its own static server; the original workbench suite remains `npm --prefix apps/workbench run test:e2e`. In a restricted runner, local sockets and browser startup need the runner's normal permission mechanism. Permission denial is reported separately from an occupied port.
 
-## Try the connected language preview
+## Sign and reply during a call
 
-1. Connect both participants as above. Type **hello**, **yes** or **no**, then select **Send as ASL**. Both participants receive the canonical text and matching controllable reference video. Other messages remain available as ordinary typed text; unsupported ASL messages are rejected without substituting synonyms or assembling sentences.
-2. Under **Sign → text**, acknowledge the experimental result and video-only upload. Choose **Record one sign**, sign with both hands/face visible, then **Finish sign**. A recording stops automatically at approximately five seconds. The decoder separately rejects clips over six seconds, allowing a small browser timing margin.
-3. Review the private suggestion. Choose **Share unverified suggestion** to deliver it to the partner, or discard it. Abstentions expose no guessed text. Leaving stops capture, cancels pending client requests and clears local call history.
+1. Once both participants are connected, enable the sign-check checkbox in **Sign → text**.
+2. Choose **Record a letter**, sign one letter with your hand in view and finish recording.
+3. Check the suggested letter before sharing it. The proprietary checkpoint got 8 of 25 held-out recordings right. Those recordings do not establish accuracy for a new signer.
+4. Type a reply in the same conversation. **Send as ASL** becomes available when the operator installs an approved matching-phrase catalog. Ordinary text can always be shared during a connected call.
 
-The model is the pinned 24 November expanded PopSign checkpoint, **6/24 validation correct (25%)**, below the 8/24 majority baseline. Its approved-provider gate stays false. This opt-in adapter is deliberately separate: no calibrated confidence or verified translation is exposed. It allows one inference at a time across rooms and at most 30 checks per connection. This is not continuous streaming recognition; first-load processing can take several seconds.
+The playback directory configured by `NEOSIGNIS_ASL_PLAYBACK_ROOT` must contain `catalog.json` with `schema_version` set to `neosignis.approved-asl-playback.v1`. Each entry under `assets` supplies an alphanumeric `id`, the English `text`, a local MP4 filename in `path`, its `sha256` and `approved_for_call_playback: true`. Include only reviewed videos with permission for participant-facing playback. A phrase match plays the approved recording. Full signed-utterance recognition and free-form English-to-ASL translation are pending.
 
-The text-to-sign side is exact reference lookup from three **training** clips, all from one publisher participant ID. It uses the [PopSign CC BY 4.0 release](https://signdata.cc.gatech.edu/view/datasets/popsign_v1_0/) with attribution, source links and modification notes displayed beneath every video. Audio was removed; original video packets were remuxed and all decoded RGB frames/timestamps compared to the source. No test clip was used. These are attributed dataset examples, not an endorsed signing actor or production avatar; production renderer/likeness clearance remains unclaimed.
-
-Pinned metadata: `ml/data/popsign-call-reference-catalog-2026-11-24.json`. Local assets: `data/local/call-language/`. Reproduce/verify from the existing expanded training data with `.venv-ml/bin/python scripts/data/prepare_call_references.py`. If Quick Tunnels expire/revoke the address or fail DNS, use `.venv/bin/python scripts/run_call_demo.py --local-only --with-language --port 8017` for this Mac. This does not provide iPhone/cross-location access. The language launcher uses `.venv-ml` plus the installed `.venv` API packages; run the existing ML setup if that environment is missing.
-
-Run the local language browser test with `NEOSIGNIS_CALL_TEST_LANGUAGE=1 npm --prefix apps/workbench run test:calls`. It tests real reference playback; its deterministic recognition UI fixture is separate from the real-model HTTP wiring check (`data/local/calls/language-wiring-check.json`). That wiring check uses training examples and is not an independent evaluation. Ordinary typed messages, unverified sign suggestions and ASL references remain visibly distinct.
-
-Next work is recognition generalization, a reviewed everyday-message set and physical Mac/iPhone cross-network rehearsal. This preview does not meet the complete conversational ASL acceptance criteria.
-
-The 24–25 November public tunnel attempts were not accepted as a working remote deployment: addresses were revoked/failed DNS and one large transfer was interrupted. The local language integration is independently verified. Recheck any fresh public address with `.venv/bin/python scripts/check_call_demo.py` before sharing it.
+Run the connected letter test with `NEOSIGNIS_CALL_TEST_LANGUAGE=1 npm --prefix apps/workbench run test:calls` after building the call-only frontend and installing the ML dependencies. The browser test uses a deterministic letter fixture to verify that guesses stay private until shared.

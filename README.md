@@ -1,5 +1,7 @@
 # Neosignis engine foundation
 
+**16 December 2026 — conversation workbench:** Video Call is the main screen. The in-call letter preview uses the Neosignis proprietary alphabet checkpoint. Whole-utterance recognition and approved ASL reply recordings are pending. [Phone and desktop call setup](docs/remote-call-demo.md).
+
 **27 November 2026 — 15-word training completed:** three separate CPU CNN/GRU experiments used **120 training and 60 validation clips**, with no final-test videos used. The selected motion-difference candidate scored **7/60 (11.7%)**, macro F1 **0.1021**, versus **4/60 (6.7%)** for both the RGB64 baseline and same-task majority baseline. It fitted 120/120 training examples and remains unsuitable for a trustworthy user recognition demo. All checkpoints were reloaded and verified; the call model and interface are unchanged. The required 180 source clips were selectively restored for this run; bulk cloud storage remains intact. **39 focused PopSign tests and 10 migration tests passed.** [Comparison, per-word results, confusion matrices, timing and next steps](docs/data/popsign-vocabulary-experiments-2026-11-27.md).
 
 **26 November 2026 — bulk datasets moved to private S3:** 5.996 GiB of unique dataset/research assets are verified in `neosignis-datasets-324793866495-us-east-1`; 1,176 local binary copies were removed. Small metadata and demo runtime assets remain local. The user-deleted How2Sign ZIP is excluded and has no cloud copy; the external ASL Citizen drive was not connected. Restore the selected dataset before training or reviewing video. [Cloud location, verification and restore instructions](docs/data/cloud-storage-migration-2026-11-26.md).
@@ -67,12 +69,12 @@ npm --prefix apps/workbench ci
 .venv/bin/python scripts/run_local_demo.py
 ```
 
-Open `http://127.0.0.1:5173`. The launcher starts the web app, API and worker on loopback and stops them on Ctrl+C. It does not use AWS credentials. Interpreter is the default screen; Contributor Studio records evaluation clips. To include the local experimental recognition service, use `.venv/bin/python scripts/run_local_demo.py --with-interpreter` after installing its ML dependencies. The existing PopSign checkpoint's failed validation gate still blocks recognition. Setup, limits and a short review checklist are in the [interpreter guide](docs/interpreter-experiment.md). Signed replies and real-time interpretation remain pending.
+Open `http://127.0.0.1:5173` on this Mac. Video Call opens by default, and Contributor Studio records dataset clips. Install the ML dependencies to enable the local proprietary letter model. Start from the temporary HTTPS address below when inviting a phone.
 
 ## Run a two-person HTTPS call demo
 
 ```sh
-.venv/bin/python scripts/run_call_demo.py
+.venv/bin/python scripts/run_call_demo.py --with-language
 ```
 
 The launcher builds the call-only frontend and starts the verified workspace-local Cloudflare tunnel client. It prints an HTTPS address; choose **Create a call**, then share the generated **invite link** with the other person. Camera and microphone permissions belong to each browser. The default session shuts down after 60 minutes or Ctrl+C; keep the Mac awake. No model/data or development API routes are forwarded. Setup, network limitations and test instructions are in the [call demo guide](docs/remote-call-demo.md).
